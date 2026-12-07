@@ -16,7 +16,7 @@ Jeu pédagogique de gestion de cabinet de kinésithérapie : du diplôme au cabi
 
 **Jouer :** https://ambroisegh.github.io/clashofcabs/
 
-> Ce dépôt est la **sauvegarde personnelle d'Ambroise** (compte AmbroiseGH), à jour de la version 6.3 du 23 novembre 2026. Le dépôt partagé du groupe est `robhulk2004-svg/clash-of-cabs` (https://robhulk2004-svg.github.io/clash-of-cabs/). Seul le propriétaire de ce dépôt peut le modifier.
+> Ce dépôt est la **sauvegarde personnelle d'Ambroise** (compte AmbroiseGH), à jour de la version 6.3 du 23 novembre 2026. Le dépôt partagé du groupe est `robhulk2004-svg/clash-of-cabs` : son lien (https://robhulk2004-svg.github.io/clash-of-cabs/, celui du QR code de la bande-annonce) affiche « Bientôt disponible » tant que le jeu n'est pas prêt. Seul le propriétaire de ce dépôt peut le modifier.
 
 **Installer le jeu comme une appli :** ouvrez le lien, puis touchez **« Installer le jeu »** sur l'écran titre (ou dans les Réglages). Sur ordinateur (Chrome, Edge) et sur Android, le navigateur installe le jeu en un clic ; sur iPhone et iPad, le bouton explique les trois gestes (Partager, puis « Sur l'écran d'accueil »). Le jeu s'ouvre ensuite en plein écran depuis son icône, comme une appli.
 

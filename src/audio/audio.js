@@ -186,18 +186,50 @@ export const AudioSys = {
     const t = this.ctx.currentTime + 0.004 + (opt.delay || 0);
     const dur = opt.dur || p.dur;
     const f0 = p.base * (opt.mul || 1) * (1 + rand(-p.spread, p.spread) * (opt.steady ? 0.2 : 1));
-    const o = this.ctx.createOscillator(); o.type = p.wave;
-    o.frequency.setValueAtTime(f0, t); o.frequency.linearRampToValueAtTime(f0 * (opt.glide || rand(0.9, 1.1)), t + dur);
-    if (p.vib) { const l = this.ctx.createOscillator(), lg = this.ctx.createGain(); l.frequency.value = p.vib; lg.gain.value = f0 * 0.07; l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t + dur + 0.03); }
-    const g = this.ctx.createGain(), vol = p.vol * (opt.vol || 1);
+    const glide = opt.glide || rand(0.9, 1.1);
+    /* phones (LIGHT): each character's five vowels are made once (voiceBuf), then replayed at the right pitch:
+       one sound player per syllable instead of about ten live synth parts */
+    if (LIGHT) {
+      const b = this.voiceBuf(whoId, vowel); if (!b) return;
+      const s = this.ctx.createBufferSource(), r = f0 / p.base; s.buffer = b;
+      s.playbackRate.setValueAtTime(r, t); s.playbackRate.linearRampToValueAtTime(r * glide, t + b.duration / r);
+      const g = this.ctx.createGain(); g.gain.value = p.vol * (opt.vol || 1);
+      s.connect(g); g.connect(this.voiceGain); s.start(t);
+      return;
+    }
+    this.synth(this.ctx, this.voiceGain, p, v, t, f0, glide, dur, p.vol * (opt.vol || 1));
+  },
+  /* One syllable of gibberish: an oscillator shaped by two vowel formants (live, or rendered once on phones). */
+  synth(ctx, dest, p, v, t, f0, glide, dur, vol) {
+    const o = ctx.createOscillator(); o.type = p.wave;
+    o.frequency.setValueAtTime(f0, t); o.frequency.linearRampToValueAtTime(f0 * glide, t + dur);
+    if (p.vib) { const l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = p.vib; lg.gain.value = f0 * 0.07; l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t + dur + 0.03); }
+    const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.setValueAtTime(vol, t + dur * 0.5); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     for (const [fr, q, gain] of [[v[0] * p.fm, 4, 1], [v[1] * p.fm, 6, 0.7]]) {
-      const b = this.ctx.createBiquadFilter(); b.type = 'bandpass'; b.frequency.value = fr; b.Q.value = q;
-      const bg = this.ctx.createGain(); bg.gain.value = gain; o.connect(b); b.connect(bg); bg.connect(g);
+      const b = ctx.createBiquadFilter(); b.type = 'bandpass'; b.frequency.value = fr; b.Q.value = q;
+      const bg = ctx.createGain(); bg.gain.value = gain; o.connect(b); b.connect(bg); bg.connect(g);
     }
-    const lp = this.ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700 * p.fm;
-    const lg2 = this.ctx.createGain(); lg2.gain.value = 0.35; o.connect(lp); lp.connect(lg2); lg2.connect(g);
-    g.connect(this.voiceGain); o.start(t); o.stop(t + dur + 0.03);
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700 * p.fm;
+    const lg2 = ctx.createGain(); lg2.gain.value = 0.35; o.connect(lp); lp.connect(lg2); lg2.connect(g);
+    g.connect(dest); o.start(t); o.stop(t + dur + 0.03);
+  },
+  /* phones: one syllable per character and vowel, rendered once (in a few milliseconds) and kept (a few KB each) */
+  voiceBufs: {},
+  voiceBuf(whoId, vowel) {
+    const key = whoId + ':' + vowel, c = this.voiceBufs;
+    if (key in c) return c[key];
+    c[key] = null;
+    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!OAC) return null;
+    const p = VOICES[whoId], v = VOWELS[vowel] || VOWELS.a, sr = this.ctx.sampleRate, dur = p.dur;
+    try {
+      const oc = new OAC(1, Math.ceil(sr * (dur + 0.05)), sr);
+      this.synth(oc, oc.destination, p, v, 0, p.base, 1, dur, 1);
+      const done = (b) => { c[key] = b || null; };
+      oc.oncomplete = (e) => done(e.renderedBuffer);
+      const pr = oc.startRendering(); if (pr && pr.then) pr.then(done, () => {});
+    } catch (e) { /* stays silent */ }
+    return null;
   },
   blip(whoId, ch, prog, question) {
     const c = ch.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');

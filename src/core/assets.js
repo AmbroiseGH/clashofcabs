@@ -66,7 +66,6 @@ export const LATER = {
 for (let i = 0; i < 19; i++) for (const e of ['calm', 'happy', 'scared']) LATER[`pat${i}_${e}`] = 0;
 /* Music themes, fetched after the start screen. */
 export const LAZY_MUSIC = { urssaf: 'assets/urssaf.mp3', cnam: 'assets/cnam.mp3', maransin: 'assets/maransin.mp3', reunion: 'assets/reunion.mp3', michigan: 'assets/michigan.mp3', moon: 'assets/moon.mp3' };
-export const URLS = {}, IMG = {};
 /* images drawn on a canvas need a decoded Image object */
 const CANVAS = /^(p_|q_|v_|eq_|av_|c\d|cab_|qd_|qte_|veh_|cars8$|table_premium$|fusee$|kx_|kxb$|kxchest$|kxfx$|kxfont$|kxxp$|cv$)/;
 /* Lite, phones and tablets: lighter pictures (assets/m/, made by images_legeres.py in the project files).
@@ -77,6 +76,16 @@ const CANVAS = /^(p_|q_|v_|eq_|av_|c\d|cab_|qd_|qte_|veh_|cars8$|table_premium$|
 const QS = new URLSearchParams(location.search), UA = navigator.userAgent || '';
 const MOBILE = /iPhone|iPod|iPad|Android/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
 export const LIGHT = !QS.has('hd') && (QS.has('leger') || MOBILE);
+export const URLS = {};
+/* Decoded pictures for the canvases. On phones nothing is decoded in advance: a scene asks for its pictures with need(),
+   and a picture drawn without having been asked for is fetched the first time someone looks for it (it shows a moment later). */
+const IMG_RAW = {};
+/* for the black box: how many pictures are decoded for the canvases, and their weight in memory */
+/* phones (LIGHT): a drawing surface that shows nothing for now gives its memory back (park), and gets its size back before drawing (unpark) */
+export function park(cv) { if (LIGHT && cv && !cv.dataset.w && cv.width > 1) { cv.dataset.w = cv.width; cv.dataset.h = cv.height; cv.width = cv.height = 1; } }
+export function unpark(cv) { if (cv && cv.dataset.w) { cv.width = +cv.dataset.w; cv.height = +cv.dataset.h; delete cv.dataset.w; delete cv.dataset.h; } }
+export function decodedStats() { let n = 0, b = 0; for (const k in IMG_RAW) { const i = IMG_RAW[k]; n++; b += (i.naturalWidth || 0) * (i.naturalHeight || 0) * 4; } return `${n} images décodées (≈ ${Math.round(b / 1e6)} Mo)`; }
+export const IMG = LIGHT ? new Proxy(IMG_RAW, { get(t, k) { if (typeof k === 'string' && !(k in t) && CANVAS.test(k)) need([k]); return t[k]; } }) : IMG_RAW;
 const HALF_URL = new Map();
 const pathOf = (key) => { const p = ASSETS[key] ? ASSETS[key][0] : `assets/${key}.webp`; return LIGHT && HALF[key] ? p.replace('assets/', 'assets/m/') : p; };
 const setUrl = (key, url) => { URLS[key] = url; if (LIGHT && HALF[key]) HALF_URL.set(url, HALF[key]); return url; };
@@ -117,6 +126,8 @@ function setProgress() {
 }
 export async function fetchAsset(key) {
   const url = pathOf(key), core = !!ASSETS[key];
+  /* phones: no copy of the file kept in the page; the picture is read straight from the browser's cache when shown */
+  if (LIGHT && !core) return setUrl(key, url);
   try {
     const res = await fetch(url);
     if (!res.ok) throw new Error(res.status);
@@ -128,6 +139,7 @@ export async function fetchAsset(key) {
       blob = new Blob(chunks, { type: res.headers.get('content-type') || '' });
     } else blob = await res.blob();
     if (core) { loaded[key] = expected[key] = blob.size || expected[key]; setProgress(); }
+    if (LIGHT) { setUrl(key, url); return url; }   // phones: the file was only fetched for the progress bar (and the cache)
     if (key === 'music') musicData = await blob.arrayBuffer();
     setUrl(key, URL.createObjectURL(blob));
   } catch (e) { setUrl(key, url); if (core) { loaded[key] = expected[key]; setProgress(); } }
@@ -141,7 +153,7 @@ export function imgReady(img, src) {
 }
 /* Decoded Image objects, used by the canvases (sprites, equipment, cars, avatars) and to warm up the portraits. */
 export function loadImg(key) {
-  return new Promise((r) => { const i = new Image(); i.onload = () => { if (LIGHT && HALF[key]) i.__k = HALF[key]; IMG[key] = i; r(); }; i.onerror = () => r(); i.src = URLS[key] || pathOf(key); });
+  return new Promise((r) => { const i = new Image(); i.onload = () => { if (LIGHT && HALF[key]) i.__k = HALF[key]; IMG_RAW[key] = i; r(); }; i.onerror = () => r(); i.src = URLS[key] || pathOf(key); });
 }
 export const isCanvasImg = (k) => CANVAS.test(k);
 /* ---------- background loading of the LATER assets ---------- */
@@ -149,7 +161,7 @@ const jobs = {};
 export function need(keys) {
   return Promise.all(keys.filter(Boolean).map((k) => {
     if (!jobs[k]) {
-      if (ASSETS[k]) jobs[k] = IMG[k] || !CANVAS.test(k) ? Promise.resolve() : loadImg(k);
+      if (ASSETS[k]) jobs[k] = IMG_RAW[k] || !CANVAS.test(k) ? Promise.resolve() : loadImg(k);
       /* Lite: only the pictures drawn on a canvas keep a decoded Image; the others are shown by the page, which decodes them when needed */
       else jobs[k] = fetchAsset(k).then(() => (CANVAS.test(k) ? loadImg(k) : null));
     }
@@ -162,7 +174,15 @@ export function need(keys) {
 const LITE_SKIP = /^(map_reunion|map_michigan|map_moon|c39|chad_|av_chad|c43|clement_|av_clement|v_cowboy|v_mini|c44|suzie_|av_suzie|v_alien|alien_|av_alien|fusee|cab_l[2-9]|cab_s\d|cab_in_[RML]$|veh_bateau|veh_jet|c3[345]$|gabriel_|mathis_|paul_|av_gabriel|av_mathis|av_paul|mathieu_|av_mathieu|qte_|qd_|c5[0-3]$)/;   // the fraud mini-game and the guests (c50–c53) ask for theirs with need()
 export async function loadLater() {
   const keys = Object.keys(LATER).filter((k) => !LITE_SKIP.test(k));
-  const step = LIGHT ? 3 : 6;   // phones: fewer pictures decoded at once, with a short pause in between
-  for (let i = 0; i < keys.length; i += step) { if (LIGHT && i) await new Promise((r) => setTimeout(r, 120)); trace(`images en arrière-plan ${i}/${keys.length} : ${keys.slice(i, i + step).join(' ')}`); await need(keys.slice(i, i + step)); }
-  trace('images en arrière-plan : terminé');
+  /* phones: nothing is decoded in advance (only what a scene asks for, with need()); the files are just brought into the
+     browser's cache one by one, so that the next scenes open fast and the game works offline */
+  if (LIGHT) {
+    for (let i = 0; i < keys.length; i++) {
+      if (i % 20 === 0) trace(`fichiers en arrière-plan ${i}/${keys.length}`);
+      try { const res = await fetch(pathOf(keys[i])); if (res.ok) await res.blob(); } catch (e) {}
+      await new Promise((r) => setTimeout(r, 150));
+    }
+    trace('fichiers en arrière-plan : terminé'); return;
+  }
+  for (let i = 0; i < keys.length; i += 6) await need(keys.slice(i, i + 6));
 }

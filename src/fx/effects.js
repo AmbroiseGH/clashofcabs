@@ -1,3 +1,4 @@
+import { park, unpark } from '../core/assets.js';
 import { G } from '../core/save.js';
 import { $, AH, AW, SH, SW, rand, reduceMotion } from '../core/utils.js';
 import { WATER } from '../data/worlds.js';
@@ -101,6 +102,7 @@ export const UIFX = {
   ctx: $('fxUI').getContext('2d'), parts: [],
   burst(x, y, n = 80) {
     if (reduceMotion) return;
+    unpark(this.ctx.canvas);
     const cols = ['#ffd43a', '#5fb8ff', '#8be35c', '#ff7b6b', '#ffffff', '#c59bff'];
     for (let i = 0; i < n; i++) { const a = rand(-Math.PI, 0), sp = rand(380, 900); this.parts.push({ x, y, vx: Math.cos(a) * sp * rand(0.4, 1), vy: Math.sin(a) * sp, w: rand(10, 18), h: rand(6, 11), rot: rand(0, 6), vr: rand(-9, 9), c: cols[i % cols.length], life: 0, dur: rand(1.4, 2.3) }); }
   },
@@ -112,6 +114,6 @@ export const UIFX = {
       p.vy += 900 * dt; p.vx *= 0.985; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
       c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.globalAlpha = Math.min(1, (p.dur - p.life) * 2); c.fillStyle = p.c; c.fillRect(-p.w / 2, -p.h / 2 * Math.abs(Math.cos(p.rot * 2)), p.w, p.h * Math.abs(Math.cos(p.rot * 2)) + 1); c.restore();
     }
-    if (!this.parts.length) c.clearRect(0, 0, SW, SH);
+    if (!this.parts.length) { c.clearRect(0, 0, SW, SH); park(this.ctx.canvas); }
   }
 };

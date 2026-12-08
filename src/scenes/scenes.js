@@ -1,6 +1,6 @@
 import { AudioSys } from '../audio/audio.js';
 import { Decl } from '../compta/declaration.js';
-import { URLS, need } from '../core/assets.js';
+import { LIGHT, URLS, need, park, unpark } from '../core/assets.js';
 import { trace } from '../core/trace.js';
 import { backdrop } from '../core/layout.js';
 import { G, hadOldSave, persist, state } from '../core/save.js';
@@ -26,7 +26,11 @@ import { blocked } from '../ui/modals.js';
 /* ================= Scenes ================= */
 export const titleScene = $('titleScene'), townScene = $('townScene'), cabScene = $('cabScene');
 const SCENES = ['titleScene', 'townScene', 'cabScene', 'ordreScene', 'donjonScene', 'inScene', 'tribScene'];
-export function showOnly(id, hud = true) { trace('scène ' + id); for (const s of SCENES) $(s).hidden = s !== id; $('hudLayer').hidden = !hud; $('hudLayer').dataset.scene = id; }
+/* phones (LIGHT): the drawing surfaces of the hidden scenes give their memory back (6 to 8 MB each); they get their size back when the scene shows again */
+function parkCanvases(id) {
+  for (const s of SCENES) for (const cv of $(s).querySelectorAll('canvas')) { if (s === id) unpark(cv); else park(cv); }
+}
+export function showOnly(id, hud = true) { trace('scène ' + id); if (LIGHT) parkCanvases(id); for (const s of SCENES) $(s).hidden = s !== id; $('hudLayer').hidden = !hud; $('hudLayer').dataset.scene = id; }
 export function setBackdrop(key) { backdrop.style.backgroundImage = `url("${URLS[key]}")`; backdrop.classList.add('on'); }
 export function showTitle() {
   state.screen = 'title'; Guide.hide();

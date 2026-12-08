@@ -1,4 +1,5 @@
 import { AudioSys } from '../audio/audio.js';
+import { park, unpark } from '../core/assets.js';
 import { $, SH, SW, TEST, rand, reduceMotion, wait } from '../core/utils.js';
 import { Cam } from '../scenes/camera.js';
 
@@ -37,16 +38,16 @@ export const Clouds = {
   tick(t) {
     const a = this.anim; if (!a) return;
     const P = Math.min(1, (t - a.start) / a.dur); this.draw(P, a.closing);
-    if (P >= 1) { this.anim = null; if (!a.closing) this.ctx.clearRect(0, 0, SW, SH); a.resolve(); }
+    if (P >= 1) { this.anim = null; if (!a.closing) { this.ctx.clearRect(0, 0, SW, SH); park(this.cv); } a.resolve(); }
   },
   /* veh: picture of a vehicle that crosses the sky while the clouds are closed (a trip to another map)
      opt: { title: the destination (a banner), face: 1 if the picture looks to the right, -1 to the left, space: the rocket's starfield,
      onOpen: called as the clouds open (the arrival on the new map starts at once) } */
   async transition(mid, veh, opt = {}) {
-    this.cv.classList.add('block');
+    this.cv.classList.add('block'); unpark(this.cv);
     if (reduceMotion || (TEST && TEST.fastWait)) {
       const c = this.ctx, k0 = this.cv.width / SW; c.setTransform(k0, 0, 0, k0, 0, 0); c.fillStyle = '#eef5ff'; c.fillRect(0, 0, SW, SH);
-      await mid(); await wait(150); c.clearRect(0, 0, SW, SH); this.cv.classList.remove('block');
+      await mid(); await wait(150); c.clearRect(0, 0, SW, SH); this.cv.classList.remove('block'); park(this.cv);
       if (opt.onOpen) await opt.onOpen();
       return;
     }

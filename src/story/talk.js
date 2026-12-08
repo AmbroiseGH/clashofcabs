@@ -65,7 +65,11 @@ export const Talk = {
     return new Promise((resolve) => {
       let i = 0, last = performance.now(), acc = 0, letters = 0;
       const total = text.length, question = /\?\s*$/.test(text);
-      const render = () => { this.text.innerHTML = `<span>${esc(text.slice(0, i))}</span><span class="rest">${esc(text.slice(i))}</span>`; };
+      /* the two parts of the line are set as plain text, and only when a letter was added (not rebuilt as HTML at every frame) */
+      const said = document.createElement('span'), rest = document.createElement('span'); rest.className = 'rest';
+      this.text.replaceChildren(said, rest);
+      let shown = -1;
+      const render = () => { if (i === shown) return; shown = i; said.textContent = text.slice(0, i); rest.textContent = text.slice(i); };
       const finish = () => { i = total; render(); this.typing = null; this.box.classList.add('done'); resolve(); };
       this.typing = finish;
       render(); this.fit();

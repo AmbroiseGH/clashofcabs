@@ -1,8 +1,8 @@
-import { showTrace, trace } from './core/trace.js';
+import { setProbe, showTrace, trace } from './core/trace.js';
 import { AudioSys } from './audio/audio.js';
 import { Decl } from './compta/declaration.js';
 import { Compta, dotation, impot, yearBooks } from './compta/ledger.js';
-import { ASSETS, LIGHT, URLS, fetchAsset, imgReady, isCanvasImg, loadImg, loadLater, markDecoded, need, takeMusicData } from './core/assets.js';
+import { ASSETS, LIGHT, URLS, decodedStats, fetchAsset, imgReady, isCanvasImg, loadImg, loadLater, markDecoded, need, takeMusicData } from './core/assets.js';
 import { layout, stage } from './core/layout.js';
 import { sessionSeconds } from './core/prefs.js';
 import { G, PRE_DATE, freshSave, gx, jEntry, persist, replaceSave, state, working } from './core/save.js';
@@ -156,6 +156,7 @@ playBtn.addEventListener('click', async () => {
   trace('ville : arrivée'); onTownEnter(); trace('ville : prête');
 });
 async function boot() {
+  setProbe(() => `écran ${state.screen || '?'}${state.roomCab ? ' (cabinet ' + state.roomCab + ')' : ''}, ${decodedStats()}`);
   showTrace($('loader'), LIGHT ? 'Images légères (téléphone)' : 'Images HD');
   trace('boot ' + (LIGHT ? 'images légères' : 'images HD') + ' · écran ' + screen.width + '×' + screen.height + ' ×' + (window.devicePixelRatio || 1));
   seedJournal();
@@ -191,8 +192,8 @@ async function boot() {
     imgReady($('cabBg'), URLS.cab_in), imgReady($('hudImg'), URLS.hud),
     imgReady($('imgShop'), URLS.btnshop), imgReady($('imgQuests'), URLS.btnquests), imgReady($('imgKdx'), URLS.btn_kinedex), imgReady($('hudCvImg'), URLS.cv),
     ...canvasImgs.map(loadImg),
-    /* light pictures (phones): the six intro pictures are not kept decoded, they only show once */
-    ...Object.keys(ASSETS).filter((k) => (LIGHT ? /_(happy|think|scared|joy)$|^goblin$|^card_/ : /_(happy|think|scared|joy)$|^goblin$|^card_|^intro\d/).test(k)).map((k) => loadImg(k))
+    /* phones (LIGHT): the portraits and intro pictures are not kept decoded in advance; the page decodes them when they show */
+    ...(LIGHT ? [] : Object.keys(ASSETS).filter((k) => /_(happy|think|scared|joy)$|^goblin$|^card_|^intro\d/.test(k)).map((k) => loadImg(k)))
   ]);
   TitleFX.logoPts = sampleOpaque($('logoImg'), { x: 532, y: 6, w: 606, h: 312 }, 260, 240, 170);
   TitleFX.pillPts = sampleOpaque($('pillImg'), { x: 600, y: 710, w: 471, h: 123 }, 80, 240, 200);

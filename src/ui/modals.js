@@ -1,3 +1,4 @@
+import { trace } from '../core/trace.js';
 import { AudioSys } from '../audio/audio.js';
 import { Compta } from '../compta/ledger.js';
 import { state } from '../core/save.js';
@@ -17,6 +18,7 @@ const MODALS = ['shop', 'quests', 'settings', 'form', 'reward', 'levelup', 'clas
 export const modalOpen = () => MODALS.some((id) => !$(id).hidden);
 export const blocked = () => state.busy || Talk.active || modalOpen() || Fade.active || Clouds.anim || Intro.active;
 export function openModal(id) {
+  trace('fenêtre ' + id);
   hideToast();
   if (id === 'quests') renderQuests();
   if (id === 'settings') syncSettings();

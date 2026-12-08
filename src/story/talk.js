@@ -1,3 +1,4 @@
+import { trace } from '../core/trace.js';
 import { AudioSys } from '../audio/audio.js';
 import { URLS } from '../core/assets.js';
 import { G } from '../core/save.js';
@@ -96,6 +97,7 @@ export const Talk = {
     while (t.scrollHeight > avail + 2 && fs > 25) { fs -= 2; t.style.fontSize = fs + 'px'; }
   },
   async say(w, expr, raw) {
+    trace('dialogue ' + w + ' : ' + String(raw).slice(0, 40));
     await this.actor(w, expr); await this.type(w, raw);
     return new Promise((res) => { this.waiting = res; });
   },

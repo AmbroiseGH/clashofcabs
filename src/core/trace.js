@@ -30,7 +30,7 @@ export function setProbe(fn) { probe = fn; }
 setInterval(() => { cur.alive = Math.round((Date.now() - T0) / 1000); try { if (probe) cur.info = probe(); } catch (e) {} save(); }, 5000);
 /* called once the DOM is there: shows what happened at the previous launch, if it did not end normally */
 export function showTrace(parent, extra = '') {
-  const last = prev && !prev.clean && prev.steps && prev.steps.length ? prev.steps.slice(-5) : null;
+  const last = prev && !prev.clean && prev.steps && prev.steps.length ? prev.steps.slice(-8) : null;
   if (!last && !DEBUG) return;
   box = document.createElement('pre'); box.id = 'traceBox';
   box.textContent = last

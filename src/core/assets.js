@@ -161,6 +161,7 @@ const jobs = {};
 export function need(keys) {
   return Promise.all(keys.filter(Boolean).map((k) => {
     if (!jobs[k]) {
+      if (LIGHT && CANVAS.test(k)) trace('image ' + k);
       if (ASSETS[k]) jobs[k] = IMG_RAW[k] || !CANVAS.test(k) ? Promise.resolve() : loadImg(k);
       /* Lite: only the pictures drawn on a canvas keep a decoded Image; the others are shown by the page, which decodes them when needed */
       else jobs[k] = fetchAsset(k).then(() => (CANVAS.test(k) ? loadImg(k) : null));

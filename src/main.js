@@ -62,10 +62,11 @@ import './ui/install.js';
 
 /* ================= Main loop ================= */
 Object.assign(SCRIPTS, CONFRERE_SCRIPTS, CASTLE_SCRIPTS, DONJON_SCRIPTS, V5_SCRIPTS, V6_SCRIPTS, V7_SCRIPTS, LITE_SCRIPTS); let lastT = 0, saveT = 0;
-/* phones (LIGHT): the game moves 30 times a second instead of 60 (half the drawing work); the movements keep their speed (dt) */
-const FRAME_MS = LIGHT ? 30 : 0;
+/* phones (LIGHT): the game moves 24 times a second instead of 60 (less than half the drawing work); the movements keep their speed (dt) */
+const FRAME_MS = LIGHT ? 1000 / 24 : 0; let due = 0;
 function frame(t) {
-  if (FRAME_MS && lastT && t - lastT < FRAME_MS) { requestAnimationFrame(frame); return; }
+  /* on a 60 Hz screen the updates alternate 2 and 3 screen frames apart: 24 a second on average */
+  if (FRAME_MS) { if (t < due - 6) { requestAnimationFrame(frame); return; } due = Math.max(due + FRAME_MS, t - FRAME_MS / 2); }
   const dt = Math.min(0.05, (t - (lastT || t)) / 1000); lastT = t;
   saveT += dt; if (saveT > 4) { saveT = 0; if (state.started && (G.sess.state === 'run' || G.cab.build || G.letters.length || Mine.on())) persist(); }
   if (state.screen === 'title') { if (!LIGHT) TitleFX.update(dt); }   // phones: no floating motes and leaves on the title

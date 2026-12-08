@@ -41,11 +41,8 @@
 <script type="module" src="src/main.js"></script>
 </head>
 <body>
-<!-- v6.1 : écran noir du studio au lancement (logo « Frank Takashi Studios » en deux temps, calé sur les deux impacts de son son) -->
-<div id="splash" aria-label="Frank Takashi Studios présente">
-  <div class="sp-logo"><span class="sp-flare"></span><div class="sp-part sp-top"><img class="sp-base" src="assets/studio_logo.webp" alt="Frank Takashi Studios"><img class="sp-shine" src="assets/studio_logo.webp" alt=""></div><div class="sp-part sp-bot"><img class="sp-base" src="assets/studio_logo.webp" alt=""><img class="sp-shine" src="assets/studio_logo.webp" alt=""></div></div>
-  <div class="sp-hint" id="spHint" hidden>Touche l'écran</div>
-</div>
+<!-- L'écran du studio (Frank Takashi Studios) a été retiré : le jeu s'ouvre directement sur le chargement Clash of Cab's.
+     Pour le remettre : reprendre le bloc #splash de l'historique git (ui/splash.js ne fait rien quand il est absent). -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="gCoin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe46b"/><stop offset=".55" stop-color="#ffbf1f"/><stop offset="1" stop-color="#e08a00"/></linearGradient>

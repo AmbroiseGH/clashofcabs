@@ -12,7 +12,7 @@ Jeu pédagogique de gestion de cabinet de kinésithérapie : du diplôme au cabi
 
 **Version 6.4 :** bouton « Installer le jeu » sur l'écran titre et dans les Réglages : le jeu s'installe comme une appli sur ordinateur, Android, iPhone et iPad, sans passer par un store.
 
-**Décembre 2026 :** au lancement, le logo « Michigan » laisse la place au logo **Frank Takashi Studios**, avec un jingle de dojo court (koto puis coup de taiko, `assets/dojo.mp3`).
+**Décembre 2026 :** au lancement, le logo « Michigan » laisse la place au logo **Frank Takashi Studios**, en deux temps sur les deux impacts de son son (`assets/studio_hit.mp3`) : « FRANK TAKASHI » au premier, « STUDIOS » au second.
 
 **Le parcours :** démarches → remplacements chez Thomas Cassmoildeau (Mériniaque) et Julien Coulommiers (Maransin, à vélo) → assistanat chez Mathieu Motpourmot (La Réunion, en bateau) → ton propre cabinet à Mériniaque → missions chez Chad Cook (Michigan, en jet) et Suzie Taillebois (la Lune, en fusée).
 

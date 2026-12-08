@@ -3,7 +3,7 @@
      mélanger des fichiers de l'ancienne et de la nouvelle version juste après une mise à jour) ;
    - images, sons, polices : cache d'abord, ils changent rarement.
    Si vous remplacez une image ou un son en gardant le même nom, augmentez VERSION. */
-const VERSION = 'v16';
+const VERSION = 'v17';
 const CACHE = 'clash-of-cabs-' + VERSION;
 
 /* Le lien robhulk2004-svg.github.io (celui du QR code de la bande-annonce) est fermé tant que le jeu n'est pas prêt

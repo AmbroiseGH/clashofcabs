@@ -162,6 +162,7 @@ export function need(keys) {
 const LITE_SKIP = /^(map_reunion|map_michigan|map_moon|c39|chad_|av_chad|c43|clement_|av_clement|v_cowboy|v_mini|c44|suzie_|av_suzie|v_alien|alien_|av_alien|fusee|cab_l[2-9]|cab_s\d|cab_in_[RML]$|veh_bateau|veh_jet|c3[345]$|gabriel_|mathis_|paul_|av_gabriel|av_mathis|av_paul|mathieu_|av_mathieu|qte_|qd_|c5[0-3]$)/;   // the fraud mini-game and the guests (c50–c53) ask for theirs with need()
 export async function loadLater() {
   const keys = Object.keys(LATER).filter((k) => !LITE_SKIP.test(k));
-  for (let i = 0; i < keys.length; i += 6) { trace(`images en arrière-plan ${i}/${keys.length} : ${keys.slice(i, i + 6).join(' ')}`); await need(keys.slice(i, i + 6)); }
+  const step = LIGHT ? 3 : 6;   // phones: fewer pictures decoded at once, with a short pause in between
+  for (let i = 0; i < keys.length; i += step) { if (LIGHT && i) await new Promise((r) => setTimeout(r, 120)); trace(`images en arrière-plan ${i}/${keys.length} : ${keys.slice(i, i + step).join(' ')}`); await need(keys.slice(i, i + step)); }
   trace('images en arrière-plan : terminé');
 }

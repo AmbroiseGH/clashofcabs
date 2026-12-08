@@ -202,13 +202,18 @@ async function boot() {
   const go = () => {
     if (state.started || Splash.active) return; state.started = true;
     loader.removeEventListener('pointerdown', go); removeEventListener('keydown', key); clearInterval(tipTimer);
-    AudioSys.unlock(); AudioSys.startMusic(); AudioSys.pop();
+    /* ?sans=musique,fond,titre (phones, to find what makes a page crash): leave out the music, the background loading, the title's effects */
+    const NO = new URLSearchParams(location.search).get('sans') || '';
+    AudioSys.unlock(); if (!/musique/.test(NO)) AudioSys.startMusic(); AudioSys.pop(); trace('musique lancée');
     setTimeout(() => AudioSys.loadThemes(), 1500);
-    /* the rest of the game (other maps, interiors, characters) loads in the background */
-    loadLater();
+    /* the rest of the game (other maps, interiors, characters) loads in the background;
+       on phones it waits until the title screen has settled, so that both do not pile up at the same moment */
+    if (!/fond/.test(NO)) { if (LIGHT) setTimeout(loadLater, 4000); else loadLater(); }
+    if (LIGHT || /titre/.test(NO)) document.documentElement.classList.add('calm-title');
 
     trace('écran touché');
     showTitle(); trace('écran titre');
+    let fr = 0; const tick = () => { fr++; if (fr === 1 || fr === 10 || fr === 60 || fr === 180) trace('écran titre : image ' + fr); if (fr < 180) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
     loader.classList.add('out'); setTimeout(() => { loader.hidden = true; }, 700);
     if (viaKeyboard) setTimeout(() => playBtn.focus({ preventScroll: true }), 2600);
   };

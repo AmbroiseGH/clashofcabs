@@ -8,3 +8,13 @@
 #traceBox{position:absolute;left:24px;top:24px;z-index:5;max-width:900px;margin:0;padding:14px 18px;border-radius:14px;background:rgba(10,20,50,.82);color:#fff;font:600 22px/1.35 "Nunito",system-ui,sans-serif;white-space:pre-wrap;pointer-events:none}
 /* phones (LIGHT, core/assets.js): the blurred backdrop behind the stage costs a big graphics buffer; a plain dimmed picture is enough */
 html.light #backdrop{filter:brightness(.34) saturate(1.2)}
+/* phones (html.calm-title, main.js): a calmer title screen. Its effects (a brightness filter on the whole scene while it zooms,
+   the sun rays blended with a mask, the shine sweeps inside the masked logo and button, every character on its own layer)
+   all start together when the screen is touched, which costs big graphics buffers at once on an iPhone. */
+html.calm-title .title.intro .cam{animation:camIntroCalm 2.4s cubic-bezier(.16,.84,.3,1) both}
+@keyframes camIntroCalm{from{transform:scale(1.08)}to{transform:scale(1)}}
+html.calm-title .title.idle .cam{animation:none}
+html.calm-title .rays{display:none}
+html.calm-title .shine{display:none}
+html.calm-title .char{will-change:auto;animation:none}
+html.calm-title .logo-mask{animation:none}

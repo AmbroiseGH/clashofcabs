@@ -145,7 +145,9 @@ export async function fetchAsset(key) {
   /* phones: no copy of the file kept in the page; the picture is read straight from the browser's cache when shown */
   if (LIGHT && !core) return setUrl(key, url);
   try {
-    const res = await fetch(url);
+    /* phones: the pictures of the title screen were asked for by index.html while the code downloaded (window.__early) */
+    const early = window.__early && window.__early[url]; if (early) delete window.__early[url];
+    const res = (early && await early) || await fetch(url);
     if (!res.ok) throw new Error(res.status);
     const len = +res.headers.get('content-length'); if (len && core) expected[key] = len;
     let blob;

@@ -16,6 +16,16 @@
 <meta name="apple-mobile-web-app-title" content="Clash of Cab's Lite">
 <!-- « Installer le jeu » : Chrome, Edge et Android proposent l'installation très tôt ; on garde leur offre pour notre bouton (ui/install.js) -->
 <script>window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__bip = e; });</script>
+<!-- Lite, téléphones : les images de l'écran de chargement et de l'écran titre sont demandées tout de suite, pendant que le code se télécharge
+     (src/core/assets.js reprend ces réponses au lieu de les redemander : window.__early). Mêmes fichiers que TITLE_KEYS sur téléphone (pathOf). -->
+<script>(function () { try {
+  var q = location.search, ua = navigator.userAgent || '';
+  var phone = /iPhone|iPod|iPad|Android/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (!window.fetch || /[?&]hd(=|&|$)/.test(q) || !(phone || /[?&]leger(=|&|$)/.test(q))) return;
+  var E = window.__early = {};
+  ['assets/logo_clean.webp', 'assets/m/title.webp', 'assets/logo.webp', 'assets/pill.webp', 'assets/m/char_l.webp', 'assets/m/char_w.webp', 'assets/m/char_r.webp']
+    .forEach(function (u) { E[u] = fetch(u).catch(function () { return null; }); });
+} catch (e) {} })();</script>
 <link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/lilita-one-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles/fonts.css">

@@ -2,7 +2,7 @@ import { AudioSys } from '../audio/audio.js';
 import { URLS } from '../core/assets.js';
 import { ordreSeconds } from '../core/prefs.js';
 import { G, gx, persist, state } from '../core/save.js';
-import { $, esc, frSpace } from '../core/utils.js';
+import { $, esc, frSpace, setHTML } from '../core/utils.js';
 import { A_CLAUSES, M_CLAUSES, R_CLAUSES } from '../data/contracts.js';
 import { TOWN_CABS } from '../data/town-map.js';
 import { Fade } from '../fx/transitions.js';
@@ -51,7 +51,7 @@ export const Letters = {
     if (!l) return;
     const ready = l.t <= 0;
     el.classList.toggle('ready', ready);
-    el.innerHTML = `${ICON.envelope}<span>${ready ? 'Réponse de l’Ordre !' : `Avis de l’Ordre · ${Math.ceil(l.t)} s`}</span>`;
+    setHTML(el, `${ICON.envelope}<span>${ready ? 'Réponse de l’Ordre !' : `Avis de l’Ordre · ${Math.ceil(l.t)} s`}</span>`);   // once a second, not every frame
   },
   async openReady() {
     const l = this.ready()[0]; if (!l || blocked()) return;

@@ -1,5 +1,5 @@
 import { AudioSys } from '../audio/audio.js';
-import { IMG, URLS, need } from '../core/assets.js';
+import { IMG, LIGHT, URLS, need, park, unpark } from '../core/assets.js';
 import { prefs } from '../core/prefs.js';
 import { G, gx, persist, state } from '../core/save.js';
 import { $, TEST, clamp, esc, fmt, frSpace, lerp, rand, randi, reduceMotion, wait } from '../core/utils.js';
@@ -108,6 +108,7 @@ export const Fraude = {
     state.busy = false; this.opening = false;
     this.active = true; this.phase = 'ready'; this.free = !!free;
     const root = $('fraude'); root.hidden = false; root.classList.remove('caught', 'playing', 'ended');
+    unpark($('frBack')); unpark($('frFront'));
     $('frReady').hidden = false; $('frEnd').hidden = true; $('frCount').innerHTML = '';
     $('frGo').disabled = false; $('frGo').querySelector('span').textContent = 'Lancer la fraude';
     $('frRules').innerHTML = frSpace(FRAUDE.rules.replace('{acte}', fmt(FRAUDE.acte)) + (this.free ? `<br><span class="fr-free">${FRAUDE.freeNote}</span>` : ''));
@@ -126,8 +127,16 @@ export const Fraude = {
   },
   close() {
     $('fraude').hidden = true; this.active = false; this.phase = 'idle'; this.stopAudio(0.3); this.releaseAll();
+    this.lighten();
     if (AudioSys.playing && !AudioSys.src) AudioSys.play(AudioSys.theme, 1.5);
     Room.syncUi(); refreshGuide();
+  },
+  /* phones: once the mini-game is over, give back its memory (the decoded song weighs 55 MB, the two drawing surfaces 16 MB);
+     the next game fetches the song again from the browser's cache while its rules show */
+  lighten() {
+    if (!LIGHT) return;
+    park($('frBack')); park($('frFront'));
+    this.buffer = null; this.loading = null;
   },
   resetPlay() {
     const off = SONG.offset || 0;
@@ -680,9 +689,10 @@ export const Fraude = {
     state.busy = true;
     await Talk.open(); await SCRIPTS.fraudeCaught(this.cash); await Talk.close(true);
     state.busy = false;
-    const loot = this.cash, hits = this.hits;
+    const loot = this.cash, hits = this.hits, buffer = this.buffer;
     $('fraude').hidden = true; this.active = false; this.phase = 'idle';
-    await Donjon.jail({ loot, hits, buffer: this.buffer, free: this.free });
+    this.lighten();
+    await Donjon.jail({ loot, hits, buffer, free: this.free });
   },
   drawDamien(c, dt) {
     const d = this.damien; d.t += dt;

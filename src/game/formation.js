@@ -1,7 +1,7 @@
 import { AudioSys } from '../audio/audio.js';
 import { formationSeconds } from '../core/prefs.js';
 import { G, persist, state } from '../core/save.js';
-import { $, clamp, esc } from '../core/utils.js';
+import { $, clamp, esc, setText } from '../core/utils.js';
 import { ITEMS } from '../data/shop-items.js';
 import { Fade } from '../fx/transitions.js';
 import { Intro } from '../scenes/intro.js';
@@ -62,6 +62,9 @@ export const Formation = {
     const tr = G.training; el.hidden = !tr || !['town', 'cabinet', 'ordre'].includes(state.screen);
     if (!tr) return;
     const k = clamp(1 - tr.t / (tr.dur || 1), 0, 1);
-    el.innerHTML = `<span class="fc-fill" style="width:${(k * 100).toFixed(1)}%"></span>${SVGART.cap}<span>${esc(ITEMS[tr.id].name.replace('Formation ', ''))} · ${tr.t > 0 ? Math.ceil(tr.t) + ' s' : 'terminée !'}</span>`;
+    /* built once per formation; then, every frame, only the bar's width and (once a second) the text change */
+    if (el.__id !== tr.id || !el.firstElementChild) { el.innerHTML = `<span class="fc-fill"></span>${SVGART.cap}<span></span>`; el.__id = tr.id; }
+    el.firstElementChild.style.width = `${(k * 100).toFixed(1)}%`;
+    setText(el.lastElementChild, `${ITEMS[tr.id].name.replace('Formation ', '')} · ${tr.t > 0 ? Math.ceil(tr.t) + ' s' : 'terminée !'}`);
   }
 };

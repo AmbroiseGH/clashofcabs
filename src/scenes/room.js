@@ -2,7 +2,7 @@ import { Fraude } from '../game/fraude.js';
 import { AudioSys } from '../audio/audio.js';
 import { IMG, URLS } from '../core/assets.js';
 import { G, gx, state, workplace } from '../core/save.js';
-import { $, AH, AW, KX, KY, clamp, esc, frSpace, lerp, pick, rand, randi } from '../core/utils.js';
+import { $, AH, AW, clamp, esc, frSpace, KX, KY, lerp, pick, rand, randi, setText } from '../core/utils.js';
 import { ECO } from '../data/economy.js';
 import { LAYOUTS, ROOM, STATIONS, useLayout } from '../data/room.js';
 import { ITEMS } from '../data/shop-items.js';
@@ -295,7 +295,7 @@ export const Room = {
     if (vm && tb.dataset.cab !== this.cab) { tb.dataset.cab = this.cab; const C = TOWN_CABS[this.cab]; tb.innerHTML = `<img src="${URLS['av_' + C.who] || `assets/av_${C.who}.webp`}" alt=""><span>Parler à ${esc(C.first)}</span>`; ob.innerHTML = `${ICON.board}<span>Voir son offre</span>`; }
     if (!bar.hidden) {
       $('sbFill').style.width = (Session.progress() * 100).toFixed(1) + '%';
-      $('sbTime').textContent = Session.label();
+      setText($('sbTime'), Session.label());
     }
   }
 };

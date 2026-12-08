@@ -2,7 +2,7 @@ import { AudioSys } from '../audio/audio.js';
 import { URLS } from '../core/assets.js';
 import { prefs } from '../core/prefs.js';
 import { G, gx, persist, state, working } from '../core/save.js';
-import { $, KX, KY, TEST, clamp, deName, esc, eur2, fmt, frSpace, rand, reduceMotion, wait } from '../core/utils.js';
+import { $, clamp, deName, esc, eur2, fmt, frSpace, KX, KY, rand, reduceMotion, setHTML, setText, TEST, wait } from '../core/utils.js';
 import { ECO } from '../data/economy.js';
 import { NGAP } from '../data/ngap.js';
 import { MISSIONS } from '../data/offers.js';
@@ -202,13 +202,13 @@ export const Day = {
     const box = $('dayCoins');
     if (!running) { if (box.childElementCount) box.innerHTML = ''; return; }
     const total = this.total();
-    $('dayCount').textContent = `${d.treated} / ${total}`;
-    $('dayCash').textContent = `${fmt(d.cash)} €`;
+    setText($('dayCount'), `${d.treated} / ${total}`);
+    setText($('dayCash'), `${fmt(d.cash)} €`);
     $('dayFill').style.width = (this.progress() * 100).toFixed(1) + '%';
     const care = $('btnCare'), can = this.canStart(), waiting = this.pts.some((p) => p.st === 'queue');
     care.classList.toggle('off', !can); care.classList.toggle('hot', can);
-    $('careSub').textContent = can ? 'Le patient suivant t’explique son problème' : waiting ? 'Tous tes postes sont pris' : d.arrived < total ? 'En attente du prochain patient…' : 'Plus de patients aujourd’hui';
-    if (d.combo) { const c = $('dayCombo'); c.innerHTML = `Combo <b>×${d.combo}</b><small>${d.bonus < DAY.maxBonus ? `${DAY.step - (d.combo % DAY.step)} bonne${DAY.step - (d.combo % DAY.step) > 1 ? 's' : ''} prise${DAY.step - (d.combo % DAY.step) > 1 ? 's' : ''} en charge pour un patient de plus` : 'agenda plein !'}</small>`; c.classList.toggle('pop', this.pulse > 0); }
+    setText($('careSub'), can ? 'Le patient suivant t’explique son problème' : waiting ? 'Tous tes postes sont pris' : d.arrived < total ? 'En attente du prochain patient…' : 'Plus de patients aujourd’hui');
+    if (d.combo) { const c = $('dayCombo'); setHTML(c, `Combo <b>×${d.combo}</b><small>${d.bonus < DAY.maxBonus ? `${DAY.step - (d.combo % DAY.step)} bonne${DAY.step - (d.combo % DAY.step) > 1 ? 's' : ''} prise${DAY.step - (d.combo % DAY.step) > 1 ? 's' : ''} en charge pour un patient de plus` : 'agenda plein !'}</small>`); c.classList.toggle('pop', this.pulse > 0); }
     /* cash buttons */
     const st = Room.stations(), want = new Map();
     for (const p of this.pts) if (p.st === 'done') want.set(p.id, p);

@@ -1,6 +1,6 @@
 import { AudioSys } from '../audio/audio.js';
 import { prefs } from '../core/prefs.js';
-import { URLS, need } from '../core/assets.js';
+import { LIGHT, URLS, need } from '../core/assets.js';
 import { G, gx, persist, state } from '../core/save.js';
 import { $, AH, AW, TEST, fmt, frSpace, pick, rand, wait } from '../core/utils.js';
 import { FRAUDE_SONG } from '../data/fraude-song.js';
@@ -171,6 +171,7 @@ export const Donjon = {
     this.music = { s, g };
   },
   stopMusic() {
+    if (LIGHT) this.buf = null;   // phones: the song of the fraud (55 MB decoded) is let go when the music stops (on the way out)
     const m = this.music; this.music = null; if (!m) return;
     const t = AudioSys.ctx.currentTime; try { m.g.gain.setValueAtTime(m.g.gain.value, t); m.g.gain.linearRampToValueAtTime(0.0001, t + 0.6); m.s.stop(t + 0.7); } catch (e) {}
   },

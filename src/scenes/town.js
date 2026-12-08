@@ -2,7 +2,7 @@ import { AudioSys } from '../audio/audio.js';
 import { IMG, URLS } from '../core/assets.js';
 import { LITE } from '../core/lite.js';
 import { G, state, workplace } from '../core/save.js';
-import { $, clamp, esc, fmt, frSpace, lerp, pick, rand, randi } from '../core/utils.js';
+import { $, clamp, esc, fmt, frSpace, lerp, pick, rand, randi, setHTML, setText } from '../core/utils.js';
 import { META } from '../data/sprites.js';
 import { NAMES } from '../data/street-questions.js';
 import { CAB_K, TOWN_CABS } from '../data/town-map.js';
@@ -523,7 +523,7 @@ export const Town = {
       const label = away ? 'Y aller' : 'Accueillir', gt = go.querySelector('.go-txt'); if (gt.textContent !== label) gt.textContent = label;
       w.querySelector('.coin').hidden = st !== 'ready';
       const bar = w.querySelector('.wbar'); bar.hidden = st !== 'run';
-      if (st === 'run') { bar.querySelector('.wfill').style.width = (Session.progress() * 100).toFixed(1) + '%'; bar.querySelector('.wtxt').textContent = Session.label(); }
+      if (st === 'run') { bar.querySelector('.wfill').style.width = (Session.progress() * 100).toFixed(1) + '%'; setText(bar.querySelector('.wtxt'), Session.label()); }
       w.classList.toggle('away', away);
     }
     const s = d.site, bd = G.cab.build;
@@ -532,7 +532,7 @@ export const Town = {
       const C = TOWN_CABS.C, b = bldBox('C');
       this.pin(s, C.cx, bd.to === 1 ? C.cy - 75 : b.y - 20);
       s.querySelector('.wfill').style.width = (clamp(bd.t / bd.dur, 0, 1) * 100).toFixed(1) + '%';
-      s.querySelector('.wtxt').innerHTML = `${ICON.hammer}<span>${bd.to === 1 ? 'Construction' : 'Niveau ' + bd.to} · ${Math.ceil(Math.max(0, bd.dur - bd.t))} s</span>`;
+      setHTML(s.querySelector('.wtxt'), `${ICON.hammer}<span>${bd.to === 1 ? 'Construction' : 'Niveau ' + bd.to} · ${Math.ceil(Math.max(0, bd.dur - bd.t))} s</span>`);
       if (wp === 'C' && !w.hidden) w._pin = [pos.x, pos.y, 62];
     }
     /* the mine: redevances of your assistants, above your cabinet */
@@ -571,7 +571,7 @@ export const Town = {
         b.addEventListener('click', () => { if (blocked()) return; const n2 = this.npcs.find((x) => x.id === id); if (n2 && n2.onClick) { AudioSys.tap(); n2.onClick(n2); } });
         return b;
       });
-      const t = el.querySelector('.npc-txt'); if (t.textContent !== n.bubble) t.textContent = frSpace(n.bubble);
+      setText(el.querySelector('.npc-txt'), frSpace(n.bubble));
       /* v6.3: the surprise guests have their own colour, and Doc Échografikos can speak a whole sentence */
       if (n.cls && !el.classList.contains(n.cls)) el.classList.add(n.cls);
       el.classList.toggle('say', !!n.say && n.bubble.length > 3);

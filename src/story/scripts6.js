@@ -39,7 +39,7 @@ export const V6_SCRIPTS = {
   },
   /* ----- the space base: the rocket for the Moon ----- */
   async baseInfo() {
-    await say('mentor', 'happy', "La base spatiale de Mériniaque ! D'ici décolle la fusée pour la Lune, où travaille Suzie Taillebois, la seule kiné à 384 400 km à la ronde.");
+    await say('mentor', 'happy', "La base spatiale de Mérignac ! D'ici décolle la fusée pour la Lune, où travaille Suzie Taillebois, la seule kiné à 384 400 km à la ronde.");
     await say('mentor', 'think', `Une fusée, ça coûte une fortune : ${fmt(ITEMS.fusee.price)} €. C'est la dernière étape du jeu ! Elle est dans la Boutique, onglet Véhicules.`);
   },
   async rocketHint() {

@@ -33,7 +33,7 @@ export function renderQuests() {
     const task = firstUndone();
     html += `<div class="qsub">${frSpace('Démarches post-diplôme · dans l’ordre')}</div>` + ORDER.map((id, i) => qRow({ n: i + 1, title: STEPS[id].title, done: !!G.steps[id], cur: task === id, xp: STEPS[id].xp })).join('');
   } else if (tab === 'bonus') {
-    html += `<div class="qsub">${frSpace('Explore le monde : Mériniaque, Maransin, La Réunion, le Michigan… et la Lune')}</div>` + QUESTS.bonus.map((q) => qRow({ n: '★', title: q.title, done: !!G.q[q.id], cur: false, xp: q.xp, open: true })).join('');
+    html += `<div class="qsub">${frSpace('Explore le monde : Mérignac, Maransin, La Réunion, le Michigan… et la Lune')}</div>` + QUESTS.bonus.map((q) => qRow({ n: '★', title: q.title, done: !!G.q[q.id], cur: false, xp: q.xp, open: true })).join('');
     html += `<p class="qnote">${frSpace('Les bâtiments de la ville (URSSAF, CARPIMKO, syndicats, assurances, cabane de la CPAM) ont chacun leurs questions. Les flèches au bord de la carte mènent aux autres destinations.')}</p>`;
   } else {
     const list = QUESTS[tab], first = list.find((q) => !G.q[q.id]);

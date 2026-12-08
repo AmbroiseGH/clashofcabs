@@ -6,7 +6,7 @@ export const OFFER_DEFS = {
   stc2: { cab: 'X', months: 3, H: 6800, r: 0.22, km: 45, housing: true, bad: [], extra: ['concurrence'], why: 'Désert médical', pitch: "« Les patients de Maransin te réclament ! Même contrat, même logement. »" },
   pins3: { cab: 'A', months: 3, H: 5800, r: 0.22, km: 5, bad: ['cps'], why: 'Arrêt maladie', pitch: "« Je suis en arrêt trois mois, j'ai besoin de toi ! »" }
 };
-/* v6: only Thomas (Mériniaque) and Julien (Maransin) look for remplaçants; Étienne doesn't need one */
+/* v6: only Thomas (Mérignac) and Julien (Maransin) look for remplaçants; Étienne doesn't need one */
 export const BOARD_ORDER = ['pins1', 'stc1', 'pins2', 'stc2', 'pins3'];
 /* ---------- The missions abroad (titulaire, during a trip): a month in the cabinet of Chad Cook, then of Suzie Taillebois ----------
    No NGAP there: the host pays you for each patient you treat. Suzie's mission on the Moon is the last one of the game. */

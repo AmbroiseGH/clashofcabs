@@ -69,7 +69,7 @@ const ACTIONS = {
   goReunion: ['Destinations', 'Aller à La Réunion', () => { G.flags.adminMaps = true; setTimeout(() => Travel.go('reunion'), 300); }, true],
   goMichigan: ['Destinations', 'Aller au Michigan', () => { G.flags.adminMaps = true; setTimeout(() => Travel.go('michigan'), 300); }, true],
   goMoon: ['Destinations', 'Aller sur la Lune', () => { G.flags.adminMaps = true; setTimeout(() => Travel.go('moon'), 300); }, true],
-  goMain: ['Destinations', 'Retour à Mériniaque', () => { setTimeout(() => Travel.go('main'), 300); }, true],
+  goMain: ['Destinations', 'Retour à Mérignac', () => { setTimeout(() => Travel.go('main'), 300); }, true],
   stock: ['Cabinet', 'Fournitures pleines (6 mois)', () => { for (const id in STOCK) G.stock[id] = 6; }],
   noStock: ['Cabinet', 'Vider les fournitures', () => { for (const id in STOCK) G.stock[id] = 0; }],
   boost: ['Cabinet', 'Repas boost (+8 %)', () => { G.boost = { id: 'rougail', name: 'Rougail saucisse', k: 0.08, months: 1 }; }],

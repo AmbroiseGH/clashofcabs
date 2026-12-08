@@ -9,7 +9,7 @@ export const CHEST_PRICE = 1000;
 /* The 22 cards. name: as printed on the card · who: the portrait and voice in the dialogues · lore: key of data/lore.js
    role: who he or she is in the game · quote: a line of the character · meet: where you meet him or her */
 export const KX = {
-  thomas: { name: 'Thomas Cassmoildeau', who: 'thomas', lore: 'thomas', role: 'Titulaire à Mériniaque', quote: 'Sonora… Je ne peux rien te raconter. Mais la musique !', meet: 'Ton tout premier remplacement, au cabinet de Mériniaque.' },
+  thomas: { name: 'Thomas Cassmoildeau', who: 'thomas', lore: 'thomas', role: 'Titulaire à Mérignac', quote: 'Sonora… Je ne peux rien te raconter. Mais la musique !', meet: 'Ton tout premier remplacement, au cabinet de Mérignac.' },
   julien: { name: 'Julien Coulommiers', who: 'julien', lore: 'julien', role: 'Titulaire à Maransin', quote: 'Squat, soulevé de terre, tractions. Et le reste, c’est du gainage.', meet: 'Son cabinet est à Maransin : il y faut un vélo.' },
   etienne: { name: 'Étienne Poulet', who: 'etienne', lore: 'etienne', role: 'Confrère du Cabinet Basquaise', quote: 'Une bonne piperade, et tes patients reviennent. Garanti.', meet: 'Au Cabinet Basquaise, en ville.' },
   gabriel: { name: 'Gabriel', who: 'gabriel', lore: 'gabriel', role: 'Kiné gamer et streamer', quote: 'GG ! Encore un patient remis sur pied.', meet: 'Il peut devenir ton assistant ou ton remplaçant.' },

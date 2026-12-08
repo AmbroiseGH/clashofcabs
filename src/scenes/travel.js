@@ -29,7 +29,7 @@ import { blocked } from '../ui/modals.js';
 import { Shop } from '../ui/shop.js';
 
 /* ================= Travelling between the maps: Maransin (vélo), La Réunion (bateau), le Michigan (jet), la Lune (fusée) ================= */
-const LABEL = { main: 'Mériniaque', maransin: 'Maransin', reunion: 'La Réunion', michigan: 'Michigan', moon: 'La Lune' };
+const LABEL = { main: 'Mérignac', maransin: 'Maransin', reunion: 'La Réunion', michigan: 'Michigan', moon: 'La Lune' };
 export const VEH = { maransin: 'velo', reunion: 'bateau', michigan: 'jet', moon: 'fusee' };
 const VEH_IMG = { velo: 'veh_velo', bateau: 'veh_bateau', jet: 'veh_jet', fusee: 'fusee' };
 const FACE = { velo: 1, bateau: 1, jet: -1 };          // the picture looks to the right (1) or to the left (-1)
@@ -53,7 +53,7 @@ export const Travel = {
   label(to) { return LABEL[to] || to; },
   open(to) {
     if (to === 'main') return true;
-    if (!liteMapOpen(to)) return false;   // Lite: only Mériniaque (and Maransin during the trial year)
+    if (!liteMapOpen(to)) return false;   // Lite: only Mérignac (and Maransin during the trial year)
     if (G.flags.adminMaps) return true;
     if (to === 'maransin') return !!G.veh.velo || workplace() === 'X';
     if (to === 'reunion') return !!G.veh.bateau || workplace() === 'R';
@@ -188,8 +188,8 @@ export const Travel = {
     if (P.act === 'cpam') { state.busy = true; await Talk.open(); await SCRIPTS.cpamHut(); await Talk.close(); state.busy = false; refreshGuide(); return; }
     if (P.act === 'base') { if (this.open('moon')) return this.go('moon'); state.busy = true; await Talk.open(); await SCRIPTS.baseInfo(); await Talk.close(); state.busy = false; Shop.open('vehicules', 'fusee'); return; }
     if (P.act === 'rocket') return this.go('main');
-    if (P.act === 'port') { if (this.open('reunion')) return this.go('reunion'); return toast('Le port de Mériniaque : les voiliers partent pour La Réunion. Il te faut un <b>bateau</b> (Boutique, onglet Véhicules).', 4200); }
-    if (P.act === 'phare') return toast('Le phare de Mériniaque guide les bateaux… et les kinés qui cherchent leur voie !', 3600);
+    if (P.act === 'port') { if (this.open('reunion')) return this.go('reunion'); return toast('Le port de Mérignac : les voiliers partent pour La Réunion. Il te faut un <b>bateau</b> (Boutique, onglet Véhicules).', 4200); }
+    if (P.act === 'phare') return toast('Le phare de Mérignac guide les bateaux… et les kinés qui cherchent leur voie !', 3600);
     if (P.act === 'plot') return toast('Terrain à vendre… Un futur cabinet ? Le tien se construira sur le terrain près de la tour de l’Ordre.');
     if (P.act === 'eglise') return toast(G.map === 'maransin' ? 'Le clocher de Maransin sonne midi. Dans un désert médical, le kiné du village est un soignant précieux !' : 'La petite église de Saint-Gilles, au milieu des palmiers.', 3800);
     if (P.act === 'moulin') return toast('Le vieux moulin de Maransin tourne toujours… plus lentement qu’un patient lombalgique au réveil.', 3600);
@@ -246,7 +246,7 @@ const Cine = {
     await Promise.all([cam, a ? a.finished.catch(() => {}) : null]);
     this.clear();
   },
-  /* the rocket: from the base spatiale of Mériniaque (or from the pad of the Moon) */
+  /* the rocket: from the base spatiale of Mérignac (or from the pad of the Moon) */
   async launch(from) {
     if (fast()) return;
     const pad = from === 'moon' ? [866, 250] : [1290, 196];

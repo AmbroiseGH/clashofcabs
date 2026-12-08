@@ -173,7 +173,7 @@ export const SCRIPTS = {
     await say('mentor', 'happy', `Te voilà ${gx('assistant libéral', 'assistante libérale')} chez Mathieu, à La Réunion ! Tu travailles à ses côtés, dans son cabinet de Saint-Gilles.`);
     await say('mentor', 'think', `Chaque mois, tu lui verses une redevance de ${Math.round(rate * 100)} %. Attention : ce n'est pas une rétrocession. Elle est assimilée à un loyer : une dépense déductible… mais seulement au réel !`);
     await say('mathieu', 'happy', "Et ici, on est dans un DOM : la lettre-clé vaut 2,43 € au lieu de 2,21 €. La vie est plus chère, alors les tarifs sont majorés !");
-    await say('mentor', 'happy', `Objectif : au moins ${ECO.assistMin} mois d'assistanat et ${fmt(ECO.apportMin)} € d'apport. Ensuite, tu pourras créer ton cabinet, chez toi, à Mériniaque. Touche la flèche « La Réunion » : Mathieu t'attend !`);
+    await say('mentor', 'happy', `Objectif : au moins ${ECO.assistMin} mois d'assistanat et ${fmt(ECO.apportMin)} € d'apport. Ensuite, tu pourras créer ton cabinet, chez toi, à Mérignac. Touche la flèche « La Réunion » : Mathieu t'attend !`);
   },
   async menton() {
     await say('menton', 'happy', `Bonjour, ${gx('jeune homme', 'jeune femme')} ! Mickaël Million, kiné et syndiqué depuis trente ans. Vos démarches sont faites ? Alors il me reste à vous parler des syndicats, ${G.pseudo} !`);
@@ -201,8 +201,8 @@ export const SCRIPTS = {
     await say('mentor', 'happy', `Rien ne presse : tu peux aussi rester ${gx('assistant', 'assistante')} quelques mois de plus pour économiser davantage.`);
   },
   async leaveMathieu() {
-    await say('mathieu', 'think', 'Tu t’installes ? Sur le terrain près de la tour de l’Ordre, à Mériniaque ? Et ta clause de non-concurrence, alors ?');
-    await say('player', 'think', 'Pas à moins de 2 km de ton cabinet pendant 2 ans… Mériniaque, c’est à plus de 9 000 km de Saint-Gilles !');
+    await say('mathieu', 'think', 'Tu t’installes ? Sur le terrain près de la tour de l’Ordre, à Mérignac ? Et ta clause de non-concurrence, alors ?');
+    await say('player', 'think', 'Pas à moins de 2 km de ton cabinet pendant 2 ans… Mérignac, c’est à plus de 9 000 km de Saint-Gilles !');
     await say('mathieu', 'happy', "Exact, je te taquinais ! Une clause de non-concurrence se limite dans l'espace et dans le temps : celle-là ne te bloque pas. Bonne installation !");
     await say('mentor', 'happy', "Voilà pourquoi on lit ses contrats : une clause signée t'engage. Allez, la banque a validé ton prêt : place au chantier !");
   },

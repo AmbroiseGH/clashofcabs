@@ -2,7 +2,7 @@
 
 > **Branche `lite` : la version d'essai du jeu**, pour réviser l'UE14 avant l'examen sans donner le jeu complet avant sa version finale. Le jeu officiel reste sur la branche `main`.
 >
-> - L'essai dure **une année fictive d'exercice** : les démarches (RCP, Ordre, URSSAF, CARPIMKO, CPAM), les remplacements chez Thomas (Mériniaque) et Julien (Maransin), les contrats, la cotation, les contrôles, la **première déclaration 2035**.
+> - L'essai dure **une année fictive d'exercice** : les démarches (RCP, Ordre, URSSAF, CARPIMKO, CPAM), les remplacements chez Thomas (Mérignac) et Julien (Maransin), les contrats, la cotation, les contrôles, la **première déclaration 2035**.
 > - Après le 12e mois de remplacement, **Pascale Matué** remercie le joueur d'avoir joué à la version Lite : de nouveaux personnages sont en conception (après les partiels !), un mode en ligne est à l'étude, restez branchés.
 > - On peut ensuite **continuer à jouer** (remplacements chez Thomas, passants, Kinédex, une 2035 chaque janvier), mais la **création du cabinet** et les **voyages vers les autres régions** (Maransin, La Réunion, Michigan, Lune) restent fermés jusqu'à la version finale.
 > - Le mot **« Lite »** est posé à côté du logo (écran de chargement, écran titre, HUD) et sur l'icône de l'appli, dans la police du jeu (Lilita One).
@@ -11,7 +11,7 @@
 
 Jeu pédagogique de gestion de cabinet de kinésithérapie : du diplôme au cabinet à soi, en passant par le remplacement, l'assistanat, les contrats, l'Ordre, la cotation NGAP, la compta et la 2035. Projet K5, UE14 (législation et gestion de cabinet).
 
-**Version 6 (dernière mise à jour) :** les patients exposent leur problème (41 cas cliniques tirés de nos cours : UE16 à UE23) ; on choisit la bonne prise en charge parmi trois, puis la cotation (la bonne est mise en évidence). Le tutoriel des démarches est fait par les personnages : Ninassurance (assurances), Pascale Matué (Ordre), Marvin (URSSAF), Alexandre Klopp (CARPIMKO), le gobelin de la CPAM (dans sa cabane) et Mickaël Million (syndicats). Les assistants rapportent des revenus passifs à récolter au-dessus du cabinet, comme une mine d'or. Nouvel assistant : Clément Drill UK. Cartes agrandies, bordées de nuages (la caméra ne montre plus les bords), flèches de voyage, nouvelles voitures, cinématiques de voyage plus dynamiques. Missions chez Chad Cook (Michigan) puis Suzie Taillebois sur la Lune, la fin du jeu : la fusée part de la base spatiale de Mériniaque. Cowboys au Michigan, passants créoles à La Réunion, aliens sur la Lune.
+**Version 6 (dernière mise à jour) :** les patients exposent leur problème (41 cas cliniques tirés de nos cours : UE16 à UE23) ; on choisit la bonne prise en charge parmi trois, puis la cotation (la bonne est mise en évidence). Le tutoriel des démarches est fait par les personnages : Ninassurance (assurances), Pascale Matué (Ordre), Marvin (URSSAF), Alexandre Klopp (CARPIMKO), le gobelin de la CPAM (dans sa cabane) et Mickaël Million (syndicats). Les assistants rapportent des revenus passifs à récolter au-dessus du cabinet, comme une mine d'or. Nouvel assistant : Clément Drill UK. Cartes agrandies, bordées de nuages (la caméra ne montre plus les bords), flèches de voyage, nouvelles voitures, cinématiques de voyage plus dynamiques. Missions chez Chad Cook (Michigan) puis Suzie Taillebois sur la Lune, la fin du jeu : la fusée part de la base spatiale de Mérignac. Cowboys au Michigan, passants créoles à La Réunion, aliens sur la Lune.
 
 **Version 6.1 :** écran « Michigan » au lancement (le logo brille avec son jingle, puis un jingle sur l'écran de chargement), le jeu commence toujours par le choix du personnage (avec « Continuer » pour reprendre sa partie), les passants ne marchent plus que sur les routes et les chemins, on touche son cabinet pour l'améliorer (« Améliorer au niveau X ») ou finir le chantier tout de suite en payant, mini-jeu Fraude mieux calé sur la musique et plus rythmé, nouveau logo en haut à gauche, emblème de l'Ordre (la tour) dans le tutoriel, la pièce des assistants au-dessus de la bulle « Accueillir », nouveaux cabinets intérieurs pour Julien, Mathieu, Chad et Suzie, nouveaux personnages pour Thomas, Julien, Mathieu et Étienne, et quatre nouveaux patients âgés (plus un passant sportif).
 
@@ -23,7 +23,7 @@ Jeu pédagogique de gestion de cabinet de kinésithérapie : du diplôme au cabi
 
 **Décembre 2026 :** au lancement, le logo « Michigan » laisse la place au logo **Frank Takashi Studios**, en deux temps sur les deux impacts de son son (`assets/studio_hit.mp3`) : « FRANK TAKASHI » au premier, « STUDIOS » au second.
 
-**Le parcours :** démarches → remplacements chez Thomas Cassmoildeau (Mériniaque) et Julien Coulommiers (Maransin, à vélo) → assistanat chez Mathieu Motpourmot (La Réunion, en bateau) → ton propre cabinet à Mériniaque → missions chez Chad Cook (Michigan, en jet) et Suzie Taillebois (la Lune, en fusée).
+**Le parcours :** démarches → remplacements chez Thomas Cassmoildeau (Mérignac) et Julien Coulommiers (Maransin, à vélo) → assistanat chez Mathieu Motpourmot (La Réunion, en bateau) → ton propre cabinet à Mérignac → missions chez Chad Cook (Michigan, en jet) et Suzie Taillebois (la Lune, en fusée).
 
 **Jouer :** https://ambroisegh.github.io/clashofcabs/
 

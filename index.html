@@ -38,6 +38,43 @@
 <link rel="stylesheet" href="styles/v6.css">
 <link rel="stylesheet" href="styles/v63.css">
 <link rel="stylesheet" href="styles/lite.css">
+<script>
+/* Safety net (Lite): GitHub Pages lets browsers keep each file 10 minutes. Right after an update, a browser without the
+   offline cache (Messenger, Instagram…) can mix new and old code files, and then the game cannot start at all.
+   If the game's code has not run once the page is read, every code file is fetched again fresh, then the page reloads.
+   After two tries, a short message asks the player to come back in a few minutes. */
+(function () {
+  var K = 'coc-fix', tries = 0;
+  try { tries = +(sessionStorage.getItem(K) || 0); } catch (e) {}
+  function msg() {
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:30px;background:#16224a;color:#fff;font:700 20px/1.4 system-ui,sans-serif;text-align:center';
+    d.textContent = 'Le jeu vient d\u2019être mis à jour. Ferme cette page et rouvre le lien dans quelques minutes.';
+    document.body.appendChild(d);
+  }
+  function repair() {
+    if (window.__cocRan || window.__cocFix) return; window.__cocFix = 1;
+    if (tries >= 2) { msg(); return; }
+    try { sessionStorage.setItem(K, tries + 1); } catch (e) {}
+    var seen = {}, queue = [new URL('src/main.js', location.href).href], busy = 0;
+    var RE = /(?:\bfrom|\bimport)\s*\(?\s*['"](\.{1,2}\/[^'"]+)['"]/g;
+    function pump() {
+      if (!queue.length && !busy) { location.reload(); return; }
+      while (queue.length && busy < 6) {
+        var u = queue.shift(); if (seen[u]) continue; seen[u] = 1; busy++;
+        (function (u) {
+          fetch(u, { cache: 'reload' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+            var m; RE.lastIndex = 0;
+            while ((m = RE.exec(t))) { var v = new URL(m[1], u).href; if (!seen[v]) queue.push(v); }
+          }).catch(function () {}).then(function () { busy--; pump(); });
+        })(u);
+      }
+    }
+    pump();
+  }
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(repair, 1500); });
+})();
+</script>
 <script type="module" src="src/main.js"></script>
 </head>
 <body>

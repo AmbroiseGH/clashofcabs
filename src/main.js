@@ -60,6 +60,8 @@ import { Admin } from './ui/admin.js';
 import { Splash } from './ui/splash.js';
 import { inviteInstall } from './ui/install.js';
 import './ui/screen.js';
+/* the code files all loaded and ran: the safety net of index.html (stale files right after an update) stands down */
+window.__cocRan = true; try { sessionStorage.removeItem('coc-fix'); } catch (e) { /* private mode */ }
 
 /* ================= Main loop ================= */
 Object.assign(SCRIPTS, CONFRERE_SCRIPTS, CASTLE_SCRIPTS, DONJON_SCRIPTS, V5_SCRIPTS, V6_SCRIPTS, V7_SCRIPTS, LITE_SCRIPTS); let lastT = 0, saveT = 0;

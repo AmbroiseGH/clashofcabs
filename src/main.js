@@ -62,7 +62,10 @@ import './ui/install.js';
 
 /* ================= Main loop ================= */
 Object.assign(SCRIPTS, CONFRERE_SCRIPTS, CASTLE_SCRIPTS, DONJON_SCRIPTS, V5_SCRIPTS, V6_SCRIPTS, V7_SCRIPTS, LITE_SCRIPTS); let lastT = 0, saveT = 0;
+/* phones (LIGHT): the game moves 30 times a second instead of 60 (half the drawing work); the movements keep their speed (dt) */
+const FRAME_MS = LIGHT ? 30 : 0;
 function frame(t) {
+  if (FRAME_MS && lastT && t - lastT < FRAME_MS) { requestAnimationFrame(frame); return; }
   const dt = Math.min(0.05, (t - (lastT || t)) / 1000); lastT = t;
   saveT += dt; if (saveT > 4) { saveT = 0; if (state.started && (G.sess.state === 'run' || G.cab.build || G.letters.length || Mine.on())) persist(); }
   if (state.screen === 'title') TitleFX.update(dt);

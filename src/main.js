@@ -2,13 +2,13 @@ import { PREV_CRASH, setProbe, showTrace, trace } from './core/trace.js';
 import { AudioSys } from './audio/audio.js';
 import { Decl } from './compta/declaration.js';
 import { Compta, dotation, impot, yearBooks } from './compta/ledger.js';
-import { ASSETS, LIGHT, URLS, decodedStats, fetchAsset, imgReady, isCanvasImg, loadImg, loadLater, markDecoded, need, takeMusicData } from './core/assets.js';
+import { ASSETS, LIGHT, TITLE_KEYS, URLS, decodedStats, fetchAsset, imgReady, isCanvasImg, loadImg, loadLater, markDecoded, need, takeMusicData, warmCore } from './core/assets.js';
 import { layout, stage } from './core/layout.js';
 import { sessionSeconds } from './core/prefs.js';
 import { G, PRE_DATE, freshSave, gx, jEntry, persist, replaceSave, state, working } from './core/save.js';
 import { $, TEST, fmt, frSpace, wait } from './core/utils.js';
 import { TIPS } from './data/tips.js';
-import { TitleFX, TownFX, UIFX, sampleOpaque } from './fx/effects.js';
+import { TitleFX, UIFX, sampleOpaque } from './fx/effects.js';
 import { Clouds, Fade } from './fx/transitions.js';
 import { Board } from './game/board.js';
 import { Build } from './game/build.js';
@@ -73,7 +73,7 @@ function frame(t) {
   const dt = Math.min(0.05, (t - (lastT || t)) / 1000); lastT = t;
   saveT += dt; if (saveT > 4) { saveT = 0; if (state.started && (G.sess.state === 'run' || G.cab.build || G.letters.length || Mine.on())) persist(); }
   if (state.screen === 'title') { if (!LIGHT) TitleFX.update(dt); }   // phones: no floating motes and leaves on the title
-  else if (state.screen === 'town') { Cam.update(dt); TownFX.update(dt); Town.update(dt); Guests.tick(dt); }
+  else if (state.screen === 'town') { Cam.update(dt); Town.update(dt); Guests.tick(dt); }
   else if (state.screen === 'cabinet') Room.update(dt);
   else if (state.screen === 'ordre') Castle.update(dt);
   else if (state.screen === 'donjon') Donjon.update(dt);
@@ -138,6 +138,8 @@ export async function restartGame() {
 /* ================= Boot ================= */
 
 const playBtn = $('playBtn');
+/* what the town needs before it shows (phones: also every file of ASSETS, which may still be on its way) */
+const townFiles = (map = G.map) => [...Travel.sheetsFor(map), ...(LIGHT ? Object.keys(ASSETS).filter((k) => k !== 'music') : [])];
 let autoContinue = false;   // after a jump of the admin mode: straight back into the town
 playBtn.addEventListener('click', async () => {
   if (state.busy || state.screen !== 'title') return;
@@ -154,8 +156,8 @@ playBtn.addEventListener('click', async () => {
     state.busy = false;
     await Intro.play();
     state.busy = true;
-    await Clouds.transition(async () => { G.map = 'main'; showTown(); });
-  } else await Clouds.transition(async () => { trace('images de la ville'); await need(Travel.sheetsFor(G.map)); trace('ville affichée'); showTown(); });
+    await Clouds.transition(async () => { await need(townFiles('main')); G.map = 'main'; showTown(); });
+  } else await Clouds.transition(async () => { trace('images de la ville'); await need(townFiles()); trace('ville affichée'); showTown(); });
   state.busy = false;
   trace('ville : arrivée'); onTownEnter(); trace('ville : prête');
 });
@@ -188,20 +190,25 @@ async function boot() {
   await fetchAsset('logo_clean');
   await imgReady($('loaderLogo'), URLS.logo_clean); $('loaderLogo').classList.add('on');
   trace('logo affiché, téléchargement des fichiers');
-  await Promise.all(Object.keys(ASSETS).filter((k) => k !== 'logo_clean').map(fetchAsset));
+  /* phones: only what the title screen shows; the rest follows in the background (warmCore), the music plays from its file */
+  await Promise.all((LIGHT ? TITLE_KEYS : Object.keys(ASSETS)).filter((k) => k !== 'logo_clean').map(fetchAsset));
   trace('fichiers téléchargés, décodage de la musique');
   await AudioSys.decode(takeMusicData());
   trace('musique décodée, préparation des images');
 
-  stage.style.setProperty('--logo-url', `url("${URLS.logo}")`);
-  stage.style.setProperty('--pill-url', `url("${URLS.pill}")`);
-  stage.style.setProperty('--hud-url', `url("${URLS.hud}")`);
-  const canvasImgs = Object.keys(ASSETS).filter(isCanvasImg);
+  /* absolute addresses: a relative one in a CSS variable is read from the stylesheet's folder (styles/), not the page's */
+  const abs = (u) => `url("${new URL(u, location.href).href}")`;
+  stage.style.setProperty('--logo-url', abs(URLS.logo));
+  stage.style.setProperty('--pill-url', abs(URLS.pill));
+  stage.style.setProperty('--hud-url', abs(URLS.hud));
+  const canvasImgs = LIGHT ? [] : Object.keys(ASSETS).filter(isCanvasImg);
+  /* the pictures of the HUD and the cabinet (phones: put in place as soon as warmCore has brought them) */
+  const DOM_IMG = { logo_hud: 'hudLogoImg', cab_in: 'cabBg', hud: 'hudImg', btnshop: 'imgShop', btnquests: 'imgQuests', btn_kinedex: 'imgKdx', cv: 'hudCvImg' };
+  if (LIGHT) warmCore((k) => { if (DOM_IMG[k]) $(DOM_IMG[k]).src = URLS[k]; });
   await Promise.all([
-    imgReady($('titleBg'), URLS.title), imgReady($('logoImg'), URLS.logo), imgReady($('pillImg'), URLS.pill), imgReady($('hudLogoImg'), URLS.logo_hud),
+    imgReady($('titleBg'), URLS.title), imgReady($('logoImg'), URLS.logo), imgReady($('pillImg'), URLS.pill),
     imgReady($('char_l'), URLS.char_l), imgReady($('char_w'), URLS.char_w), imgReady($('char_r'), URLS.char_r),
-    imgReady($('cabBg'), URLS.cab_in), imgReady($('hudImg'), URLS.hud),
-    imgReady($('imgShop'), URLS.btnshop), imgReady($('imgQuests'), URLS.btnquests), imgReady($('imgKdx'), URLS.btn_kinedex), imgReady($('hudCvImg'), URLS.cv),
+    ...(LIGHT ? [] : Object.entries(DOM_IMG).map(([k, id]) => imgReady($(id), URLS[k]))),
     ...canvasImgs.map(loadImg),
     /* phones (LIGHT): the portraits and intro pictures are not kept decoded in advance; the page decodes them when they show */
     ...(LIGHT ? [] : Object.keys(ASSETS).filter((k) => /_(happy|think|scared|joy)$|^goblin$|^card_|^intro\d/.test(k)).map((k) => loadImg(k)))

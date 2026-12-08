@@ -71,13 +71,15 @@ export const TitleFX = {
   }
 };
 /* Water glints and dust puffs in the town; the same dust works inside the cabinet. */
+/* Water glints and dust puffs of the town. Lite: drawn on the town's own canvas, over the walkers (Town.draw calls paint),
+   instead of a second screen-sized canvas: one full-screen layer less for the phone's graphics memory. */
 export const TownFX = {
-  ctx: $('fxTown').getContext('2d'), glints: [], puffs: [], next: 0,
+  glints: [], puffs: [], next: 0,
   dust(x, y, n = 26) {
     for (let i = 0; i < n; i++) { const a = rand(0, Math.PI * 2), sp = rand(60, 190); this.puffs.push({ x, y: y + rand(-10, 10), vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * 0.5 - 20, r: rand(16, 34), life: 0, dur: rand(0.7, 1.2) }); }
   },
-  update(dt) {
-    const c = this.ctx, b = Cam.base(); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, SW, SH);
+  paint(c, dt) {
+    const b = Cam.base();
     c.setTransform(b.sx, 0, 0, b.sy, b.tx, b.ty);
     this.next -= dt;
     const W = WATER[G.map] || [];

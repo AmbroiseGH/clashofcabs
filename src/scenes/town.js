@@ -303,6 +303,7 @@ export const Town = {
         drawCar8(c, o.row, o.view, o.x, o.y, M.car, a);
       } else this.drawBuilding(c, o, dt);
     }
+    TownFX.paint(c, dt);
     c.setTransform(1, 0, 0, 1, 0, 0);
   },
   drawWalker(c, w, M) {

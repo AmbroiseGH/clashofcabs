@@ -98,7 +98,7 @@ export const Fraude = {
   async pictures() {
     await need(['qte_night', 'qte_logo', 'qte_gauge', 'qte_text', 'qte_bills', 'qte_cards', 'qte_lanes', 'qte_btns', 'qd_kine', 'qd_menton', 'qd_goblin', 'qd_marvin']);
     $('frLogo').src = URLS.qte_logo; $('frReadyLogo').src = URLS.qte_logo; $('frGaugeImg').src = URLS.qte_gauge; $('frBg').src = URLS.qte_night;
-    $('fraude').style.setProperty('--qt', `url("${URLS.qte_text}")`);
+    $('fraude').style.setProperty('--qt', `url("${new URL(URLS.qte_text, location.href).href}")`);   // absolute: a CSS variable reads a relative address from styles/
   },
   async open(free = false) {
     if (blocked() || this.active || this.opening) return;

@@ -51,3 +51,10 @@ html, body, :where(#app, #app *){touch-action:pan-x pan-y}
 #install.invite .ins-steps{gap:12px;font-size:28px}
 .ins-acts{display:flex;justify-content:center;gap:30px;margin-top:auto}
 .ins-acts[hidden], .ins-steps[hidden], .ins-intro[hidden], #insNote[hidden], #insGo[hidden]{display:none}
+/* The « next » arrow of the dialogues bobs only once it shows (it waited invisible while the text was typing, and kept a layer busy) */
+.talk-next{animation:none}
+.talk-box.done .talk-next, #intro.done .talk-next{animation:nextBob .7s ease-in-out infinite alternate}
+/* « Chargement… » on the closed clouds, when the next scene is still downloading (fx/transitions.js) */
+#cloudWait{position:absolute;left:0;right:0;top:500px;z-index:51;text-align:center;font:52px/1 var(--font-display);color:#5d7fb4;letter-spacing:1px;pointer-events:none;animation:cwPulse 1.2s ease-in-out infinite alternate}
+#cloudWait[hidden]{display:none}
+@keyframes cwPulse{from{opacity:.45}to{opacity:1}}

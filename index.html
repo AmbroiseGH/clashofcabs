@@ -16,9 +16,9 @@
 <meta name="apple-mobile-web-app-title" content="Clash of Cab's Lite">
 <!-- « Installer le jeu » : Chrome, Edge et Android proposent l'installation très tôt ; on garde leur offre pour notre bouton (ui/install.js) -->
 <script>window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__bip = e; });</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap">
+<link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/lilita-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles/fonts.css">
 <link rel="stylesheet" href="styles/base.css">
 <link rel="stylesheet" href="styles/title.css">
 <link rel="stylesheet" href="styles/town.css">
@@ -38,6 +38,104 @@
 <link rel="stylesheet" href="styles/v6.css">
 <link rel="stylesheet" href="styles/v63.css">
 <link rel="stylesheet" href="styles/lite.css">
+<!-- every code file at once, instead of discovering them import after import (list written by modulepreload.py, see CLAUDE.md) -->
+<!-- modulepreload -->
+<link rel="modulepreload" href="src/main.js">
+<link rel="modulepreload" href="src/core/trace.js">
+<link rel="modulepreload" href="src/audio/audio.js">
+<link rel="modulepreload" href="src/compta/declaration.js">
+<link rel="modulepreload" href="src/compta/ledger.js">
+<link rel="modulepreload" href="src/core/assets.js">
+<link rel="modulepreload" href="src/core/layout.js">
+<link rel="modulepreload" href="src/core/prefs.js">
+<link rel="modulepreload" href="src/core/save.js">
+<link rel="modulepreload" href="src/core/utils.js">
+<link rel="modulepreload" href="src/data/tips.js">
+<link rel="modulepreload" href="src/fx/effects.js">
+<link rel="modulepreload" href="src/fx/transitions.js">
+<link rel="modulepreload" href="src/game/board.js">
+<link rel="modulepreload" href="src/game/build.js">
+<link rel="modulepreload" href="src/game/career.js">
+<link rel="modulepreload" href="src/game/contracts.js">
+<link rel="modulepreload" href="src/game/cotation.js">
+<link rel="modulepreload" href="src/game/day.js">
+<link rel="modulepreload" href="src/game/formation.js">
+<link rel="modulepreload" href="src/game/fraude.js">
+<link rel="modulepreload" href="src/game/letters.js">
+<link rel="modulepreload" href="src/game/market.js">
+<link rel="modulepreload" href="src/game/mine.js">
+<link rel="modulepreload" href="src/game/consult.js">
+<link rel="modulepreload" href="src/game/month.js">
+<link rel="modulepreload" href="src/game/quests.js">
+<link rel="modulepreload" href="src/game/session.js">
+<link rel="modulepreload" href="src/game/staff.js">
+<link rel="modulepreload" href="src/game/street.js">
+<link rel="modulepreload" href="src/scenes/camera.js">
+<link rel="modulepreload" href="src/scenes/castle.js">
+<link rel="modulepreload" href="src/scenes/donjon.js">
+<link rel="modulepreload" href="src/scenes/interior.js">
+<link rel="modulepreload" href="src/scenes/intro.js">
+<link rel="modulepreload" href="src/scenes/room.js">
+<link rel="modulepreload" href="src/scenes/scenes.js">
+<link rel="modulepreload" href="src/scenes/town.js">
+<link rel="modulepreload" href="src/scenes/travel.js">
+<link rel="modulepreload" href="src/scenes/tribunal.js">
+<link rel="modulepreload" href="src/story/confreres.js">
+<link rel="modulepreload" href="src/story/scripts.js">
+<link rel="modulepreload" href="src/story/scripts5.js">
+<link rel="modulepreload" href="src/story/scripts6.js">
+<link rel="modulepreload" href="src/story/scripts7.js">
+<link rel="modulepreload" href="src/story/scriptsLite.js">
+<link rel="modulepreload" href="src/game/guests.js">
+<link rel="modulepreload" href="src/story/talk.js">
+<link rel="modulepreload" href="src/ui/choice.js">
+<link rel="modulepreload" href="src/ui/helpers.js">
+<link rel="modulepreload" href="src/ui/hud.js">
+<link rel="modulepreload" href="src/ui/guide.js">
+<link rel="modulepreload" href="src/ui/icons.js">
+<link rel="modulepreload" href="src/ui/modals.js">
+<link rel="modulepreload" href="src/ui/settings.js">
+<link rel="modulepreload" href="src/ui/shop.js">
+<link rel="modulepreload" href="src/ui/kinedex.js">
+<link rel="modulepreload" href="src/game/kinedex.js">
+<link rel="modulepreload" href="src/data/kinedex.js">
+<link rel="modulepreload" href="src/ui/admin.js">
+<link rel="modulepreload" href="src/ui/splash.js">
+<link rel="modulepreload" href="src/ui/install.js">
+<link rel="modulepreload" href="src/ui/screen.js">
+<link rel="modulepreload" href="src/data/worlds.js">
+<link rel="modulepreload" href="src/data/compta.js">
+<link rel="modulepreload" href="src/data/economy.js">
+<link rel="modulepreload" href="src/data/half.js">
+<link rel="modulepreload" href="src/data/offers.js">
+<link rel="modulepreload" href="src/data/town-map.js">
+<link rel="modulepreload" href="src/core/lite.js">
+<link rel="modulepreload" href="src/render/sprites.js">
+<link rel="modulepreload" href="src/data/contracts.js">
+<link rel="modulepreload" href="src/data/staff.js">
+<link rel="modulepreload" href="src/data/ngap.js">
+<link rel="modulepreload" href="src/data/room.js">
+<link rel="modulepreload" href="src/data/shop-items.js">
+<link rel="modulepreload" href="src/data/fraude-song.js">
+<link rel="modulepreload" href="src/data/fraude.js">
+<link rel="modulepreload" href="src/data/market.js">
+<link rel="modulepreload" href="src/data/cases.js">
+<link rel="modulepreload" href="src/story/buildings.js">
+<link rel="modulepreload" href="src/data/demarches.js">
+<link rel="modulepreload" href="src/data/quests.js">
+<link rel="modulepreload" href="src/data/calls.js">
+<link rel="modulepreload" href="src/data/street-questions.js">
+<link rel="modulepreload" href="src/story/lore.js">
+<link rel="modulepreload" href="src/data/lore.js">
+<link rel="modulepreload" href="src/audio/score.js">
+<link rel="modulepreload" href="src/data/sprites.js">
+<link rel="modulepreload" href="src/ui/cabmenu.js">
+<link rel="modulepreload" href="src/data/incidents.js">
+<link rel="modulepreload" href="src/audio/sfx.js">
+<link rel="modulepreload" href="src/ui/chest.js">
+<link rel="modulepreload" href="src/ui/kxdrag.js">
+<link rel="modulepreload" href="src/data/kinedex-fx.js">
+<!-- /modulepreload -->
 <script>
 /* Safety net (Lite): GitHub Pages lets browsers keep each file 10 minutes. Right after an update, a browser without the
    offline cache (Messenger, Instagram…) can mix new and old code files, and then the game cannot start at all.
@@ -137,7 +235,6 @@
         <div class="halos" id="townHalos"></div>
       </div>
       <canvas class="tcv" id="townCv" width="1920" height="1080"></canvas>
-      <canvas class="tcv" id="fxTown" width="1920" height="1080"></canvas>
       <div class="tdom" id="townDom"></div>
       <div class="cab-menu" id="cabMenu" hidden><div class="cm-title" id="cmTitle"></div><div class="cm-btns" id="cmBtns"></div></div>
     </section>
@@ -620,6 +717,7 @@
 
     <div id="fade"></div>
     <canvas id="clouds" width="1280" height="720"></canvas>
+    <div id="cloudWait" hidden aria-live="polite">Chargement…</div>
     <div id="cineLayer" aria-hidden="true"></div>
     <div id="travelFx" hidden aria-hidden="true"><div class="tf-lines"></div><div class="tf-stars"></div><div class="tf-banner"><small>Direction</small><b id="travelTitle"></b></div></div>
     <img id="travelVeh" alt="" hidden>

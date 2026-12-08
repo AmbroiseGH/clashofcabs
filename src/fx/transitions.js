@@ -54,7 +54,9 @@ export const Clouds = {
     this.build(); AudioSys.whoosh(0.75, true);
     await this.run(760, true);
     const fly = veh || opt.space ? this.fly(veh, opt) : null;
-    await mid(); await wait(260);
+    /* slow connection: if the next scene takes more than a second to arrive, say so on the clouds */
+    const hint = $('cloudWait'), late = setTimeout(() => { if (!fly) hint.hidden = false; }, 1100);
+    await mid(); clearTimeout(late); hint.hidden = true; await wait(260);
     if (fly) await fly;
     AudioSys.whoosh(0.95, false);
     const arr = opt.onOpen ? opt.onOpen() : null;

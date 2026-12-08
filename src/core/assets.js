@@ -112,12 +112,17 @@ if (LIGHT) {
   }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['src'] });
 }
 for (const k in LATER) setUrl(k, pathOf(k));
+/* Lite, phones: the loading screen only waits for what the title screen shows (about 0.7 MB instead of 8 MB);
+   the rest of ASSETS comes right after, into the browser's cache, in the order the game needs it (warmCore below) */
+export const TITLE_KEYS = ['logo_clean', 'title', 'logo', 'pill', 'char_l', 'char_w', 'char_r'];
+const BAR = LIGHT ? TITLE_KEYS : Object.keys(ASSETS);
+if (LIGHT) for (const k in ASSETS) if (k !== 'music') setUrl(k, pathOf(k));
 const loaded = {}, expected = {};
 for (const k in ASSETS) { loaded[k] = 0; expected[k] = ASSETS[k][1]; }
 let musicData = null, decodeDone = false; export function takeMusicData() { const d = musicData; musicData = null; return d; } export function markDecoded() { decodeDone = true; setProgress(); }
 function setProgress() {
   let a = 0, b = 0;
-  for (const k in ASSETS) { a += Math.min(loaded[k], expected[k]); b += expected[k]; }
+  for (const k of BAR) { a += Math.min(loaded[k], expected[k]); b += expected[k]; }
   const p = decodeDone ? 1 : Math.min(b ? a / b : 0, 0.97);
   const pc = Math.round(p * 100);
   $('barFill').style.width = pc + '%';
@@ -162,8 +167,12 @@ export function need(keys) {
   return Promise.all(keys.filter(Boolean).map((k) => {
     if (!jobs[k]) {
       if (LIGHT && CANVAS.test(k)) trace('image ' + k);
-      if (ASSETS[k]) jobs[k] = IMG_RAW[k] || !CANVAS.test(k) ? Promise.resolve() : loadImg(k);
-      /* Lite: only the pictures drawn on a canvas keep a decoded Image; the others are shown by the page, which decodes them when needed */
+      /* phones: a file of ASSETS may still be on its way (warmCore): wait for it */
+      if (LIGHT && ASSETS[k]) jobs[k] = warmOne(k);
+      else if (ASSETS[k]) jobs[k] = IMG_RAW[k] || !CANVAS.test(k) ? Promise.resolve() : loadImg(k);
+      /* Lite: only the pictures drawn on a canvas keep a decoded Image; the others are shown by the page, which decodes
+         them when needed. Phones still wait until the file is in the browser's cache, so that the picture shows at once. */
+      else if (LIGHT && !CANVAS.test(k)) jobs[k] = toCache(pathOf(k));
       else jobs[k] = fetchAsset(k).then(() => (CANVAS.test(k) ? loadImg(k) : null));
     }
     return jobs[k];
@@ -173,7 +182,30 @@ export function need(keys) {
    They still load on demand with need() if something asks for them. Decoded pictures weigh a lot (a map: 17 MB),
    and a phone (iPhone 12: Safari closes the page past about 1 GB) cannot hold the whole game at once. */
 const LITE_SKIP = /^(map_reunion|map_michigan|map_moon|c39|chad_|av_chad|c43|clement_|av_clement|v_cowboy|v_mini|c44|suzie_|av_suzie|v_alien|alien_|av_alien|fusee|cab_l[2-9]|cab_s\d|cab_in_[RML]$|veh_bateau|veh_jet|c3[345]$|gabriel_|mathis_|paul_|av_gabriel|av_mathis|av_paul|mathieu_|av_mathieu|qte_|qd_|c5[0-3]$)/;   // the fraud mini-game and the guests (c50–c53) ask for theirs with need()
+/* brings a file into the browser's cache without keeping a copy in the page */
+const toCache = (url) => fetch(url).then((r) => (r.ok ? r.blob() : null)).catch(() => null).then(() => {});
+/* Phones: the files of ASSETS that the title screen does not show, fetched right after the loading screen, four at a time.
+   First what the character choice and the intro show, then the portraits of the first dialogues, then the town.
+   The pictures drawn on a canvas get their Image object (decoded only when drawn). `onEach` puts the others in their <img>. */
+const FIRST = /^(player_happy|playerf_happy|av_player|av_playerf|intro\d|mentor_|player_|playerf_|goblin|av_pascale|av_goblin)/;
+const warmJobs = {};
+let onWarm = null;
+function warmOne(k) {
+  if (!warmJobs[k]) warmJobs[k] = (CANVAS.test(k) ? (IMG_RAW[k] ? Promise.resolve() : loadImg(k)) : toCache(pathOf(k))).then(() => { if (onWarm) onWarm(k); });
+  return warmJobs[k];
+}
+let coreDone = Promise.resolve();
+export function warmCore(each) {
+  onWarm = each;
+  const keys = Object.keys(ASSETS).filter((k) => k !== 'music' && !TITLE_KEYS.includes(k));
+  keys.sort((a, b) => (FIRST.test(b) ? 1 : 0) - (FIRST.test(a) ? 1 : 0));
+  let i = 0; trace('fichiers du jeu : ' + keys.length);
+  const lane = async () => { while (i < keys.length) await warmOne(keys[i++]); };
+  coreDone = Promise.all([lane(), lane(), lane(), lane()]).then(() => trace('fichiers du jeu : terminé'));
+  return coreDone;
+}
 export async function loadLater() {
+  await coreDone;
   const keys = Object.keys(LATER).filter((k) => !LITE_SKIP.test(k));
   /* phones: nothing is decoded in advance (only what a scene asks for, with need()); the files are just brought into the
      browser's cache one by one, so that the next scenes open fast and the game works offline */

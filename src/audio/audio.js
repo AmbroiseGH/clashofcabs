@@ -56,7 +56,9 @@ export const AudioSys = {
      little by little by an <audio> element routed into the music gain (iPhones ignore the volume of an <audio>). */
   async decode(ab) { if (!LIGHT) this.buffers.main = await this.decodeAB(ab); },
   route(el) {
-    if (!LIGHT || !this.ctx || el._routed) return;
+    /* phones: the <audio> element plays on its own (routing it through Web Audio crashed some in-app browsers); iPhones then ignore the volume slider for the music */
+    return;
+    if (!this.ctx || el._routed) return;
     try { this.ctx.createMediaElementSource(el).connect(this.musicGain); el._routed = true; } catch (e) {}
   },
   /* Fetch and decode one theme (the one you need first comes first), then the others in the background. */

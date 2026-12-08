@@ -6,6 +6,8 @@
 const KEY = 'coc-lite-trace', T0 = Date.now();
 let prev = null;
 try { prev = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { prev = null; }
+/* the last step of the previous launch if it ended in a crash ('' otherwise): main.js then starts in a careful mode */
+export const PREV_CRASH = prev && !prev.clean && prev.steps && prev.steps.length ? prev.steps[prev.steps.length - 1][1] : '';
 const cur = { at: new Date().toISOString(), steps: [], clean: false, ua: navigator.userAgent };
 const DEBUG = /[?&]debug\b/.test(location.search);
 let box = null;

@@ -1,4 +1,4 @@
-import { setProbe, showTrace, trace } from './core/trace.js';
+import { PREV_CRASH, setProbe, showTrace, trace } from './core/trace.js';
 import { AudioSys } from './audio/audio.js';
 import { Decl } from './compta/declaration.js';
 import { Compta, dotation, impot, yearBooks } from './compta/ledger.js';
@@ -68,7 +68,7 @@ function frame(t) {
   if (FRAME_MS && lastT && t - lastT < FRAME_MS) { requestAnimationFrame(frame); return; }
   const dt = Math.min(0.05, (t - (lastT || t)) / 1000); lastT = t;
   saveT += dt; if (saveT > 4) { saveT = 0; if (state.started && (G.sess.state === 'run' || G.cab.build || G.letters.length || Mine.on())) persist(); }
-  if (state.screen === 'title') TitleFX.update(dt);
+  if (state.screen === 'title') { if (!LIGHT) TitleFX.update(dt); }   // phones: no floating motes and leaves on the title
   else if (state.screen === 'town') { Cam.update(dt); TownFX.update(dt); Town.update(dt); Guests.tick(dt); }
   else if (state.screen === 'cabinet') Room.update(dt);
   else if (state.screen === 'ordre') Castle.update(dt);
@@ -157,7 +157,13 @@ playBtn.addEventListener('click', async () => {
 });
 async function boot() {
   setProbe(() => `écran ${state.screen || '?'}${state.roomCab ? ' (cabinet ' + state.roomCab + ')' : ''}, ${decodedStats()}`);
-  showTrace($('loader'), LIGHT ? 'Images légères (téléphone)' : 'Images HD');
+  showTrace($('loader'), (LIGHT ? 'Images légères (téléphone)' : 'Images HD') + (LIGHT && PREV_CRASH ? '\nCette fois, mode prudent : sans musique.' : ''));
+  /* the browsers built into Messenger, Instagram or Facebook have less room than the phone's real browser */
+  if (/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram/i.test(navigator.userAgent)) {
+    const h = document.createElement('div'); h.id = 'inappHint';
+    h.textContent = frSpace('Tu joues dans le navigateur de Messenger ou d’Instagram : pour que le jeu tourne bien, ouvre-le dans Safari ou Chrome (menu ⋯ en haut, puis « Ouvrir dans le navigateur »).');
+    $('loader').appendChild(h); trace('navigateur intégré (Messenger / Instagram)');
+  }
   trace('boot ' + (LIGHT ? 'images légères' : 'images HD') + ' · écran ' + screen.width + '×' + screen.height + ' ×' + (window.devicePixelRatio || 1));
   seedJournal();
   if (G.sess.state === 'closing') G.sess = { state: 'idle', t: 0, dur: sessionSeconds(), where: null };
@@ -207,8 +213,12 @@ async function boot() {
     if (state.started || Splash.active) return; state.started = true;
     loader.removeEventListener('pointerdown', go); removeEventListener('keydown', key); clearInterval(tipTimer);
     /* ?sans=musique,fond,titre (phones, to find what makes a page crash): leave out the music, the background loading, the title's effects */
-    const NO = new URLSearchParams(location.search).get('sans') || '';
-    AudioSys.unlock(); if (!/musique/.test(NO)) AudioSys.startMusic(); AudioSys.pop(); trace('musique lancée');
+    /* phones: after a launch that crashed, a careful mode (no music, no background loading) so that the next try gets through */
+    const NO = (new URLSearchParams(location.search).get('sans') || '') + (LIGHT && PREV_CRASH ? ',musique,fond' : '');
+    if (LIGHT && PREV_CRASH) trace('mode prudent (sans musique ni chargement en arrière-plan) après un plantage');
+    AudioSys.unlock(); AudioSys.pop();
+    /* phones: the music starts a little after the title, not on the same frame */
+    if (!/musique/.test(NO)) { if (LIGHT) setTimeout(() => { AudioSys.startMusic(); trace('musique lancée'); }, 2500); else AudioSys.startMusic(); }
     setTimeout(() => AudioSys.loadThemes(), 1500);
     /* the rest of the game (other maps, interiors, characters) loads in the background;
        on phones it waits until the title screen has settled, so that both do not pile up at the same moment */
@@ -217,8 +227,9 @@ async function boot() {
 
     trace('écran touché');
     showTitle(); trace('écran titre');
-    let fr = 0; const tick = () => { fr++; if (fr === 1 || fr === 10 || fr === 60 || fr === 180) trace('écran titre : image ' + fr); if (fr < 180) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
-    loader.classList.add('out'); setTimeout(() => { loader.hidden = true; }, 700);
+    let fr = 0; const tick = () => { fr++; if (fr <= 5 || fr === 10 || fr === 30 || fr === 60 || fr === 180) trace('écran titre : image ' + fr); if (fr < 180) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+    /* phones: the loading screen goes at once (no cross-fade: two full screens drawn on top of each other) */
+    if (LIGHT) loader.hidden = true; else { loader.classList.add('out'); setTimeout(() => { loader.hidden = true; }, 700); }
     if (viaKeyboard) setTimeout(() => playBtn.focus({ preventScroll: true }), 2600);
   };
   const key = (e) => { if (['Enter', ' ', 'Spacebar'].includes(e.key)) { e.preventDefault(); viaKeyboard = true; go(); } };

@@ -1,6 +1,7 @@
 import { AudioSys } from '../audio/audio.js';
 import { Decl } from '../compta/declaration.js';
 import { URLS, need } from '../core/assets.js';
+import { trace } from '../core/trace.js';
 import { backdrop } from '../core/layout.js';
 import { G, hadOldSave, persist, state } from '../core/save.js';
 import { $, esc, reduceMotion, wait } from '../core/utils.js';
@@ -25,7 +26,7 @@ import { blocked } from '../ui/modals.js';
 /* ================= Scenes ================= */
 export const titleScene = $('titleScene'), townScene = $('townScene'), cabScene = $('cabScene');
 const SCENES = ['titleScene', 'townScene', 'cabScene', 'ordreScene', 'donjonScene', 'inScene', 'tribScene'];
-export function showOnly(id, hud = true) { for (const s of SCENES) $(s).hidden = s !== id; $('hudLayer').hidden = !hud; $('hudLayer').dataset.scene = id; }
+export function showOnly(id, hud = true) { trace('scène ' + id); for (const s of SCENES) $(s).hidden = s !== id; $('hudLayer').hidden = !hud; $('hudLayer').dataset.scene = id; }
 export function setBackdrop(key) { backdrop.style.backgroundImage = `url("${URLS[key]}")`; backdrop.classList.add('on'); }
 export function showTitle() {
   state.screen = 'title'; Guide.hide();

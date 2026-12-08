@@ -1,5 +1,6 @@
 import { $ } from './utils.js';
 import { HALF } from '../data/half.js';
+import { trace } from './trace.js';
 
 /* ================= Assets =================
    ASSETS are fetched before the title screen (with the progress bar).
@@ -80,6 +81,7 @@ const HALF_URL = new Map();
 const pathOf = (key) => { const p = ASSETS[key] ? ASSETS[key][0] : `assets/${key}.webp`; return LIGHT && HALF[key] ? p.replace('assets/', 'assets/m/') : p; };
 const setUrl = (key, url) => { URLS[key] = url; if (LIGHT && HALF[key]) HALF_URL.set(url, HALF[key]); return url; };
 if (LIGHT) {
+  document.documentElement.classList.add('light');   // styles/lite.css: no blur on the backdrop behind the stage
   const P = CanvasRenderingContext2D.prototype, draw = P.drawImage;
   P.drawImage = function (img, a, b, c, d, e, f, g, h) {
     const k = img && img.__k;
@@ -160,5 +162,6 @@ export function need(keys) {
 const LITE_SKIP = /^(map_reunion|map_michigan|map_moon|c39|chad_|av_chad|c43|clement_|av_clement|v_cowboy|v_mini|c44|suzie_|av_suzie|v_alien|alien_|av_alien|fusee|cab_l[2-9]|cab_s\d|cab_in_[RML]$|veh_bateau|veh_jet|c3[345]$|gabriel_|mathis_|paul_|av_gabriel|av_mathis|av_paul|mathieu_|av_mathieu|qte_|qd_|c5[0-3]$)/;   // the fraud mini-game and the guests (c50–c53) ask for theirs with need()
 export async function loadLater() {
   const keys = Object.keys(LATER).filter((k) => !LITE_SKIP.test(k));
-  for (let i = 0; i < keys.length; i += 6) await need(keys.slice(i, i + 6));
+  for (let i = 0; i < keys.length; i += 6) { trace(`images en arrière-plan ${i}/${keys.length} : ${keys.slice(i, i + 6).join(' ')}`); await need(keys.slice(i, i + 6)); }
+  trace('images en arrière-plan : terminé');
 }

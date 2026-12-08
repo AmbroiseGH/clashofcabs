@@ -3,7 +3,7 @@
      mélanger des fichiers de l'ancienne et de la nouvelle version juste après une mise à jour) ;
    - images, sons, polices : cache d'abord, ils changent rarement.
    Si vous remplacez une image ou un son en gardant le même nom, augmentez VERSION. */
-const VERSION = 'v19';
+const VERSION = 'v20';
 /* Clash of Cab's Lite: its own caches, never those of the full game (they can share a site) */
 const CACHE = 'clash-of-cabs-lite-' + VERSION;
 

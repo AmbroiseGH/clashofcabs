@@ -1,4 +1,4 @@
-import { ASSETS, LAZY_MUSIC, URLS } from '../core/assets.js';
+import { ASSETS, LAZY_MUSIC, LIGHT, URLS } from '../core/assets.js';
 import { prefs } from '../core/prefs.js';
 import { G, state } from '../core/save.js';
 import { MAPS } from '../data/worlds.js';
@@ -52,7 +52,13 @@ export const AudioSys = {
     if (!this.ctx || !ab) return Promise.resolve(null);
     return new Promise((res) => { try { const p = this.ctx.decodeAudioData(ab, res, () => res(null)); if (p && p.then) p.then(res, () => res(null)); } catch (e) { res(null); } });
   },
-  async decode(ab) { this.buffers.main = await this.decodeAB(ab); },
+  /* Lite on phones (LIGHT): the music is never decoded whole (a decoded theme weighs about 50 MB); it is read
+     little by little by an <audio> element routed into the music gain (iPhones ignore the volume of an <audio>). */
+  async decode(ab) { if (!LIGHT) this.buffers.main = await this.decodeAB(ab); },
+  route(el) {
+    if (!LIGHT || !this.ctx || el._routed) return;
+    try { this.ctx.createMediaElementSource(el).connect(this.musicGain); el._routed = true; } catch (e) {}
+  },
   /* Fetch and decode one theme (the one you need first comes first), then the others in the background. */
   themeJobs: {},
   loadTheme(k) {
@@ -62,7 +68,7 @@ export const AudioSys = {
       try {
         const res = await fetch(LAZY_MUSIC[k]); if (!res.ok) throw 0;
         const blob = await res.blob(); URLS['m_' + k] = URL.createObjectURL(blob);
-        if (this.ctx) this.buffers[k] = await this.decodeAB(await blob.arrayBuffer());
+        if (this.ctx && !LIGHT) this.buffers[k] = await this.decodeAB(await blob.arrayBuffer());
       } catch (e) { URLS['m_' + k] = LAZY_MUSIC[k]; }
       this.upgrade(k);
     })());
@@ -104,7 +110,10 @@ export const AudioSys = {
         /* safety net: if the element does not loop, start the theme again */
         el.addEventListener('ended', () => { if (this.playing && this.theme === name && !this.src) { if (this.buffers[name]) this.play(name, 0.3); else { el.currentTime = 0; el.play().catch(() => {}); } } });
       }
-      el.volume = this.target(); el.currentTime = 0; el.play().catch(() => {});
+      this.route(el);
+      if (el._routed) { el.volume = 1; const t = this.ctx.currentTime, g = this.musicGain.gain; g.cancelScheduledValues(t); g.setValueAtTime(0.0001, t); g.linearRampToValueAtTime(this.target(), t + fadeIn); }
+      else el.volume = this.target();
+      el.currentTime = 0; el.play().catch(() => {});
       if (name !== 'main') this.loadTheme(name);
     }
   },
@@ -126,7 +135,7 @@ export const AudioSys = {
   },
   setVolume() {
     if (this.src && this.ctx) { const t = this.ctx.currentTime; this.musicGain.gain.cancelScheduledValues(t); this.musicGain.gain.setTargetAtTime(this.target(), t, 0.15); }
-    for (const k in this.els) this.els[k].volume = this.target();
+    for (const k in this.els) { const el = this.els[k]; if (el._routed) { if (!this.src && this.ctx) { const t = this.ctx.currentTime; this.musicGain.gain.cancelScheduledValues(t); this.musicGain.gain.setTargetAtTime(this.target(), t, 0.15); } } else el.volume = this.target(); }
   },
   duck(on) { this.ducked = on; this.setVolume(); },
   note(type, f, delay, dur, vol, f2) {

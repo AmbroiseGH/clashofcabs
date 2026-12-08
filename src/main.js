@@ -1,3 +1,4 @@
+import { showTrace, trace } from './core/trace.js';
 import { AudioSys } from './audio/audio.js';
 import { Decl } from './compta/declaration.js';
 import { Compta, dotation, impot, yearBooks } from './compta/ledger.js';
@@ -133,24 +134,27 @@ const playBtn = $('playBtn');
 let autoContinue = false;   // after a jump of the admin mode: straight back into the town
 playBtn.addEventListener('click', async () => {
   if (state.busy || state.screen !== 'title') return;
-  state.busy = true; AudioSys.unlock(); AudioSys.pop();
+  trace('bouton Jouer'); state.busy = true; AudioSys.unlock(); AudioSys.pop();
   playBtn.classList.add('pressed'); await wait(140); playBtn.classList.remove('pressed');
   /* v6.1: the game always starts with the choice of the character (or « Continuer » a game in progress) */
   const pick = autoContinue && G.introDone ? 'continue' : await chooseGender(() => {
     replaceSave(freshSave()); seedJournal(); persist();
     Town.walkers = []; Town.cars = []; Town.npcs = []; Town.offerCar = null; Town.pop = {}; Town.shown = null; HUD.shown = G.money; HUD.cvShown = G.cv; HUD.render();
   });
+  trace('choix du personnage : ' + pick);
   if (pick !== 'continue') {
     await Clouds.transition(async () => { await need(introImages()); titleScene.hidden = true; state.screen = 'intro'; Intro.prepare(); });
     state.busy = false;
     await Intro.play();
     state.busy = true;
     await Clouds.transition(async () => { G.map = 'main'; showTown(); });
-  } else await Clouds.transition(async () => { await need(Travel.sheetsFor(G.map)); showTown(); });
+  } else await Clouds.transition(async () => { trace('images de la ville'); await need(Travel.sheetsFor(G.map)); trace('ville affichée'); showTown(); });
   state.busy = false;
-  onTownEnter();
+  trace('ville : arrivée'); onTownEnter(); trace('ville : prête');
 });
 async function boot() {
+  showTrace($('loader'), LIGHT ? 'Images légères (téléphone)' : 'Images HD');
+  trace('boot ' + (LIGHT ? 'images légères' : 'images HD') + ' · écran ' + screen.width + '×' + screen.height + ' ×' + (window.devicePixelRatio || 1));
   seedJournal();
   if (G.sess.state === 'closing') G.sess = { state: 'idle', t: 0, dur: sessionSeconds(), where: null };
   if (G.sess.day && G.sess.state === 'run') Day.resume();
@@ -168,8 +172,11 @@ async function boot() {
 
   await fetchAsset('logo_clean');
   await imgReady($('loaderLogo'), URLS.logo_clean); $('loaderLogo').classList.add('on');
+  trace('logo affiché, téléchargement des fichiers');
   await Promise.all(Object.keys(ASSETS).filter((k) => k !== 'logo_clean').map(fetchAsset));
+  trace('fichiers téléchargés, décodage de la musique');
   await AudioSys.decode(takeMusicData());
+  trace('musique décodée, préparation des images');
 
   stage.style.setProperty('--logo-url', `url("${URLS.logo}")`);
   stage.style.setProperty('--pill-url', `url("${URLS.pill}")`);
@@ -186,9 +193,10 @@ async function boot() {
   ]);
   TitleFX.logoPts = sampleOpaque($('logoImg'), { x: 532, y: 6, w: 606, h: 312 }, 260, 240, 170);
   TitleFX.pillPts = sampleOpaque($('pillImg'), { x: 600, y: 710, w: 471, h: 123 }, 80, 240, 200);
+  trace('images prêtes');
   markDecoded();
   await wait(250);
-  const loader = $('loader'); loader.classList.add('ready'); setBackdrop('title');
+  const loader = $('loader'); loader.classList.add('ready'); setBackdrop('title'); trace('écran « Touche l’écran »');
 
   let viaKeyboard = false;
   const go = () => {
@@ -199,7 +207,8 @@ async function boot() {
     /* the rest of the game (other maps, interiors, characters) loads in the background */
     loadLater();
 
-    showTitle();
+    trace('écran touché');
+    showTitle(); trace('écran titre');
     loader.classList.add('out'); setTimeout(() => { loader.hidden = true; }, 700);
     if (viaKeyboard) setTimeout(() => playBtn.focus({ preventScroll: true }), 2600);
   };

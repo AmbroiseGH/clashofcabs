@@ -2,7 +2,7 @@ import { prefs } from '../core/prefs.js';
 import { $, TEST, wait } from '../core/utils.js';
 
 /* ================= v6.1: the studio screen at launch, like the Supercell logo before Clash of Clans =================
-   A black screen, the « Michigan » logo appears, a light sweeps across it with its jingle (eagle.mp3), it fades away.
+   A black screen, the « Frank Takashi Studios » logo appears, a light sweeps across it with its dojo jingle (dojo.mp3: koto run + taiko hit), it fades away.
    Then the loading screen shows with its own jingle (jingle.mp3).
    Browsers only play a sound after a first touch: when the sound is blocked, « Touche l'écran » waits for that touch
    (it also unlocks the music of the game, so the loading screen no longer needs a touch of its own). */
@@ -29,14 +29,14 @@ export const Splash = {
     if (!el) return Promise.resolve();
     if (TEST) { el.remove(); this.active = false; return Promise.resolve(); }
     const vol = prefs.sfx ? 0.9 * (prefs.volume / 0.6) : 0;
-    const eagle = sound('assets/eagle.mp3', vol), jingle = sound('assets/jingle.mp3', vol * 0.85);
+    const dojo = sound('assets/dojo.mp3', vol), jingle = sound('assets/jingle.mp3', vol * 0.85);
     this.jingle = jingle;
     return new Promise((resolve) => {
       const play = async () => {
         el.onpointerdown = null; removeEventListener('keydown', onKey);
         $('spHint').hidden = true;
         el.classList.add('sp-on');
-        if (vol) eagle.play().catch(() => {});
+        if (vol) dojo.play().catch(() => {});
         await wait(2150);
         el.classList.add('sp-out');
         if (vol) jingle.play().catch(() => {});

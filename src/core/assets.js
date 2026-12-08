@@ -1,4 +1,5 @@
 import { $ } from './utils.js';
+import { HALF } from '../data/half.js';
 
 /* ================= Assets =================
    ASSETS are fetched before the title screen (with the progress bar).
@@ -67,8 +68,39 @@ export const LAZY_MUSIC = { urssaf: 'assets/urssaf.mp3', cnam: 'assets/cnam.mp3'
 export const URLS = {}, IMG = {};
 /* images drawn on a canvas need a decoded Image object */
 const CANVAS = /^(p_|q_|v_|eq_|av_|c\d|cab_|qd_|qte_|veh_|cars8$|table_premium$|fusee$|kx_|kxb$|kxchest$|kxfx$|kxfont$|kxxp$|cv$)/;
-const pathOf = (key) => (ASSETS[key] ? ASSETS[key][0] : `assets/${key}.webp`);
-for (const k in LATER) URLS[k] = pathOf(k);
+/* Lite, phones and tablets: lighter pictures (assets/m/, made by images_legeres.py in the project files).
+   A picture in memory weighs width × height × 4 bytes whatever its file, and an iPhone closes the page past about 1 GB:
+   the big pictures come at half size (maps 0.6, full-screen backgrounds 0.7), listed with their factor in data/half.js.
+   They still show at the same size: the canvases scale the source rectangles back (drawImage below) and the page's
+   <img> get a « 0.5x » srcset, so a picture without a CSS size keeps its size. ?hd forces the full pictures, ?leger the light ones. */
+const QS = new URLSearchParams(location.search), UA = navigator.userAgent || '';
+const MOBILE = /iPhone|iPod|iPad|Android/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+export const LIGHT = !QS.has('hd') && (QS.has('leger') || MOBILE);
+const HALF_URL = new Map();
+const pathOf = (key) => { const p = ASSETS[key] ? ASSETS[key][0] : `assets/${key}.webp`; return LIGHT && HALF[key] ? p.replace('assets/', 'assets/m/') : p; };
+const setUrl = (key, url) => { URLS[key] = url; if (LIGHT && HALF[key]) HALF_URL.set(url, HALF[key]); return url; };
+if (LIGHT) {
+  const P = CanvasRenderingContext2D.prototype, draw = P.drawImage;
+  P.drawImage = function (img, a, b, c, d, e, f, g, h) {
+    const k = img && img.__k;
+    if (!k) return draw.apply(this, arguments);
+    if (arguments.length >= 9) return draw.call(this, img, a * k, b * k, c * k, d * k, e, f, g, h);
+    if (arguments.length >= 5) return draw.call(this, img, a, b, c, d);
+    return draw.call(this, img, a, b, img.width / k, img.height / k);
+  };
+  const fix = (im) => {
+    const src = im.getAttribute('src'), k = src && HALF_URL.get(src);
+    if (k) { const set = `${src} ${k}x`; if (im.getAttribute('srcset') !== set) { im.setAttribute('srcset', set); im.dataset.hx = '1'; } }
+    else if (im.dataset.hx) { im.removeAttribute('srcset'); delete im.dataset.hx; }
+  };
+  new MutationObserver((list) => {
+    for (const m of list) {
+      if (m.type === 'attributes') { if (m.target.tagName === 'IMG') fix(m.target); continue; }
+      for (const n of m.addedNodes) if (n.nodeType === 1) { if (n.tagName === 'IMG') fix(n); else if (n.firstElementChild) n.querySelectorAll('img[src]').forEach(fix); }
+    }
+  }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['src'] });
+}
+for (const k in LATER) setUrl(k, pathOf(k));
 const loaded = {}, expected = {};
 for (const k in ASSETS) { loaded[k] = 0; expected[k] = ASSETS[k][1]; }
 let musicData = null, decodeDone = false; export function takeMusicData() { const d = musicData; musicData = null; return d; } export function markDecoded() { decodeDone = true; setProgress(); }
@@ -95,8 +127,8 @@ export async function fetchAsset(key) {
     } else blob = await res.blob();
     if (core) { loaded[key] = expected[key] = blob.size || expected[key]; setProgress(); }
     if (key === 'music') musicData = await blob.arrayBuffer();
-    URLS[key] = URL.createObjectURL(blob);
-  } catch (e) { URLS[key] = url; if (core) { loaded[key] = expected[key]; setProgress(); } }
+    setUrl(key, URL.createObjectURL(blob));
+  } catch (e) { setUrl(key, url); if (core) { loaded[key] = expected[key]; setProgress(); } }
   return URLS[key];
 }
 export function imgReady(img, src) {
@@ -107,7 +139,7 @@ export function imgReady(img, src) {
 }
 /* Decoded Image objects, used by the canvases (sprites, equipment, cars, avatars) and to warm up the portraits. */
 export function loadImg(key) {
-  return new Promise((r) => { const i = new Image(); i.onload = () => { IMG[key] = i; r(); }; i.onerror = () => r(); i.src = URLS[key] || pathOf(key); });
+  return new Promise((r) => { const i = new Image(); i.onload = () => { if (LIGHT && HALF[key]) i.__k = HALF[key]; IMG[key] = i; r(); }; i.onerror = () => r(); i.src = URLS[key] || pathOf(key); });
 }
 export const isCanvasImg = (k) => CANVAS.test(k);
 /* ---------- background loading of the LATER assets ---------- */

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Clash of Cab's Lite</title>
 <meta name="description" content="Clash of Cab's Lite : l'année d'essai du jeu pédagogique de gestion de cabinet de kinésithérapie, projet K5 (UE14)">
 <meta name="theme-color" content="#0b1226">
@@ -392,8 +392,10 @@
         <div class="panel ins-panel" role="dialog" aria-modal="true" aria-labelledby="insTitle">
           <div class="phead blue"><h2 id="insTitle">Installer le jeu</h2><button class="xbtn" type="button" data-close="install" aria-label="Fermer">✕</button></div>
           <div class="sbody">
+            <p class="ins-intro" id="insIntro" hidden></p>
             <ol class="ins-steps" id="insSteps"></ol>
-            <p class="snote">Le jeu s'ouvre ensuite en plein écran depuis son icône, comme une appli.</p>
+            <p class="snote" id="insNote">Le jeu s'ouvre ensuite en plein écran depuis son icône, comme une appli.</p>
+            <div class="ins-acts" id="insActs" hidden><button class="btn btn-gray" id="insLater" type="button">Plus tard</button><button class="btn btn-green" id="insGo" type="button">Installer</button></div>
           </div>
         </div>
       </div>

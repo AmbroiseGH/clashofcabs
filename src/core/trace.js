@@ -31,7 +31,7 @@ setInterval(() => { cur.alive = Math.round((Date.now() - T0) / 1000); try { if (
 /* called once the DOM is there: shows what happened at the previous launch, if it did not end normally */
 export function showTrace(parent, extra = '') {
   const last = prev && !prev.clean && prev.steps && prev.steps.length ? prev.steps.slice(-8) : null;
-  if (!last && !DEBUG) return;
+  if (!DEBUG) return;                       // players never see it: only with ?debug
   box = document.createElement('pre'); box.id = 'traceBox';
   box.textContent = last
     ? `Le dernier lancement s'est arrêté au bout de ${Math.max(prev.alive || 0, Math.round(last[last.length - 1][0]))} s environ.\nDernières étapes :\n` + last.map(([t, x]) => `${t} s · ${x}`).join('\n') + (prev.info ? '\nÀ ce moment-là : ' + prev.info : '') + (extra ? '\n' + extra : '') + '\n(Une capture de ce message aide l’équipe à corriger.)'

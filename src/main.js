@@ -58,7 +58,8 @@ import { Kdx } from './game/kinedex.js';
 import { CHEST_PRICE, CV_PER_RIGHT } from './data/kinedex.js';
 import { Admin } from './ui/admin.js';
 import { Splash } from './ui/splash.js';
-import './ui/install.js';
+import { inviteInstall } from './ui/install.js';
+import './ui/screen.js';
 
 /* ================= Main loop ================= */
 Object.assign(SCRIPTS, CONFRERE_SCRIPTS, CASTLE_SCRIPTS, DONJON_SCRIPTS, V5_SCRIPTS, V6_SCRIPTS, V7_SCRIPTS, LITE_SCRIPTS); let lastT = 0, saveT = 0;
@@ -158,6 +159,7 @@ playBtn.addEventListener('click', async () => {
 });
 async function boot() {
   setProbe(() => `écran ${state.screen || '?'}${state.roomCab ? ' (cabinet ' + state.roomCab + ')' : ''}, ${decodedStats()}`);
+  /* the black box shows only with ?debug (it keeps recording silently for the careful mode) */
   showTrace($('loader'), (LIGHT ? 'Images légères (téléphone)' : 'Images HD') + (LIGHT && PREV_CRASH ? '\nCette fois, mode prudent : sans musique.' : ''));
   /* the browsers built into Messenger, Instagram or Facebook have less room than the phone's real browser */
   if (/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram/i.test(navigator.userAgent)) {
@@ -228,6 +230,8 @@ async function boot() {
 
     trace('écran touché');
     showTitle(); trace('écran titre');
+    /* first launch: invite the player to install the game (not in tests, nor after an admin jump) */
+    if (!TEST && !adminJump) setTimeout(() => inviteInstall(() => state.screen === 'title' && !document.querySelector('.modal:not([hidden])')), 2200);
     let fr = 0; const tick = () => { fr++; if (fr <= 5 || fr === 10 || fr === 30 || fr === 60 || fr === 180) trace('écran titre : image ' + fr); if (fr < 180) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
     /* phones: the loading screen goes at once (no cross-fade: two full screens drawn on top of each other) */
     if (LIGHT) loader.hidden = true; else { loader.classList.add('out'); setTimeout(() => { loader.hidden = true; }, 700); }

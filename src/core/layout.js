@@ -7,9 +7,13 @@ let rotated = false, hintShown = false, freezeLayout = false, stageScale = 1; ex
 export function layout() {
   if (freezeLayout) return;
   const cs = getComputedStyle($('probe'));
-  const it = parseFloat(cs.paddingTop) || 0, ir = parseFloat(cs.paddingRight) || 0, ib = parseFloat(cs.paddingBottom) || 0, il = parseFloat(cs.paddingLeft) || 0;
-  const vw = app.clientWidth, vh = app.clientHeight, aw = vw - il - ir, ah = vh - it - ib;
+  let it = parseFloat(cs.paddingTop) || 0; const ir = parseFloat(cs.paddingRight) || 0, ib = parseFloat(cs.paddingBottom) || 0, il = parseFloat(cs.paddingLeft) || 0;
+  const vw = app.clientWidth, vh = app.clientHeight, aw = vw - il - ir;
+  let ah = vh - it - ib;
   rotated = coarse && ah > aw * 1.1;
+  /* phones held in landscape: the height is what limits the game, so it takes all of it
+     (the iPhone's thin home bar may lie over the bottom edge; only the notch sides stay free) */
+  if (coarse && !rotated) { ah = vh; it = 0; }
   const cx = il + aw / 2, cy = it + ah / 2;
   const s = rotated ? Math.min(aw / SH, ah / SW) : Math.min(aw / SW, ah / SH);
   stageScale = s;

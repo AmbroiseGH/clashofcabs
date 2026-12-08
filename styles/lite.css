@@ -41,3 +41,13 @@ html.light .g-arrow,html.light .spot::after,html.light .sbtn.nudge,html.light .b
 html.light .phone .ph-av::after,html.light .ph-call.ok,html.light .halos .halo.nudge,html.light .tarrow .ta-img,html.light .bubble.mine.full .b-in{animation:none!important}
 /* the building tooltips that are not showing take no room at all */
 html.light .bld-tip:not(.on){visibility:hidden}
+/* No page zoom, ever (double tap, pinch): every element only lets the finger pan (ui/screen.js).
+   :where() has no weight, so the elements that need `touch-action: none` (the town, the fraud pads) keep it.
+   Each scrolling list starts a new touch-action chain, hence the rule on every element and not only on #app. */
+html, body, :where(#app, #app *){touch-action:pan-x pan-y}
+/* First-launch invitation to install the game (ui/install.js, the #install window with a few words and two buttons) */
+.ins-intro{margin:0;font:800 30px/1.35 var(--font-body);color:var(--ink,#2b2350)}
+#install.invite .panel{top:150px;height:780px}
+#install.invite .ins-steps{gap:12px;font-size:28px}
+.ins-acts{display:flex;justify-content:center;gap:30px;margin-top:auto}
+.ins-acts[hidden], .ins-steps[hidden], .ins-intro[hidden], #insNote[hidden], #insGo[hidden]{display:none}

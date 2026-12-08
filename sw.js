@@ -19,17 +19,19 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   const req = e.request;
-  if (req.method !== 'GET') return;
+  /* a part of a file (the music read little by little by an <audio> element) is left to the browser:
+     a whole file from the cache given back for a part can stop the music on iPhones, and a part cannot be cached */
+  if (req.method !== 'GET' || req.headers.has('range')) return;
   const url = new URL(req.url);
   const isMedia = /\/(assets|icons)\//.test(url.pathname) || /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (isMedia) {
     e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-      if (res.ok || res.type === 'opaque') { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+      if (res.status === 200 || res.type === 'opaque') { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {}); }
       return res;
     })));
   } else if (url.origin === location.origin) {
     e.respondWith(fetch(req, { cache: 'no-cache' }).then((res) => {
-      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+      if (res.status === 200) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {}); }
       return res;
     }).catch(() => caches.match(req).then((hit) => hit || caches.match('index.html'))));
   }

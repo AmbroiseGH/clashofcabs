@@ -80,6 +80,17 @@ export const URLS = {};
 /* Decoded pictures for the canvases. On phones nothing is decoded in advance: a scene asks for its pictures with need(),
    and a picture drawn without having been asked for is fetched the first time someone looks for it (it shows a moment later). */
 const IMG_RAW = {};
+/* pictures whose last try failed (mobile network cut for a moment), with the time: need() tries them again 10 s later */
+const failed = {};
+/* an <img> of the page that failed for the same reason loads again by itself, three times at most */
+addEventListener('error', (e) => {
+  const im = e.target;
+  if (!im || im.tagName !== 'IMG') return;
+  const src = im.getAttribute('src'); if (!src || /^(blob|data):/.test(src)) return;
+  const n = +(im.dataset.retry || 0); if (n >= 3) return;
+  im.dataset.retry = n + 1;
+  setTimeout(() => { if (im.getAttribute('src') === src && im.complete && !im.naturalWidth) { im.removeAttribute('src'); im.setAttribute('src', src); } }, 2000 * (n + 1));
+}, true);
 /* for the black box: how many pictures are decoded for the canvases, and their weight in memory */
 /* phones (LIGHT): a drawing surface that shows nothing for now gives its memory back (park), and gets its size back before drawing (unpark) */
 export function park(cv) { if (LIGHT && cv && !cv.dataset.w && cv.width > 1) { cv.dataset.w = cv.width; cv.dataset.h = cv.height; cv.width = cv.height = 1; } }
@@ -158,13 +169,18 @@ export function imgReady(img, src) {
 }
 /* Decoded Image objects, used by the canvases (sprites, equipment, cars, avatars) and to warm up the portraits. */
 export function loadImg(key) {
-  return new Promise((r) => { const i = new Image(); i.onload = () => { if (LIGHT && HALF[key]) i.__k = HALF[key]; IMG_RAW[key] = i; r(); }; i.onerror = () => r(); i.src = URLS[key] || pathOf(key); });
+  return new Promise((r) => {
+    let n = 0;   // a failed picture is tried again twice (2.5 s, then 5 s later) before the scene goes on without it
+    const go = () => { const i = new Image(); i.onload = () => { if (LIGHT && HALF[key]) i.__k = HALF[key]; IMG_RAW[key] = i; delete failed[key]; r(); }; i.onerror = () => { if (++n <= 2) setTimeout(go, n * 2500); else { failed[key] = Date.now(); trace('image manquante ' + key); r(); } }; i.src = URLS[key] || pathOf(key); };
+    go();
+  });
 }
 export const isCanvasImg = (k) => CANVAS.test(k);
 /* ---------- background loading of the LATER assets ---------- */
 const jobs = {};
 export function need(keys) {
   return Promise.all(keys.filter(Boolean).map((k) => {
+    if (failed[k] && Date.now() - failed[k] > 10000) { delete failed[k]; delete jobs[k]; delete warmJobs[k]; }   // failed earlier: try again
     if (!jobs[k]) {
       if (LIGHT && CANVAS.test(k)) trace('image ' + k);
       /* phones: a file of ASSETS may still be on its way (warmCore): wait for it */

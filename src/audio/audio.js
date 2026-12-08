@@ -246,6 +246,9 @@ export const AudioSys = {
     else if (entering) this.voice(whoId, 'o', { mul: 1.05, glide: 1.25, dur: 0.14, steady: true });
   }
 };
+/* iPhone: a phone call, Siri or another app's sound can leave the game's sound paused while the page stays on screen;
+   the next touch wakes it up (unlock does nothing when the sound already runs) */
+for (const t of ['touchend', 'pointerup', 'keydown']) addEventListener(t, () => { if (state.started) AudioSys.unlock(); }, true);
 document.addEventListener('visibilitychange', () => {
   if (!AudioSys.ctx || !state.started) return;
   if (document.hidden) AudioSys.ctx.suspend().catch(() => {}); else AudioSys.ctx.resume().catch(() => {});

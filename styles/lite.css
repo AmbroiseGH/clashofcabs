@@ -1,0 +1,6 @@
+/* ================= Clash of Cab's Lite =================
+   Title screen: the logo sits behind the characters, and their soft edges would veil the « Lite » baked in logo.webp.
+   The same « Lite » (logo_lite_tag.webp, a transparent picture of the logo's size) is repeated above them,
+   in the same box as the logo, with the same animations. */
+.lite-tag{pointer-events:none}
+.lite-tag img{position:absolute;left:0;top:0;width:100%;height:100%;animation:logoFloat 5s ease-in-out infinite}

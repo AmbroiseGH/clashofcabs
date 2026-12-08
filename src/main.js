@@ -41,6 +41,7 @@ import { SCRIPTS } from './story/scripts.js';
 import { V5_SCRIPTS } from './story/scripts5.js';
 import { V6_SCRIPTS } from './story/scripts6.js';
 import { V7_SCRIPTS } from './story/scripts7.js';
+import { LITE_SCRIPTS } from './story/scriptsLite.js';
 import { Guests } from './game/guests.js';
 import { Talk } from './story/talk.js';
 import { Choice } from './ui/choice.js';
@@ -59,7 +60,7 @@ import { Splash } from './ui/splash.js';
 import './ui/install.js';
 
 /* ================= Main loop ================= */
-Object.assign(SCRIPTS, CONFRERE_SCRIPTS, CASTLE_SCRIPTS, DONJON_SCRIPTS, V5_SCRIPTS, V6_SCRIPTS, V7_SCRIPTS); let lastT = 0, saveT = 0;
+Object.assign(SCRIPTS, CONFRERE_SCRIPTS, CASTLE_SCRIPTS, DONJON_SCRIPTS, V5_SCRIPTS, V6_SCRIPTS, V7_SCRIPTS, LITE_SCRIPTS); let lastT = 0, saveT = 0;
 function frame(t) {
   const dt = Math.min(0.05, (t - (lastT || t)) / 1000); lastT = t;
   saveT += dt; if (saveT > 4) { saveT = 0; if (state.started && (G.sess.state === 'run' || G.cab.build || G.letters.length || Mine.on())) persist(); }
@@ -211,12 +212,10 @@ async function boot() {
   if (TEST) window.__coc = { Kdx, KxUI, Guests, G: () => G, setG: (g) => { replaceSave(g); persist(); }, state, Session, Room, Town, Shop, Decl, Board, Contracts, Letters, Month, Calls, Street, Career, Build, Hire, Intro, yearBooks, impot, dotation, Scenes, AudioSys, Quests, Talk, SCRIPTS, Castle, Day, Cam, Formation, Fraude, Donjon, Admin, Travel, Interior, Tribunal, Incidents, Cotation, Cpam, Market, Choice, need, showTown, Consult, Mine };
 }
 
-/* The robhulk2004-svg.github.io link (the QR code of the trailer) is closed until the game is ready: index.html sends
-   it to bientot.html, and nothing starts here while the page is leaving */
-if (!window.__closed) boot();
+boot();
 
 /* Installable app: offline cache (not on localhost, so that edits show up immediately while developing) */
-if (!window.__closed && 'serviceWorker' in navigator && !['localhost', '127.0.0.1'].includes(location.hostname)) {
+if ('serviceWorker' in navigator && !['localhost', '127.0.0.1'].includes(location.hostname)) {
   navigator.serviceWorker.register('sw.js').then((reg) => reg.update()).catch(() => {});
   /* a new version was installed while playing: reload once so that every file comes from the same version */
   let reloaded = false;

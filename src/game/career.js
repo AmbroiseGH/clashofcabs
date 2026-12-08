@@ -6,6 +6,7 @@ import { deName, eur, fmt, frSpace, wait } from '../core/utils.js';
 import { ECO } from '../data/economy.js';
 import { MISSIONS } from '../data/offers.js';
 import { TOWN_CABS, doorOf } from '../data/town-map.js';
+import { LITE, LITE_LOCK, liteOver } from '../core/lite.js';
 import { Fade } from '../fx/transitions.js';
 import { Board, offerDef } from './board.js';
 import { Contracts } from './contracts.js';
@@ -29,8 +30,9 @@ import { blocked, showReward } from '../ui/modals.js';
 
 /* ================= The career: remplaçant (Thomas, Julien) → assistant (Mathieu, La Réunion) → titulaire (+ missions: Chad, Suzie) ================= */
 export const Career = {
-  canCreate() { return G.phase === 'assist' && G.monthsAssist >= ECO.assistMin && G.cab.level === 0 && !G.cab.build; },
+  canCreate() { return !LITE && G.phase === 'assist' && G.monthsAssist >= ECO.assistMin && G.cab.level === 0 && !G.cab.build; },
   createHint(long) {
+    if (LITE) return long ? `Ton propre cabinet : ${LITE_LOCK}` : 'Version finale';
     if (G.phase === 'titulaire') return 'Déjà créé';
     if (G.phase !== 'assist') return long ? "D'abord une année de remplacement, puis de l'assistanat !" : 'Après l’assistanat';
     if (G.monthsAssist < ECO.assistMin) return long ? `Encore un peu d'expérience : <b>${G.monthsAssist} / ${ECO.assistMin} mois</b> d'assistanat.` : `Assistanat ${G.monthsAssist}/${ECO.assistMin} mois`;
@@ -112,8 +114,9 @@ export const Career = {
       if (G.contract && G.contract.done >= G.contract.months) {
         const c = G.contract; await Talk.open(); await SCRIPTS.titBye(c); await SCRIPTS.remplEnd(c); await Talk.close();
         G.flags.lastCab = c.cab; G.contract = null; persist(); Board.refill();
-        if (G.monthsRempl >= 12) { await Quests.done('year'); await this.toAssist(); }
-        else if (state.screen === 'cabinet') await Fade.transition(async () => { showTown(); });
+        /* Lite: after the remplacement year, the trial ends (Pascale) instead of Mathieu's offer of assistanat */
+        if (G.monthsRempl >= 12 && !liteOver()) { await Quests.done('year'); await this.liteEnd(); }
+        if (state.screen === 'cabinet') await Fade.transition(async () => { showTown(); });
       }
     } else if (G.phase === 'assist') {
       if (G.monthsAssist === 3 && !ev.urssaf) {
@@ -135,6 +138,24 @@ export const Career = {
     await Incidents.afterMonth();
     if (Cpam.due()) await Cpam.control();
     persist(); HUD.render();
+  },
+  /* Lite: the end of the trial year. Pascale Matué comes to thank you; you can keep playing, without the rest of the game. */
+  async liteEnd() {
+    if (liteOver()) return;
+    const was = state.busy; state.busy = true;
+    G.flags.liteEnd = true; for (const o of G.board) o.state = 'gone';
+    persist(); HUD.render(); Town.updateDom();
+    const v = await Visit.come('pascale', 'wave');
+    await Talk.open(); await SCRIPTS.liteEnd(); await Talk.close();
+    if (v) Visit.leave(v);
+    AudioSys.fanfare();
+    const decl = Object.keys(G.decl || {}).length;
+    await showReward({ ribbon: 'Fin de l’essai !', artHTML: `<img src="${URLS.logo}" alt="Clash of Cab's Lite" style="width:420px;height:auto">`, title: 'Merci d’avoir joué à la version Lite !',
+      gains: [`${G.monthsRempl} mois de remplacement`, `Prises en charge justes : ${G.consult.ok} / ${G.consult.n}`, `Cotations justes : ${G.ngap.ok} / ${G.ngap.n}`, decl ? `Déclaration 2035 : ${decl > 1 ? decl + ' faites' : 'faite'}` : 'Démarches et contrats : faits'], xp: 50 });
+    Board.refill();
+    state.busy = was;
+    toast('Tu peux continuer : remplacements chez Thomas, passants, Kinédex, 2035… Ton cabinet et les voyages arrivent avec la <b>version finale</b> !', 6000);
+    refreshGuide();
   },
   /* Mickaël Million, kiné and syndiqué, comes to talk about the syndicats right after your démarches. */
   async mentonCome() {

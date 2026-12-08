@@ -3,11 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Le lien robhulk2004-svg.github.io (celui du QR code de la bande-annonce) est fermé tant que le jeu n'est pas prêt :
-     il mène à « Bientôt disponible » (bientot.html). Le jeu reste ouvert en local et sur ambroisegh.github.io. -->
-<script>window.__closed = location.hostname === 'robhulk2004-svg.github.io'; if (window.__closed) location.replace('bientot.html');</script>
-<title>Clash of Cab's</title>
-<meta name="description" content="Jeu pédagogique de gestion de cabinet de kinésithérapie, projet K5 (UE14)">
+<title>Clash of Cab's Lite</title>
+<meta name="description" content="Clash of Cab's Lite : l'année d'essai du jeu pédagogique de gestion de cabinet de kinésithérapie, projet K5 (UE14)">
 <meta name="theme-color" content="#0b1226">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
@@ -16,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Clash of Cab's">
+<meta name="apple-mobile-web-app-title" content="Clash of Cab's Lite">
 <!-- « Installer le jeu » : Chrome, Edge et Android proposent l'installation très tôt ; on garde leur offre pour notre bouton (ui/install.js) -->
 <script>window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__bip = e; });</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,6 +37,7 @@
 <link rel="stylesheet" href="styles/v5.css">
 <link rel="stylesheet" href="styles/v6.css">
 <link rel="stylesheet" href="styles/v63.css">
+<link rel="stylesheet" href="styles/lite.css">
 <script type="module" src="src/main.js"></script>
 </head>
 <body>
@@ -76,10 +74,12 @@
       <div class="art">
         <div class="cam">
           <img class="bg" id="titleBg" alt="">
-          <div class="logo-pos"><div class="logo-mask"><img id="logoImg" alt="Clash of Cab's"><span class="shine"></span></div></div>
+          <div class="logo-pos"><div class="logo-mask"><img id="logoImg" alt="Clash of Cab's Lite"><span class="shine"></span></div></div>
           <img class="char" id="char_l" alt="">
           <img class="char" id="char_r" alt="">
           <img class="char" id="char_w" alt="">
+          <!-- Lite : le mot « Lite » du logo, repris au-dessus des personnages (styles/lite.css) -->
+          <div class="logo-pos lite-tag" aria-hidden="true"><img src="assets/logo_lite_tag.webp" alt=""></div>
           <div class="rays"></div>
           <canvas class="fx" id="fxTitle" width="1672" height="941"></canvas>
           <button class="play" id="playBtn" type="button" aria-label="Jouer">
@@ -185,7 +185,7 @@
     </section>
 
     <div class="art" id="hudLayer" hidden>
-      <button class="hud-logo" id="hudLogo" type="button" aria-label="Clash of Cab's"><img id="hudLogoImg" alt="Clash of Cab's"></button>
+      <button class="hud-logo" id="hudLogo" type="button" aria-label="Clash of Cab's Lite"><img id="hudLogoImg" alt="Clash of Cab's Lite"></button>
       <img id="hudImg" alt="">
       <div class="hud-v" id="hudLevel">1</div>
       <div class="hud-v" id="hudXp"><span id="hudXpFill"></span><span id="hudXpText">0 / 100</span></div>
@@ -385,7 +385,7 @@
             <button class="btn btn-yellow" id="toTitle" type="button">Retour à l'écran titre</button>
             <button class="btn btn-blue" id="setInstall" type="button" hidden>Installer le jeu</button>
             <button class="btn btn-blue" id="adminBtn" type="button" hidden>Mode admin</button>
-            <p class="snote">Clash of Cab's · version 6.2 · projet pédagogique K5 · UE14 Gestion de cabinet</p>
+            <p class="snote">Clash of Cab's Lite · version 6.4 · projet pédagogique K5 · UE14 Gestion de cabinet</p>
           </div>
         </div>
       </div>
@@ -590,7 +590,7 @@
 
     <div id="loader">
       <div class="lrays"></div>
-      <img class="loader-logo" id="loaderLogo" alt="Clash of Cab's">
+      <img class="loader-logo" id="loaderLogo" alt="Clash of Cab's Lite">
       <div class="bar" role="progressbar" aria-label="Chargement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar-fill" id="barFill"></div><div class="bar-label" id="barLabel">Chargement… 0 %</div></div>
       <div class="start" id="startLabel">Touche l'écran pour commencer</div>
       <div class="tip"><div class="tip-kicker">Astuce de gestion</div><div class="tip-text" id="tipText"></div></div>

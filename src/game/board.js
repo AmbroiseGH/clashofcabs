@@ -5,6 +5,7 @@ import { $, TEST, esc, eur, frSpace } from '../core/utils.js';
 import { ECO } from '../data/economy.js';
 import { BOARD_ORDER, OFFER_DEFS } from '../data/offers.js';
 import { TOWN_CABS } from '../data/town-map.js';
+import { liteMapOpen, liteOver, remplGoesOn } from '../core/lite.js';
 import { Career } from './career.js';
 import { Contracts } from './contracts.js';
 import { cabShort } from './month.js';
@@ -30,7 +31,7 @@ export const Board = {
     if (G.contract) used.add(G.contract.cab);
     for (let k = 0; k < BOARD_ORDER.length; k++) {
       const id = BOARD_ORDER[(G.boardNext + k) % BOARD_ORDER.length], d = OFFER_DEFS[id];
-      if (used.has(d.cab)) continue;
+      if (used.has(d.cab) || !liteMapOpen(TOWN_CABS[d.cab].map)) continue;
       G.boardNext = (G.boardNext + k + 1) % BOARD_ORDER.length;
       G.board.push({ id: ++G.seq, def: id, state: 'open', ver: 1, bad: d.bad.slice(), seen: false });
       return true;
@@ -38,7 +39,7 @@ export const Board = {
     return false;
   },
   open_() { return G.board.filter((o) => o.state !== 'gone'); },
-  refill() { G.board = G.board.filter((o) => o.state !== 'gone'); if (G.monthsRempl >= 12) { persist(); Town.updateDom(); HUD.render(); return; } let guard = 0; while (this.open_().length < 3 && guard++ < 6) if (!this.add()) break; persist(); Town.updateDom(); HUD.render(); },
+  refill() { G.board = G.board.filter((o) => o.state !== 'gone'); if (!remplGoesOn()) { persist(); Town.updateDom(); HUD.render(); return; } let guard = 0; while (this.open_().length < 3 && guard++ < 6) if (!this.add()) break; persist(); Town.updateDom(); HUD.render(); },
   offerAt(cab) { if (G.phase !== 'rempl') return null; return G.board.find((o) => o.state !== 'gone' && offerDef(o).cab === cab) || null; },
   newCount() { return G.phase === 'rempl' ? G.board.filter((o) => o.state !== 'gone' && !o.seen).length : 0; },
   open(focusCab) {
@@ -50,7 +51,7 @@ export const Board = {
   },
   render() {
     const cur = G.contract;
-    const head = cur ? `<div class="bd-cur">${ICON.check}<span>${frSpace(`En cours : remplacement à ${esc(cabShort(cur.cab))}, mois ${Math.min(cur.done + 1, cur.months)} sur ${cur.months}.`)}</span></div>` : `<div class="bd-cur info">${frSpace(`Compare les offres, puis postule. Année de remplacement : <b>${G.monthsRempl} / 12 mois</b>.`)}</div>`;
+    const head = cur ? `<div class="bd-cur">${ICON.check}<span>${frSpace(`En cours : remplacement à ${esc(cabShort(cur.cab))}, mois ${Math.min(cur.done + 1, cur.months)} sur ${cur.months}.`)}</span></div>` : `<div class="bd-cur info">${frSpace(liteOver() ? 'Version Lite : ton année d’essai est finie, mais Thomas cherche encore des remplaçants. Maransin et les autres régions arrivent avec la <b>version finale</b>.' : `Compare les offres, puis postule. Année de remplacement : <b>${G.monthsRempl} / 12 mois</b>.`)}</div>`;
     const cards = this.open_().map((o) => {
       const d = offerDef(o), C = TOWN_CABS[d.cab], img = 'av_' + C.who;
       const btn = o.state === 'open' ? `<button type="button" class="btn sm btn-green" data-bd="apply" data-id="${o.id}"${cur ? ' disabled' : ''}>Postuler</button>`

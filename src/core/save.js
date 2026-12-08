@@ -37,7 +37,7 @@ export const freshSave = () => ({
   kdx: { cards: {}, team: [], opened: 0, welcome: false, mile: 0, found: 0, fresh: [] }
 });
 export let G = freshSave(); export function replaceSave(g) { G = g; }
-const SAVE_KEY = 'coc-save-v4';
+const SAVE_KEY = 'coc-lite-save-v4';   // Lite: its own save, never mixed with the full game's (coc-save-v4)
 export let hadOldSave = false;
 function loadSave() {
   try {

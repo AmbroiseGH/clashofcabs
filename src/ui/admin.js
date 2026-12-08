@@ -1,4 +1,5 @@
 import { AudioSys } from '../audio/audio.js';
+import { LITE } from '../core/lite.js';
 import { prefs, savePrefs, sessionSeconds } from '../core/prefs.js';
 import { G, ORDER, START_DATE, persist, state } from '../core/save.js';
 import { $, esc, frSpace } from '../core/utils.js';
@@ -8,6 +9,7 @@ import { QUESTS } from '../data/quests.js';
 import { ITEMS } from '../data/shop-items.js';
 import { CANDIDATES, HIRE_ORDER } from '../data/staff.js';
 import { Board } from '../game/board.js';
+import { Career } from '../game/career.js';
 import { Cotation, Cpam } from '../game/cotation.js';
 import { Consult } from '../game/consult.js';
 import { Mine } from '../game/mine.js';
@@ -108,6 +110,16 @@ const ACTIONS = {
   gender: ['Personnage', 'Changer garçon / fille', () => { G.gender = G.gender === 'f' ? 'm' : 'f'; return G.gender === 'f' ? 'Tu joues maintenant une kiné.' : 'Tu joues maintenant un kiné.'; }],
   fast: ['Vitesse', 'Mode démo (3× plus rapide) oui / non', () => { prefs.fast = !prefs.fast; savePrefs(); return prefs.fast ? 'Mode démo activé.' : 'Mode démo coupé.'; }]
 };
+/* Lite: no shortcut to the rest of the game (assistanat, own cabinet, far regions, team), but the end of the trial can be tested */
+if (LITE) {
+  for (const k of Object.keys(ACTIONS)) if (/^(assist|tit\d+|maps|goReunion|goMichigan|goMoon|candidate|mine|allEq|hire_.+)$/.test(k)) delete ACTIONS[k];
+  ACTIONS.liteEnd = ['Sauter à…', 'Fin de l’essai Lite (Pascale)', async () => {
+    if (state.screen !== 'town' || G.phase !== 'rempl') return 'Sois d’abord remplaçant, en ville (Sauter à… › Remplaçant).';
+    if (G.flags.liteEnd) return 'L’essai est déjà fini.';
+    G.contract = null; G.sess = { state: 'idle', t: 0, dur: sessionSeconds(), where: null }; G.monthsRempl = Math.max(12, G.monthsRempl); G.q.year = true;
+    await Career.liteEnd();
+  }, true];
+}
 
 /* the secret sequence: 5 touches in a row on the logo, at most one second apart */
 const SEQ = { logo: 0, t: 0 };

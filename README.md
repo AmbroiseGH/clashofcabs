@@ -1,4 +1,13 @@
-# Clash of Cab's
+# Clash of Cab's Lite
+
+> **Branche `lite` : la version d'essai du jeu**, pour réviser l'UE14 avant l'examen sans donner le jeu complet avant sa version finale. Le jeu officiel reste sur la branche `main`.
+>
+> - L'essai dure **une année fictive d'exercice** : les démarches (RCP, Ordre, URSSAF, CARPIMKO, CPAM), les remplacements chez Thomas (Mériniaque) et Julien (Maransin), les contrats, la cotation, les contrôles, la **première déclaration 2035**.
+> - Après le 12e mois de remplacement, **Pascale Matué** remercie le joueur d'avoir joué à la version Lite : de nouveaux personnages sont en conception (après les partiels !), un mode en ligne est à l'étude, restez branchés.
+> - On peut ensuite **continuer à jouer** (remplacements chez Thomas, passants, Kinédex, une 2035 chaque janvier), mais la **création du cabinet** et les **voyages vers les autres régions** (Maransin, La Réunion, Michigan, Lune) restent fermés jusqu'à la version finale.
+> - Le mot **« Lite »** est posé à côté du logo (écran de chargement, écran titre, HUD) et sur l'icône de l'appli, dans la police du jeu (Lilita One).
+> - Sa sauvegarde (`coc-lite-save-v4`) et son cache hors ligne sont séparés de ceux du jeu complet.
+> - Ce qui fait la Lite : `src/core/lite.js` (les règles), `Career.liteEnd` (`src/game/career.js`), `src/story/scriptsLite.js` (le message de Pascale), `styles/lite.css`, les logos de `assets/` et `icons/`.
 
 Jeu pédagogique de gestion de cabinet de kinésithérapie : du diplôme au cabinet à soi, en passant par le remplacement, l'assistanat, les contrats, l'Ordre, la cotation NGAP, la compta et la 2035. Projet K5, UE14 (législation et gestion de cabinet).
 

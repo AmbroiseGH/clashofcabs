@@ -67,9 +67,13 @@ export const AudioSys = {
       this.upgrade(k);
     })());
   },
+  /* Lite: the themes are no longer all decoded in advance (a decoded theme weighs 40 to 70 MB): each one is loaded when
+     it starts playing (setTheme, play), and the ones that stopped playing are freed (freeThemes). */
   async loadThemes() {
     if (this.lazyStarted) return; this.lazyStarted = true;
-    for (const k in LAZY_MUSIC) await this.loadTheme(k);
+  },
+  freeThemes(keep) {
+    for (const k in LAZY_MUSIC) if (k !== keep && this.buffers[k]) { delete this.buffers[k]; delete this.themeJobs[k]; }
   },
   /* A theme that started on an <audio> element (its buffer was not ready) moves to the looping buffer as soon as it is decoded:
      an <audio> element read from the network or the offline cache may not loop (the file cannot be seeked back to 0). */
@@ -114,6 +118,7 @@ export const AudioSys = {
     if (name !== 'main' && !this.buffers[name]) await Promise.race([this.loadTheme(name), wait(2500)]);
     if (this.theme === name) return;
     this.theme = name;
+    this.freeThemes(name);
     if (!this.playing) return;
     this.stopCurrent(0.45);
     await wait(380);

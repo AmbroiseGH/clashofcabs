@@ -95,6 +95,8 @@ addEventListener('error', (e) => {
 /* phones (LIGHT): a drawing surface that shows nothing for now gives its memory back (park), and gets its size back before drawing (unpark) */
 export function park(cv) { if (LIGHT && cv && !cv.dataset.w && cv.width > 1) { cv.dataset.w = cv.width; cv.dataset.h = cv.height; cv.width = cv.height = 1; } }
 export function unpark(cv) { if (cv && cv.dataset.w) { cv.width = +cv.dataset.w; cv.height = +cv.dataset.h; delete cv.dataset.w; delete cv.dataset.h; } }
+/* phones: the decoded pictures of a scene that is over are let go (they come back from the browser's cache when needed again) */
+export function forget(re) { if (!LIGHT) return; for (const k in IMG_RAW) if (re.test(k)) { delete IMG_RAW[k]; delete jobs[k]; delete warmJobs[k]; } }
 export function decodedStats() { let n = 0, b = 0; for (const k in IMG_RAW) { const i = IMG_RAW[k]; n++; b += (i.naturalWidth || 0) * (i.naturalHeight || 0) * 4; } return `${n} images décodées (≈ ${Math.round(b / 1e6)} Mo)`; }
 export const IMG = LIGHT ? new Proxy(IMG_RAW, { get(t, k) { if (typeof k === 'string' && !(k in t) && CANVAS.test(k)) need([k]); return t[k]; } }) : IMG_RAW;
 const HALF_URL = new Map();

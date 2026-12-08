@@ -218,7 +218,7 @@ export const Town = {
   releaseOffer() { const car = this.offerCar; if (!car) return; car.state = 'leaving'; car.stopD = null; car.offer = null; this.offerCar = null; this.updateDom(); },
 
   /* ---------- Simulation ---------- */
-  update(dt) {
+  update(dt, hide) {
     if (!this.nodes) return;
     this.t += dt;
     const M = curMap();
@@ -276,8 +276,7 @@ export const Town = {
     }
     if (this.cars.some((c) => c.dead)) this.cars = this.cars.filter((c) => !c.dead);
     if (G.cab.build && G.map === 'main' && Math.random() < dt * 1.3) { const p = TOWN_CABS.C; TownFX.dust(p.cx + rand(-40, 34), p.cy + rand(0, 20), 5); AudioSys.hammer(); }
-    this.draw(dt);
-    this.updateDom();
+    if (!hide) { this.draw(dt); this.updateDom(); }   // under an opaque screen (chest, intro): nothing to draw
   },
   draw(dt) {
     const c = this.ctx, M = curMap(), b = Cam.base(), V = Cam.view(120);

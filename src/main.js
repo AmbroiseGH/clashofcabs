@@ -67,14 +67,16 @@ window.__cocRan = true; try { sessionStorage.removeItem('coc-fix'); } catch (e) 
 Object.assign(SCRIPTS, CONFRERE_SCRIPTS, CASTLE_SCRIPTS, DONJON_SCRIPTS, V5_SCRIPTS, V6_SCRIPTS, V7_SCRIPTS, LITE_SCRIPTS); let lastT = 0, saveT = 0;
 /* phones (LIGHT): the game moves 24 times a second instead of 60 (less than half the drawing work); the movements keep their speed (dt) */
 const FRAME_MS = LIGHT ? 1000 / 24 : 0; let due = 0;
+/* an opaque screen covers the whole stage (kiné chest, fraud mini-game, intro): the scene below goes on living, but is not drawn */
+const covered = () => Fraude.active || !!document.querySelector('.chest-ov:not(.out)') || (!$('intro').hidden && $('intro').classList.contains('on'));
 function frame(t) {
   /* on a 60 Hz screen the updates alternate 2 and 3 screen frames apart: 24 a second on average */
   if (FRAME_MS) { if (t < due - 6) { requestAnimationFrame(frame); return; } due = Math.max(due + FRAME_MS, t - FRAME_MS / 2); }
   const dt = Math.min(0.05, (t - (lastT || t)) / 1000); lastT = t;
   saveT += dt; if (saveT > 4) { saveT = 0; if (state.started && (G.sess.state === 'run' || G.cab.build || G.letters.length || Mine.on())) persist(); }
   if (state.screen === 'title') { if (!LIGHT) TitleFX.update(dt); }   // phones: no floating motes and leaves on the title
-  else if (state.screen === 'town') { Cam.update(dt); Town.update(dt); Guests.tick(dt); }
-  else if (state.screen === 'cabinet') Room.update(dt);
+  else if (state.screen === 'town') { Cam.update(dt); Town.update(dt, covered()); Guests.tick(dt); }
+  else if (state.screen === 'cabinet') Room.update(dt, covered());
   else if (state.screen === 'ordre') Castle.update(dt);
   else if (state.screen === 'donjon') Donjon.update(dt);
   else if (state.screen === 'interior') Interior.update(dt);

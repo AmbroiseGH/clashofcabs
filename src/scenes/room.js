@@ -143,7 +143,7 @@ export const Room = {
   },
   leaveVisitor() { const v = this.visitor; if (!v) return; v.pts = [ROOM.doorIn.slice(), ROOM.doorOut.slice()]; v.state = 'walk'; v.leaving = true; v.done = null; },
 
-  update(dt) {
+  update(dt, hide) {
     this.t += dt;
     if (G.sess.day && G.sess.where === this.cab) Day.syncRoom(false);
     if (this.host) this.wander(this.host, dt);
@@ -174,8 +174,7 @@ export const Room = {
       }
     }
     for (const k in this.flash) { this.flash[k] += dt; if (this.flash[k] > 0.8) delete this.flash[k]; }
-    this.draw(dt);
-    this.updateUi();
+    if (!hide) { this.draw(dt); this.updateUi(); }   // under an opaque screen (fraud mini-game, chest): nothing to draw
   },
   draw(dt) {
     const c = this.ctx; c.clearRect(0, 0, AW, AH);

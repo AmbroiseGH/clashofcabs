@@ -4,7 +4,7 @@
    story), a held card can be dragged (kxdrag.js). Also here: the cartes Vitale flying to the HUD, buying and opening the chests. */
 import { AudioSys } from '../audio/audio.js';
 import { loadKxSfx, play, sfx } from '../audio/sfx.js';
-import { URLS, need } from '../core/assets.js';
+import { URLS, forget, need } from '../core/assets.js';
 import { G, persist, state } from '../core/save.js';
 import { $, TEST, esc, fmt, frSpace, rand, reduceMotion } from '../core/utils.js';
 import { CHESTS, CHEST_PRICE, KX, KX_IDS, MILESTONES, TEAM_SIZE, WELCOME } from '../data/kinedex.js';
@@ -49,7 +49,7 @@ export const KxUI = {
     resetScroll(); this.render(); openModal('kinedex');
   },
   /* closing: the new cards have been seen */
-  close() { closeModal('kinedex'); Kdx.seenAll(); HUD.render(); },
+  close() { closeModal('kinedex'); Kdx.seenAll(); HUD.render(); forget(/^kx_/); },   // phones: the big cards seen (2.5 MB each decoded) are let go
   isOpen() { return !$('kinedex').hidden; },
 
   /* ---------- the page ---------- */

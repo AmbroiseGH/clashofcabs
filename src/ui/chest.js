@@ -4,7 +4,7 @@
    real 3D and shows its face. There are no rarities in the Kinédex: a NEW card keeps you waiting and lands in gold, a card
    you already have comes quickly (it turns into XP), the last card of the Kinédex is a rainbow. Everything is drawn on a
    full-screen canvas (backdrop, rays and glows are computed, no background picture); a touch moves the scene on. */
-import { IMG, need } from '../core/assets.js';
+import { IMG, forget, need } from '../core/assets.js';
 import { stage } from '../core/layout.js';
 import { $, TEST, clamp, rand, wait } from '../core/utils.js';
 import { AudioSys } from '../audio/audio.js';
@@ -744,7 +744,8 @@ export async function openChestAnim(loot) {
   }
   let resolve, raf = 0, last = performance.now();
   const loop = (now) => { raf = requestAnimationFrame(loop); const dt = Math.min(0.05, (now - last) / 1000); last = now; if (!document.hidden) draw(dt); };
-  const close = () => { if (S.done) return; S.done = true; cancelAnimationFrame(raf); el.classList.add('out'); sfx.click(); setTimeout(() => el.remove(), 250); resolve(); };
+  /* phones: the chest, its effects and the faces of the cards (about 35 MB decoded) are let go once the scene is over */
+  const close = () => { if (S.done) return; S.done = true; cancelAnimationFrame(raf); el.classList.add('out'); sfx.click(); setTimeout(() => el.remove(), 250); forget(/^(kx_|kxb$|kxchest$|kxfx$|kxfont$|kxxp$)/); resolve(); };
   el.addEventListener('pointerdown', (e) => { if (e.target === skip) return; tap(); });
   raf = requestAnimationFrame(loop);
   const done = new Promise((r) => { resolve = r; });

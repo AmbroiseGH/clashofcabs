@@ -175,6 +175,9 @@
 /* ---------- ouverture d'un coffre (la cinématique de Beast Brawl!) ---------- */
 .chest-ov{position:absolute;inset:0;z-index:65;background:#070818;pointer-events:auto;animation:fadeIn .2s ease-out}
 .chest-ov.out{opacity:0;transition:opacity .25s}
+/* the chest covers the whole stage: what lies beneath is not drawn at all (no layers, no paint), its animations wait */
+html.chest-on #stage > :not(#ui),html.chest-on #ui > :not(.chest-ov){visibility:hidden!important}
+html.chest-on #stage > :not(#ui) *,html.chest-on #ui > :not(.chest-ov) *{animation-play-state:paused!important}
 .ch-cv{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
 .ch-skip{position:absolute;right:30px;top:28px;padding:12px 28px 16px;border-radius:20px;background:rgba(20,14,40,.72);border:4px solid rgba(255,255,255,.28);font:30px/1 var(--font-display);color:#fff;text-shadow:var(--o-sm);cursor:pointer}
 .ch-skip:active{transform:scale(.95)}

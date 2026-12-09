@@ -4,7 +4,7 @@
    real 3D and shows its face. There are no rarities in the Kinédex: a NEW card keeps you waiting and lands in gold, a card
    you already have comes quickly (it turns into XP), the last card of the Kinédex is a rainbow. Everything is drawn on a
    full-screen canvas (backdrop, rays and glows are computed, no background picture); a touch moves the scene on. */
-import { IMG, forget, need } from '../core/assets.js';
+import { IMG, LIGHT, forget, need, park, unpark } from '../core/assets.js';
 import { stage } from '../core/layout.js';
 import { $, TEST, clamp, rand, wait } from '../core/utils.js';
 import { AudioSys } from '../audio/audio.js';
@@ -119,6 +119,13 @@ function tinted(base, id, color) {        // a coloured copy of a white picture 
   } else { x.drawImage(base, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = color; x.fillRect(0, 0, c.width, c.height); }
   return (TINTED[key] = c);
 }
+/* phones: the coloured and white copies made during the scene are let go with it (they are remade in a few ms next time;
+   the white copies also held the card pictures themselves) */
+function dropCopies() {
+  const free = (c) => { if (c && c.getContext) c.width = c.height = 0; };
+  for (const c of WHITE.values()) free(c); WHITE.clear();
+  for (const o of [TINTED, SPR, fonts]) for (const k in o) { free(o[k]); delete o[k]; }
+}
 function vignette() {
   if (SPR.vig) return SPR.vig;
   const c = mk(192, 108), x = c.getContext('2d'), g = x.createRadialGradient(96, 52, 50, 96, 52, 118);
@@ -138,6 +145,13 @@ export async function openChestAnim(loot) {
   const el = document.createElement('div'); el.className = 'chest-ov'; el.append(cv, skip);
   $('ui').append(el);
   const ctx = cv.getContext('2d');
+  /* once the chest covers the whole stage (after its 0.2 s fade-in), nothing beneath it is drawn (html.chest-on, styles/v63.css)
+     and, on phones, the drawing surfaces of the scene below give their memory back until the chest goes */
+  const under = [];
+  const deep = setTimeout(() => {
+    document.documentElement.classList.add('chest-on');
+    if (LIGHT) for (const c of document.querySelectorAll('#stage > .scene:not([hidden]) canvas')) if (c.width > 1 && !c.dataset.w) { park(c); under.push(c); }
+  }, 260);
   const scale = stage.getBoundingClientRect().width / 1920 || 1;
   const k = clamp(scale * (window.devicePixelRatio || 1), 0.5, 1.4);
   cv.width = Math.round(W * k); cv.height = Math.round(H * k);
@@ -745,7 +759,14 @@ export async function openChestAnim(loot) {
   let resolve, raf = 0, last = performance.now();
   const loop = (now) => { raf = requestAnimationFrame(loop); const dt = Math.min(0.05, (now - last) / 1000); last = now; if (!document.hidden) draw(dt); };
   /* phones: the chest, its effects and the faces of the cards (about 35 MB decoded) are let go once the scene is over */
-  const close = () => { if (S.done) return; S.done = true; cancelAnimationFrame(raf); el.classList.add('out'); sfx.click(); setTimeout(() => el.remove(), 250); forget(/^(kx_|kxb$|kxchest$|kxfx$|kxfont$|kxxp$)/); resolve(); };
+  const close = () => {
+    if (S.done) return; S.done = true; cancelAnimationFrame(raf);
+    clearTimeout(deep); document.documentElement.classList.remove('chest-on'); for (const c of under) unpark(c);   // the scene is drawn again at once, under the fading chest
+    el.classList.add('out'); sfx.click();
+    setTimeout(() => { el.remove(); cv.width = cv.height = 0; }, 250);   // the full-screen surface gives its memory back now, not at the next clean-up
+    forget(/^(kx_|kxb$|kxchest$|kxfx$|kxfont$|kxxp$)/); if (LIGHT) dropCopies();
+    resolve();
+  };
   el.addEventListener('pointerdown', (e) => { if (e.target === skip) return; tap(); });
   raf = requestAnimationFrame(loop);
   const done = new Promise((r) => { resolve = r; });

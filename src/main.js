@@ -181,7 +181,7 @@ async function boot() {
   persist();
 
   layout(); syncSettings(); HUD.render();
-  AudioSys.init(); Cam.init(); requestAnimationFrame(frame);
+  AudioSys.init(); Cam.init(); Fraude.lighten(); requestAnimationFrame(frame);   // phones: the mini-game's two drawing surfaces stay parked until it opens
   /* v6.1: the studio logo on a black screen, while the game loads behind it (not after a jump of the admin mode) */
   const adminJump = Admin.autoplay();
   const splashDone = adminJump ? (Splash.skip(), Promise.resolve()) : Splash.run(() => { AudioSys.unlock(); $('startLabel').style.visibility = 'hidden'; });

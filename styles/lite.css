@@ -58,3 +58,14 @@ html, body, :where(#app, #app *){touch-action:pan-x pan-y}
 #cloudWait{position:absolute;left:0;right:0;top:500px;z-index:51;text-align:center;font:52px/1 var(--font-display);color:#5d7fb4;letter-spacing:1px;pointer-events:none;animation:cwPulse 1.2s ease-in-out infinite alternate}
 #cloudWait[hidden]{display:none}
 @keyframes cwPulse{from{opacity:.45}to{opacity:1}}
+/* phones: the entrance animations that start from another state and end on the element's own look (keyframes with only a
+   `from`) keep nothing once they are over. With `both`, a finished animation still holds the element on its own graphics
+   surface (the whole Kinédex panel, 1908×1204, stayed one). The look at every moment is the same. :where() keeps the
+   weight of the original rules, so a more precise rule (an exit animation) still wins. */
+:where(html.light) .panel,:where(html.light) .kx-title img,:where(html.light) .dcoin,:where(html.light) .de-acte,
+:where(html.light) .f2035,:where(html.light) .vent-line,:where(html.light) .msum,:where(html.light) .rw-card,
+:where(html.light) .lv-star,:where(html.light) .qcard,:where(html.light) .contract,:where(html.light) .phone,
+:where(html.light) .letter,:where(html.light) .fr-card,:where(html.light) .in-cap.in,:where(html.light) .card-stamp.in,
+:where(html.light) .fds,:where(html.light) .cs-card{animation-fill-mode:backwards}
+/* the gift pulse of the Kinédex's chest button joins the other endless loops that stay still on phones */
+html.light .kx-buy.gift{animation:none!important}

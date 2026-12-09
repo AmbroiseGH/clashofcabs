@@ -37,6 +37,56 @@ const VOICES = {
   yan: { base: 74, wave: 'sawtooth', fm: 0.7, spread: 0.1, dur: 0.13, vol: 0.62 }
 };
 const VOWELS = { a: [800, 1250], e: [470, 1900], i: [310, 2300], o: [480, 900], u: [330, 820] };
+/* ---------- voices computed in JavaScript (phones), following the Web Audio definitions ---------- */
+const WAVES = {};
+/* one period of the oscillator's wave, band-limited like Web Audio's (harmonics up to half the sample rate), peak 1 */
+function waveTable(type, f0, sr) {
+  const key = type + f0 + ':' + sr; if (WAVES[key]) return WAVES[key];
+  const N = 2048, t = new Float32Array(N + 1), H = type === 'sine' ? 1 : Math.max(1, Math.floor(sr / 2 / (f0 * 1.08)));
+  for (let k = 1; k <= H; k++) {
+    let a = 0;
+    if (type === 'sine') a = k === 1 ? 1 : 0;
+    else if (type === 'square') a = k % 2 ? 4 / (Math.PI * k) : 0;
+    else if (type === 'sawtooth') a = (k % 2 ? 2 : -2) / (Math.PI * k);
+    else if (type === 'triangle') a = k % 2 ? (8 * Math.sin(Math.PI * k / 2)) / (Math.PI * Math.PI * k * k) : 0;
+    if (!a) continue;
+    const w = 2 * Math.PI * k / N; for (let i = 0; i < N; i++) t[i] += a * Math.sin(w * i);
+  }
+  let m = 0; for (let i = 0; i < N; i++) m = Math.max(m, Math.abs(t[i]));
+  if (m > 0) for (let i = 0; i < N; i++) t[i] /= m;
+  t[N] = t[0];
+  return (WAVES[key] = t);
+}
+/* a biquad of the Web Audio spec (direct form I) */
+function biquad(type, fr, q, sr) {
+  const w = 2 * Math.PI * Math.min(fr, sr / 2 - 1) / sr, cs = Math.cos(w), sn = Math.sin(w);
+  const al = type === 'lowpass' ? sn / (2 * Math.pow(10, q / 20)) : sn / (2 * q);
+  const a0 = 1 + al, a1 = -2 * cs / a0, a2 = (1 - al) / a0;
+  const b = type === 'lowpass' ? [(1 - cs) / 2 / a0, (1 - cs) / a0, (1 - cs) / 2 / a0] : [al / a0, 0, -al / a0];
+  let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  return (x) => { const y = b[0] * x + b[1] * x1 + b[2] * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = x; y2 = y1; y1 = y; return y; };
+}
+/* the syllable of synth() at its base pitch, without glide (the player of the buffer adds pitch and glide) */
+function renderVoice(p, v, sr) {
+  const dur = p.dur, f0 = p.base, n = Math.ceil(sr * (dur + 0.05)), out = new Float32Array(n);
+  const tab = waveTable(p.wave, f0, sr), N = tab.length - 1, stop = dur + 0.03;
+  const bp1 = biquad('bandpass', v[0] * p.fm, 4, sr), bp2 = biquad('bandpass', v[1] * p.fm, 6, sr), lp = biquad('lowpass', 700 * p.fm, 1, sr);
+  const a = 0.012, h = dur * 0.5;
+  let ph = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / sr;
+    let x = 0;
+    if (t < stop) {
+      const j = ph * N, j0 = j | 0; x = tab[j0] + (tab[j0 + 1] - tab[j0]) * (j - j0);
+      const f = p.vib ? f0 + f0 * 0.07 * Math.sin(2 * Math.PI * p.vib * t) : f0;
+      ph += f / sr; ph -= Math.floor(ph);
+    }
+    /* envelope: 0.0001 → 1 (exponential, 12 ms), held, then 1 → 0.0001 (exponential) from half the syllable to its end */
+    const g = t < a ? 0.0001 * Math.pow(1e4, t / a) : t < h ? 1 : t < dur ? Math.pow(1e-4, (t - h) / (dur - h)) : 0.0001;
+    out[i] = (bp1(x) + 0.7 * bp2(x) + 0.35 * lp(x)) * g;
+  }
+  return out;
+}
 export const AudioSys = {
   ctx: null, musicGain: null, sfxGain: null, voiceGain: null, buffers: {}, src: null, els: {}, playing: false, noise: null, ducked: false, theme: 'main', lazyStarted: false,
   init() {
@@ -192,7 +242,8 @@ export const AudioSys = {
     /* phones (LIGHT): each character's five vowels are made once (voiceBuf), then replayed at the right pitch:
        one sound player per syllable instead of about ten live synth parts */
     if (LIGHT) {
-      const b = this.voiceBuf(whoId, vowel); if (!b) return;
+      const b = this.voiceBuf(whoId, vowel);
+      if (!b) { this.synth(this.ctx, this.voiceGain, p, v, t, f0, glide, dur, p.vol * (opt.vol || 1)); return; }
       const s = this.ctx.createBufferSource(), r = f0 / p.base; s.buffer = b;
       s.playbackRate.setValueAtTime(r, t); s.playbackRate.linearRampToValueAtTime(r * glide, t + b.duration / r);
       const g = this.ctx.createGain(); g.gain.value = p.vol * (opt.vol || 1);
@@ -216,22 +267,21 @@ export const AudioSys = {
     const lg2 = ctx.createGain(); lg2.gain.value = 0.35; o.connect(lp); lp.connect(lg2); lg2.connect(g);
     g.connect(dest); o.start(t); o.stop(t + dur + 0.03);
   },
-  /* phones: one syllable per character and vowel, rendered once (in a few milliseconds) and kept (a few KB each) */
+  /* phones: one syllable per character and vowel, computed once in plain JavaScript (a few KB each) and kept.
+     Not with an OfflineAudioContext: on iPhones those stop rendering after a few dozen (WebKit bug 224279), and the
+     voices fell silent. Same sound as synth(): band-limited wave, vibrato, the two vowel filters, the low-pass, the envelope. */
   voiceBufs: {},
   voiceBuf(whoId, vowel) {
     const key = whoId + ':' + vowel, c = this.voiceBufs;
     if (key in c) return c[key];
     c[key] = null;
-    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!OAC) return null;
-    const p = VOICES[whoId], v = VOWELS[vowel] || VOWELS.a, sr = this.ctx.sampleRate, dur = p.dur;
     try {
-      const oc = new OAC(1, Math.ceil(sr * (dur + 0.05)), sr);
-      this.synth(oc, oc.destination, p, v, 0, p.base, 1, dur, 1);
-      const done = (b) => { c[key] = b || null; };
-      oc.oncomplete = (e) => done(e.renderedBuffer);
-      const pr = oc.startRendering(); if (pr && pr.then) pr.then(done, () => {});
-    } catch (e) { /* stays silent */ }
-    return null;
+      const p = VOICES[whoId], v = VOWELS[vowel] || VOWELS.a, sr = this.ctx.sampleRate;
+      const data = renderVoice(p, v, sr), b = this.ctx.createBuffer(1, data.length, sr);
+      if (b.copyToChannel) b.copyToChannel(data, 0); else b.getChannelData(0).set(data);
+      c[key] = b;
+    } catch (e) { /* the live synth plays instead */ }
+    return c[key];
   },
   blip(whoId, ch, prog, question) {
     const c = ch.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');

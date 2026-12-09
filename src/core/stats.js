@@ -11,7 +11,7 @@ import { TEST } from './utils.js';
    - Léger : une requête de quelques centaines d'octets au lancement puis toutes les 30 s tant que le jeu est à l'écran
      (aucune bibliothèque, aucune requête quand l'écran est caché).
    - Éteint dans les tests, en local (sauf ?stats) et tant que STATS_DB est vide. */
-export const STATS_DB = '';   // ex. 'https://clash-of-cabs-default-rtdb.europe-west1.firebasedatabase.app'
+export const STATS_DB = 'https://ifmkgames-default-rtdb.europe-west1.firebasedatabase.app';
 const BEAT = 30;              // secondes entre deux nouvelles
 
 const QS = new URLSearchParams(location.search);

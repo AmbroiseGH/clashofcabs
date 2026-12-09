@@ -1,0 +1,36 @@
+# Partie automatique du jeu (tests/autoplay.mjs) sur les serveurs de GitHub, comme les tests longs du projet.
+# - À chaque envoi (push) : 300 actions avec un garçon, 200 avec une fille (quelques minutes).
+# - À la demande : onglet Actions › « Tests du jeu » › Run workflow, avec le nombre d'actions voulu (3000 = partie longue).
+name: Tests du jeu
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      actions:
+        description: "Nombre d'actions de la partie automatique (3000 = partie longue)"
+        default: '3000'
+concurrency:
+  group: tests-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+jobs:
+  autoplay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Installer Playwright et Chromium
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Partie automatique
+        env:
+          ACTIONS: ${{ inputs.actions || '300' }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 -m http.server 8000 > /dev/null 2>&1 &
+          sleep 1
+          node tests/autoplay.mjs "$ACTIONS"
+          if [ "$EVENT" = "push" ]; then GENDER=f node tests/autoplay.mjs 200; fi

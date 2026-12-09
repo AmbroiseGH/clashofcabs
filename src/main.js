@@ -5,6 +5,7 @@ import { Compta, dotation, impot, yearBooks } from './compta/ledger.js';
 import { ASSETS, LIGHT, TITLE_KEYS, URLS, decodedStats, fetchAsset, imgReady, isCanvasImg, loadImg, loadLater, markDecoded, need, takeMusicData, warmCore } from './core/assets.js';
 import { layout, stage } from './core/layout.js';
 import { sessionSeconds } from './core/prefs.js';
+import { Stats } from './core/stats.js';
 import { G, PRE_DATE, freshSave, gx, jEntry, persist, replaceSave, state, working } from './core/save.js';
 import { $, TEST, fmt, frSpace, wait } from './core/utils.js';
 import { TIPS } from './data/tips.js';
@@ -161,9 +162,10 @@ playBtn.addEventListener('click', async () => {
     await Clouds.transition(async () => { await need(townFiles('main')); G.map = 'main'; showTown(); });
   } else await Clouds.transition(async () => { trace('images de la ville'); await need(townFiles()); trace('ville affichée'); showTown(); });
   state.busy = false;
-  trace('ville : arrivée'); onTownEnter(); trace('ville : prête');
+  trace('ville : arrivée'); onTownEnter(); trace('ville : prête'); Stats.now();
 });
 async function boot() {
+  Stats.start();   // statistiques anonymes (tableau de bord stats.html), éteintes tant que la base n'est pas réglée
   setProbe(() => `écran ${state.screen || '?'}${state.roomCab ? ' (cabinet ' + state.roomCab + ')' : ''}, ${decodedStats()}`);
   /* the black box shows only with ?debug (it keeps recording silently for the careful mode) */
   showTrace($('loader'), (LIGHT ? 'Images légères (téléphone)' : 'Images HD') + (LIGHT && PREV_CRASH ? '\nCette fois, mode prudent : sans musique.' : ''));
@@ -239,7 +241,7 @@ async function boot() {
     if (!/fond/.test(NO)) { if (LIGHT) setTimeout(loadLater, 4000); else loadLater(); }
     if (LIGHT || /titre/.test(NO)) document.documentElement.classList.add('calm-title');
 
-    trace('écran touché');
+    trace('écran touché'); Stats.now();
     showTitle(); trace('écran titre');
     /* first launch: invite the player to install the game (not in tests, nor after an admin jump) */
     if (!TEST && !adminJump) setTimeout(() => inviteInstall(() => state.screen === 'title' && !document.querySelector('.modal:not([hidden])')), 2200);

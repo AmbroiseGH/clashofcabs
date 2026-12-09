@@ -1,5 +1,4 @@
 import { agaFor, comptableFor } from '../compta/ledger.js';
-import { liteOver } from '../core/lite.js';
 import { G, START_DATE, gx } from '../core/save.js';
 import { MENTOR, MONTHS, fmt } from '../core/utils.js';
 import { CAB_LEVELS, ECO } from '../data/economy.js';
@@ -148,7 +147,6 @@ export const SCRIPTS = {
     await say('mentor', 'happy', `Fin du remplacement chez ${c.tit} ! Tu lui transmets les informations utiles à la continuité des soins.`);
     if (c.extra && c.extra.includes('concurrence')) await say('mentor', 'think', "Souviens-toi de ta clause de non-concurrence : elle t'engage, même après ton départ.");
     if (G.monthsRempl < 12) await say('mentor', 'happy', `Déjà ${G.monthsRempl} mois de remplacement sur 12. Retourne au tableau des offres pour trouver la suite !`);
-    else if (liteOver()) await say('mentor', 'happy', 'Thomas cherche encore des remplaçants : le tableau des offres t’attend !');
   },
   async chocolats() {
     await say('player', 'happy', 'Les patients m’ont offert des chocolats pour Noël !');

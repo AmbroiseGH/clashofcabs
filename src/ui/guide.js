@@ -1,4 +1,3 @@
-import { remplGoesOn } from '../core/lite.js';
 import { G, firstUndone, state, workplace } from '../core/save.js';
 import { TOWN_CABS } from '../data/town-map.js';
 import { $ } from '../core/utils.js';
@@ -66,7 +65,7 @@ export function refreshGuide() {
       return Guide.show({ ...stageRect($('btnBoard')), dim: true, r: 30 });
     }
     /* between two contracts (maybe far from the town): the next offers are on the board */
-    if (!G.contract && remplGoesOn() && state.screen === 'town' && G.board.some((o) => o.state !== 'gone')) $('btnBoard').classList.add('nudge');
+    if (!G.contract && G.monthsRempl < 12 && state.screen === 'town' && G.board.some((o) => o.state !== 'gone')) $('btnBoard').classList.add('nudge');
     if (!G.q.session1 && G.sess.state !== 'run') {
       if (state.screen === 'cabinet') { const el = G.sess.state === 'ready' ? $('btnCollect') : $('btnSession'); return el.hidden ? Guide.hide() : Guide.show({ ...stageRect(el), dim: false, r: 34 }); }
       const t = bubbleRect(G.sess.state === 'ready' ? '.coin' : '.go'); return t ? Guide.show(t) : Guide.hide();

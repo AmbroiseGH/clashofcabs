@@ -90,6 +90,7 @@ export async function onTownEnter() {
   if (G.introDone && !G.flags.v6note && G.months > 0) { G.flags.v5note = G.flags.v6note = true; persist(); await wait(800); toast('Version 6 : tes patients t’expliquent leur problème, tes assistants te rapportent des pièces au-dessus de ton cabinet… et une fusée t’attend à la base spatiale pour la Lune !', 5600); }
   state.busy = false;
   if (G.pendingDecl) { state.busy = true; await Decl.run(G.pendingDecl); await Month.annual(); state.busy = false; }
+  if (G.flags.liteEnd) await Career.afterTrial();
   if (G.phase === 'rempl' && G.assistOffer && !G.contract) Career.offerAssist();
   Career.onTownEnter();
   refreshGuide();

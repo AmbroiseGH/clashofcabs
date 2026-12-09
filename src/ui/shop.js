@@ -1,5 +1,4 @@
 import { AudioSys } from '../audio/audio.js';
-import { LITE_LOCK, LITE_SHORT, VEH_MAP, liteMapOpen } from '../core/lite.js';
 import { agaFor, dotation } from '../compta/ledger.js';
 import { buildSeconds, formationSeconds } from '../core/prefs.js';
 import { G, ORDER, allSteps, curDate, firstUndone, gx, persist, state } from '../core/save.js';
@@ -52,7 +51,7 @@ export const Shop = {
   itemState(id) {
     const it = ITEMS[id];
     if (it.kind === 'forbidden') return G.flags.googleTried ? 'done' : 'ready';
-    if (it.kind === 'vehicle') return G.veh[it.veh] ? 'done' : !liteMapOpen(VEH_MAP[it.veh]) ? 'locked' : G.money < it.price ? 'poor' : 'ready';
+    if (it.kind === 'vehicle') return G.veh[it.veh] ? 'done' : G.money < it.price ? 'poor' : 'ready';
     if (G.owned[id] && (it.kind !== 'formation' || G.formations[id])) return 'done';
     if (it.needs === 'menton' && !G.q.menton) return 'locked';
     if (it.kind === 'formation' && G.formations[id]) return 'done';
@@ -62,7 +61,6 @@ export const Shop = {
   },
   lockText(id) {
     const it = ITEMS[id];
-    if (it.kind === 'vehicle') return LITE_SHORT;
     if (it.needs === 'menton') return 'Rencontre un syndiqué';
     if (it.kind === 'formation') return 'Une formation à la fois';
     if (!ownCab()) return 'Ton propre cabinet';
@@ -116,9 +114,9 @@ export const Shop = {
     box.innerHTML = this.cards().map((c) => `<button type="button" class="card ${c.cat} st-${c.state}" data-card="${c.id}" aria-label="${esc(c.title)}">${c.n ? `<span class="card-n">${c.n}</span>` : ''}${c.lvl ? `<span class="card-n">${c.lvl}</span>` : ''}<span class="card-title">${esc(frSpace(c.title))}</span><span class="card-art">${c.art}${c.state === 'locked' ? `<span class="card-lock">${ICON.lock}</span>` : ''}${c.state === 'done' ? `<span class="card-stamp">${c.cat === 'dem' ? 'Validé' : c.cat === 'bat' ? 'Construit' : c.item && c.item.kind === 'forbidden' ? 'Interdit' : 'À toi'}</span>` : ''}</span><span class="card-tag">${esc(frSpace(c.tag))}</span>${c.cat === 'bat' && c.state !== 'done' ? `<span class="card-acc imm">${ICON.hammer} ${frSpace(`Chantier : ${c.time} s`)}</span>` : ''}${this.accChip(c)}<span class="card-price">${this.priceHTML(c)}</span></button>`).join('');
     const foot = this.tab === 'materiel' ? (ownCab() ? 'Prix TTC. Seuil du petit matériel : <b>598 € TTC</b> (500 € HT). Le matériel se débloque avec le <b>niveau de ton cabinet</b>.' : "Tu exerces dans le cabinet d'un confrère : son matériel n'est pas le tien ! Seules tes blouses te suivent.")
       : this.tab === 'services' ? 'Les services se renouvellent chaque année, à la date anniversaire.'
-      : this.tab === 'vehicules' ? (liteMapOpen('maransin') ? 'Version Lite : seule Maransin est ouverte pendant ton essai, le reste arrive avec la <b>version finale</b>. Achats non déductibles.' : 'Version Lite : les voyages arrivent avec la <b>version finale</b> du jeu. Ces achats personnels ne sont pas déductibles.')
+      : this.tab === 'vehicules' ? 'Les flèches au bord de la carte mènent à Maransin, à La Réunion et au Michigan. Ces achats personnels ne sont pas déductibles.'
       : this.tab === 'coffres' ? `Tu as <b>${fmt(G.cv)}</b> cartes Vitale. Chaque bonne réponse à un passant en rapporte <b>200</b>. Les cartes vont dans ton <b>Kinédex</b> : à toi de toutes les collectionner !`
-      : this.tab === 'batiments' ? (G.phase === 'titulaire' ? 'Chaque niveau agrandit ton cabinet. À partir du niveau 4, chaque niveau ajoute une salle (+1 poste de soins). Le chantier continue pendant que tu soignes.' : `Version Lite : ton propre cabinet arrive avec la <b>version finale</b>. Il coûte environ <b>${fmt(CAB_LEVELS[1].cost)} €</b> : apport et prêt bancaire.`) : '';
+      : this.tab === 'batiments' ? (G.phase === 'titulaire' ? 'Chaque niveau agrandit ton cabinet. À partir du niveau 4, chaque niveau ajoute une salle (+1 poste de soins). Le chantier continue pendant que tu soignes.' : `Un cabinet coûte environ <b>${fmt(CAB_LEVELS[1].cost)} €</b> : tu le financeras avec ton apport et un prêt bancaire.`) : '';
     $('shopFoot').innerHTML = frSpace(foot);
     this.arrows();
   },
@@ -231,7 +229,7 @@ const Classify = {
 async function buyItem(id, el) {
   const it = ITEMS[id], st = Shop.itemState(id);
   if (st === 'done') { AudioSys.tap(); toast(it.kind === 'forbidden' ? "Interdit : on ne paie pas pour être référencé en premier !" : it.kind === 'service' ? `Tu es déjà ${gx('adhérent', 'adhérente')}.` : it.kind === 'vehicle' ? 'Il est à toi : touche la flèche au bord de la carte pour partir !' : 'Tu as déjà cet équipement.'); return; }
-  if (st === 'locked') { AudioSys.wrong(); shake(el); toast(it.kind === 'vehicle' ? `${esc(it.name)} : ${LITE_LOCK}` : it.needs === 'menton' ? "Tu ne sais pas encore à quoi servent les syndicats… Mickaël Million viendra t'en parler." : !ownCab() ? "Ce matériel irait dans <b>ton propre cabinet</b> : pour l'instant, tu travailles chez un confrère !" : `Disponible avec ton <b>cabinet niveau ${it.lvl}</b>.`); return; }
+  if (st === 'locked') { AudioSys.wrong(); shake(el); toast(it.needs === 'menton' ? "Tu ne sais pas encore à quoi servent les syndicats… Mickaël Million viendra t'en parler." : !ownCab() ? "Ce matériel irait dans <b>ton propre cabinet</b> : pour l'instant, tu travailles chez un confrère !" : `Disponible avec ton <b>cabinet niveau ${it.lvl}</b>.`); return; }
   if (it.kind === 'forbidden') {
     state.busy = true;
     await Talk.open(); await SCRIPTS.google(); await Talk.close();

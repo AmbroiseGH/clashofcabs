@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Clash of Cab's Lite",
-  "short_name": "Cab's Lite",
-  "description": "Clash of Cab's Lite : l'année d'essai du jeu pédagogique de gestion de cabinet de kinésithérapie",
+  "name": "Clash of Cab's",
+  "short_name": "Clash of Cab's",
+  "description": "Jeu pédagogique de gestion de cabinet de kinésithérapie",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

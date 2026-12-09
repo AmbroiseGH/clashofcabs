@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Clash of Cab's Lite</title>
-<meta name="description" content="Clash of Cab's Lite : l'année d'essai du jeu pédagogique de gestion de cabinet de kinésithérapie, projet K5 (UE14)">
+<title>Clash of Cab's</title>
+<meta name="description" content="Jeu pédagogique de gestion de cabinet de kinésithérapie, projet K5 (UE14)">
 <meta name="theme-color" content="#0b1226">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Clash of Cab's Lite">
+<meta name="apple-mobile-web-app-title" content="Clash of Cab's">
 <!-- « Installer le jeu » : Chrome, Edge et Android proposent l'installation très tôt ; on garde leur offre pour notre bouton (ui/install.js) -->
 <script>window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__bip = e; });</script>
 <!-- Lite, téléphones : les images de l'écran de chargement et de l'écran titre sont demandées tout de suite, pendant que le code se télécharge
@@ -95,7 +95,6 @@
 <link rel="modulepreload" href="src/story/scripts5.js">
 <link rel="modulepreload" href="src/story/scripts6.js">
 <link rel="modulepreload" href="src/story/scripts7.js">
-<link rel="modulepreload" href="src/story/scriptsLite.js">
 <link rel="modulepreload" href="src/game/guests.js">
 <link rel="modulepreload" href="src/story/talk.js">
 <link rel="modulepreload" href="src/ui/choice.js">
@@ -119,7 +118,6 @@
 <link rel="modulepreload" href="src/data/half.js">
 <link rel="modulepreload" href="src/data/offers.js">
 <link rel="modulepreload" href="src/data/town-map.js">
-<link rel="modulepreload" href="src/core/lite.js">
 <link rel="modulepreload" href="src/render/sprites.js">
 <link rel="modulepreload" href="src/data/contracts.js">
 <link rel="modulepreload" href="src/data/staff.js">
@@ -216,12 +214,10 @@
       <div class="art">
         <div class="cam">
           <img class="bg" id="titleBg" alt="">
-          <div class="logo-pos"><div class="logo-mask"><img id="logoImg" alt="Clash of Cab's Lite"><span class="shine"></span></div></div>
+          <div class="logo-pos"><div class="logo-mask"><img id="logoImg" alt="Clash of Cab's"><span class="shine"></span></div></div>
           <img class="char" id="char_l" alt="">
           <img class="char" id="char_r" alt="">
           <img class="char" id="char_w" alt="">
-          <!-- Lite : le mot « Lite » du logo, repris au-dessus des personnages (styles/lite.css) -->
-          <div class="logo-pos lite-tag" aria-hidden="true"><img src="assets/logo_lite_tag.webp" alt=""></div>
           <div class="rays"></div>
           <canvas class="fx" id="fxTitle" width="1672" height="941"></canvas>
           <button class="play" id="playBtn" type="button" aria-label="Jouer">
@@ -326,7 +322,7 @@
     </section>
 
     <div class="art" id="hudLayer" hidden>
-      <button class="hud-logo" id="hudLogo" type="button" aria-label="Clash of Cab's Lite"><img id="hudLogoImg" alt="Clash of Cab's Lite"></button>
+      <button class="hud-logo" id="hudLogo" type="button" aria-label="Clash of Cab's"><img id="hudLogoImg" alt="Clash of Cab's"></button>
       <img id="hudImg" alt="">
       <div class="hud-v" id="hudLevel">1</div>
       <div class="hud-v" id="hudXp"><span id="hudXpFill"></span><span id="hudXpText">0 / 100</span></div>
@@ -526,7 +522,7 @@
             <button class="btn btn-yellow" id="toTitle" type="button">Retour à l'écran titre</button>
             <button class="btn btn-blue" id="setInstall" type="button" hidden>Installer le jeu</button>
             <button class="btn btn-blue" id="adminBtn" type="button" hidden>Mode admin</button>
-            <p class="snote">Clash of Cab's Lite · version 6.4 · projet pédagogique K5 · UE14 Gestion de cabinet</p>
+            <p class="snote">Clash of Cab's · version 6.4 · projet pédagogique K5 · UE14 Gestion de cabinet</p>
           </div>
         </div>
       </div>
@@ -734,7 +730,7 @@
 
     <div id="loader">
       <div class="lrays"></div>
-      <img class="loader-logo" id="loaderLogo" alt="Clash of Cab's Lite">
+      <img class="loader-logo" id="loaderLogo" alt="Clash of Cab's">
       <div class="bar" role="progressbar" aria-label="Chargement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar-fill" id="barFill"></div><div class="bar-label" id="barLabel">Chargement… 0 %</div></div>
       <div class="start" id="startLabel">Touche l'écran pour commencer</div>
       <div class="tip"><div class="tip-kicker">Astuce de gestion</div><div class="tip-text" id="tipText"></div></div>

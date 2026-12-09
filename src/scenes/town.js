@@ -1,6 +1,5 @@
 import { AudioSys } from '../audio/audio.js';
 import { IMG, URLS } from '../core/assets.js';
-import { LITE } from '../core/lite.js';
 import { G, state, workplace } from '../core/save.js';
 import { $, clamp, esc, fmt, frSpace, lerp, pick, rand, randi, setHTML, setText } from '../core/utils.js';
 import { META } from '../data/sprites.js';
@@ -615,6 +614,5 @@ function onCabinetClick(id) {
   Scenes.enterCabinet(id);
 }
 function onPlotClick() {
-  if (LITE) { toast('Terrain à vendre… Ton futur cabinet arrivera avec la <b>version finale</b> du jeu !'); return; }
   toast(Career.canCreate() ? 'Terrain constructible : ouvre la <b>Boutique › Bâtiments</b> pour y créer ton cabinet !' : 'Terrain à vendre… Ton futur cabinet ? Il te faudra un apport et de l’expérience.');
 }

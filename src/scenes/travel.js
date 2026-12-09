@@ -2,7 +2,6 @@ import { AudioSys } from '../audio/audio.js';
 import { URLS, need } from '../core/assets.js';
 import { G, persist, state, workplace } from '../core/save.js';
 import { $, TEST, fmt, frSpace, rand, reduceMotion, wait } from '../core/utils.js';
-import { LITE_LOCK, liteMapOpen } from '../core/lite.js';
 import { CANDIDATES } from '../data/staff.js';
 import { TOWN_CABS } from '../data/town-map.js';
 import { MAPS, MAP_H, MAP_W } from '../data/worlds.js';
@@ -53,7 +52,6 @@ export const Travel = {
   label(to) { return LABEL[to] || to; },
   open(to) {
     if (to === 'main') return true;
-    if (!liteMapOpen(to)) return false;   // Lite: only Mérignac (and Maransin during the trial year)
     if (G.flags.adminMaps) return true;
     if (to === 'maransin') return !!G.veh.velo || workplace() === 'X';
     if (to === 'reunion') return !!G.veh.bateau || workplace() === 'R';
@@ -72,7 +70,6 @@ export const Travel = {
   async go(to) {
     if (blocked()) return;
     if (to === G.map) return;
-    if (!liteMapOpen(to)) { AudioSys.wrong(); toast(`${LABEL[to]} : ${LITE_LOCK}`, 4200); return; }
     if (!this.open(to)) { AudioSys.wrong(); toast(LOCK[to], 4600); setTimeout(() => { if (!blocked()) Shop.open('vehicules', VEH[to]); }, 900); return; }
     /* back from a long trip: the half-day you started there (a mission) must be over first */
     if (to === 'main' && G.trip && G.sess.state !== 'idle' && TOWN_CABS[G.sess.where] && TOWN_CABS[G.sess.where].map === G.map) {

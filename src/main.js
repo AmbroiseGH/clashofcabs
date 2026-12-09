@@ -42,7 +42,6 @@ import { SCRIPTS } from './story/scripts.js';
 import { V5_SCRIPTS } from './story/scripts5.js';
 import { V6_SCRIPTS } from './story/scripts6.js';
 import { V7_SCRIPTS } from './story/scripts7.js';
-import { LITE_SCRIPTS } from './story/scriptsLite.js';
 import { Guests } from './game/guests.js';
 import { Talk } from './story/talk.js';
 import { Choice } from './ui/choice.js';
@@ -64,7 +63,7 @@ import './ui/screen.js';
 window.__cocRan = true; try { sessionStorage.removeItem('coc-fix'); } catch (e) { /* private mode */ }
 
 /* ================= Main loop ================= */
-Object.assign(SCRIPTS, CONFRERE_SCRIPTS, CASTLE_SCRIPTS, DONJON_SCRIPTS, V5_SCRIPTS, V6_SCRIPTS, V7_SCRIPTS, LITE_SCRIPTS); let lastT = 0, saveT = 0;
+Object.assign(SCRIPTS, CONFRERE_SCRIPTS, CASTLE_SCRIPTS, DONJON_SCRIPTS, V5_SCRIPTS, V6_SCRIPTS, V7_SCRIPTS); let lastT = 0, saveT = 0;
 /* phones (LIGHT): the game moves 24 times a second instead of 60 (less than half the drawing work); the movements keep their speed (dt) */
 const FRAME_MS = LIGHT ? 1000 / 24 : 0; let due = 0;
 /* an opaque screen covers the whole stage (kiné chest, fraud mini-game, intro): the scene below goes on living, but is not drawn */

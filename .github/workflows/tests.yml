@@ -14,6 +14,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   autoplay:
+    # only in the game's repository: AmbroiseGH/clashofcabs-beta (the copy that serves the Beta Environment) gets the same pushes
+    if: github.repository == 'AmbroiseGH/clashofcabs'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:

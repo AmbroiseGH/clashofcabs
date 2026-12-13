@@ -14,6 +14,18 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Clash of Cab's">
+<!-- Clash of Cab's Beta Environment (branche beta-environment) : une adresse qui contient « beta » (ou ?beta en local)
+     est la Beta, où les mises à jour sont préparées avant d'aller sur le lien de la promo. Même code que le vrai jeu ;
+     seuls changent son nom, sa sauvegarde (src/core/save.js), sa boîte noire (trace.js), son cache (sw.js), et les
+     statistiques, éteintes (stats.js), pour que les essais ne touchent jamais aux parties ni aux chiffres de la promo. -->
+<script>(function () { try {
+  var b = window.__beta = /beta/i.test(location.hostname + location.pathname) || /[?&]beta(=|&|$)/.test(location.search);
+  if (!b) return;
+  document.documentElement.classList.add('beta');
+  document.title = "Clash of Cab's Beta Environment";
+  var m = document.querySelector('link[rel="manifest"]'); if (m) m.setAttribute('href', 'manifest-beta.webmanifest');
+  var t = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (t) t.setAttribute('content', 'CoC Beta');
+} catch (e) {} })();</script>
 <!-- « Installer le jeu » : Chrome, Edge et Android proposent l'installation très tôt ; on garde leur offre pour notre bouton (ui/install.js) -->
 <script>window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__bip = e; });</script>
 <!-- Lite, téléphones : les images de l'écran de chargement et de l'écran titre sont demandées tout de suite, pendant que le code se télécharge

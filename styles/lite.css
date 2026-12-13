@@ -64,3 +64,7 @@ html, body, :where(#app, #app *){touch-action:pan-x pan-y}
 :where(html.light) .fds,:where(html.light) .cs-card{animation-fill-mode:backwards}
 /* the gift pulse of the Kinédex's chest button joins the other endless loops that stay still on phones */
 html.light .kx-buy.gift{animation:none!important}
+/* Clash of Cab's Beta Environment (html.beta, set by index.html on an address with « beta »): a small tag on the
+   loading and title screens, and in the settings, so that nobody mistakes the Beta for the promotion's game */
+html.beta #loader::after,html.beta #titleScene::after{content:'Beta Environment';position:absolute;right:30px;top:28px;z-index:6;padding:14px 28px 12px;border-radius:34px;border:4px solid rgba(255,255,255,.6);background:rgba(11,18,38,.62);color:#ffd84a;font:34px/1 var(--font-display);letter-spacing:.5px;text-shadow:0 3px 0 rgba(0,0,0,.35);pointer-events:none}
+html.beta #settings .snote:not(#insNote)::before{content:'Beta Environment · '}

@@ -10,12 +10,13 @@ import { TEST } from './utils.js';
      aucune adresse ; seulement le type d'appareil et l'avancée dans le jeu.
    - Léger : une requête de quelques centaines d'octets au lancement puis toutes les 30 s tant que le jeu est à l'écran
      (aucune bibliothèque, aucune requête quand l'écran est caché).
-   - Éteint dans les tests, en local (sauf ?stats) et tant que STATS_DB est vide. */
+   - Éteint dans les tests, en local et dans la Beta (sauf ?stats), et tant que STATS_DB est vide. */
 export const STATS_DB = 'https://ifmkgames-default-rtdb.europe-west1.firebasedatabase.app';
 const BEAT = 30;              // secondes entre deux nouvelles
 
 const QS = new URLSearchParams(location.search);
-const on = () => !!STATS_DB && !TEST && (QS.has('stats') || !['localhost', '127.0.0.1', ''].includes(location.hostname));
+/* not in the Beta Environment either (index.html: window.__beta), so that tests never count as players of the promotion */
+const on = () => !!STATS_DB && !TEST && (QS.has('stats') || (!globalThis.__beta && !['localhost', '127.0.0.1', ''].includes(location.hostname)));
 const rnd = (n) => Array.from(crypto.getRandomValues(new Uint8Array(n)), (b) => (b % 36).toString(36)).join('');
 
 function playerId() {

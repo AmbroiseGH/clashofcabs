@@ -3,7 +3,7 @@
    (manque de mémoire : « Impossible d'ouvrir cette page »), rien ne peut s'afficher sur le moment ; au lancement
    suivant, l'écran de chargement affiche donc la dernière étape atteinte, pour savoir où ça casse.
    ?debug dans l'adresse montre les étapes en direct. Leaf module. */
-const KEY = 'coc-lite-trace', T0 = Date.now();
+const KEY = globalThis.__beta ? 'coc-beta-trace' : 'coc-lite-trace', T0 = Date.now();   // the Beta Environment keeps its own
 let prev = null;
 try { prev = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { prev = null; }
 /* the last step of the previous launch if it ended in a crash ('' otherwise): main.js then starts in a careful mode */

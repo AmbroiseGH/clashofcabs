@@ -4,8 +4,10 @@
    - images, sons, polices : cache d'abord, ils changent rarement.
    Si vous remplacez une image ou un son en gardant le même nom, augmentez VERSION. */
 const VERSION = 'v31';
-/* Clash of Cab's Lite: its own caches, never those of the full game (they can share a site) */
-const CACHE = 'clash-of-cabs-lite-' + VERSION;
+/* Clash of Cab's Lite: its own caches, never those of the full game (they can share a site); the Beta Environment
+   (an address with « beta », see index.html) has its own as well, so that it never empties the promotion's */
+const PREFIX = /beta/i.test(self.location.hostname + self.location.pathname) ? 'clash-of-cabs-beta-' : 'clash-of-cabs-lite-';
+const CACHE = PREFIX + VERSION;
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', 'index.html', 'manifest.webmanifest'])));
@@ -13,7 +15,7 @@ self.addEventListener('install', (e) => {
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith('clash-of-cabs-lite-') && k !== CACHE).map((k) => caches.delete(k)))));
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE).map((k) => caches.delete(k)))));
   self.clients.claim();
 });
 

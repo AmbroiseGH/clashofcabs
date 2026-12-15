@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1226">
+<meta name="robots" content="noindex">
+<title>Admin · Formulaire Clash of Cab's</title>
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/lilita-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles/fonts.css">
+<link rel="stylesheet" href="form.css">
+<link rel="stylesheet" href="admin.css">
+<link rel="modulepreload" href="config.js">
+</head>
+<body class="admin">
+<!-- Page admin du formulaire : lit les réponses et les photos avec le code secret de la base (le même que stats.html,
+     gardé dans ce navigateur seulement), les marque comme lues, les supprime, les exporte (CSV, ZIP des photos). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M19.5 4.5v4.6h-4.6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-1.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5 10 18 19.5 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 6.5h15M9.5 6.5V4.8c0-.7.5-1.3 1.2-1.3h2.6c.7 0 1.2.6 1.2 1.3v1.7M6.5 6.5l.9 12.3c.1 1 .9 1.7 1.9 1.7h5.4c1 0 1.8-.7 1.9-1.7l.9-12.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5.5 8.5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5.5 15.5 12 9 18.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4.5H7A1.5 1.5 0 0 0 5.5 6v12A1.5 1.5 0 0 0 7 19.5h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M11 12h9.5M17 8.5l3.5 3.5-3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 19.5V11M12 19.5V5M19 19.5v-6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.6-2.2h5.4L16.3 7h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="12" cy="12.8" r="3.4" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-device" viewBox="0 0 24 24"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10.5 18h3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 9.5v4.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-brush" viewBox="0 0 24 24"><path d="M19.6 3.6c-3.6 1.8-7.6 5.6-9.6 8.4l2 2c2.8-2 6.6-6 8.4-9.6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9.2 13.4c-2.2 0-3.6 1.4-3.8 3.4-.1 1.3-.7 2.3-2 2.7 2.8 1.3 6.6.6 7.6-2.3.4-1.3-.4-2.9-1.8-3.8z" fill="currentColor"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V17h-1A1.5 1.5 0 0 1 3 15.5V7a1.5 1.5 0 0 1 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.8 5.8v5.6c0 4.6 3.1 8 7.2 9.6 4.1-1.6 7.2-5 7.2-9.6V5.8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8.6 12.2 11 14.6l4.6-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div id="bg" aria-hidden="true"><div class="bg-img"></div><div class="bg-shade"></div></div>
+
+<header class="a-top">
+  <a class="a-brand" href="./" title="Ouvrir le formulaire"><img src="../assets/logo.webp" alt="Clash of Cab's" width="606" height="312"><span><b>Formulaire</b><small>Espace admin</small></span></a>
+  <div class="a-actions" id="actions" hidden>
+    <span class="a-live" id="live" aria-live="polite"></span>
+    <button id="refresh" type="button" class="btn btn-blue btn-sm" title="Actualiser"><svg><use href="#i-refresh"/></svg><span>Actualiser</span></button>
+    <div class="a-menu">
+      <button id="exportBtn" type="button" class="btn btn-yellow btn-sm" aria-haspopup="true" aria-expanded="false"><svg><use href="#i-download"/></svg><span>Exporter</span></button>
+      <div class="a-pop" id="exportPop" hidden>
+        <button type="button" data-exp="fb"><b>Avis</b><small>tableau CSV (Excel, Google Sheets)</small></button>
+        <button type="button" data-exp="tr"><b>Trombinoscope</b><small>tableau CSV des fiches</small></button>
+        <button type="button" data-exp="zip"><b>Toutes les photos</b><small>un dossier ZIP, un sous-dossier par personne</small></button>
+      </div>
+    </div>
+    <a class="btn btn-purple btn-sm" href="../stats.html" title="Statistiques des joueurs du jeu"><svg><use href="#i-chart"/></svg><span>Joueurs</span></a>
+    <button id="logout" type="button" class="round-btn" aria-label="Se déconnecter de cet appareil" title="Se déconnecter de cet appareil"><svg><use href="#i-logout"/></svg></button>
+  </div>
+</header>
+
+<main class="a-main">
+  <!-- connexion -->
+  <section id="login" class="a-card a-login" hidden>
+    <div class="a-login-head"><span class="a-avatar"><img src="../assets/m/mentor_think.webp" alt="" width="408" height="543"></span><h1>Espace admin</h1></div>
+    <p>Les réponses du formulaire ne se lisent qu’avec le code secret de la base Firebase «&#8239;ifmkgames&#8239;». Il reste dans ce navigateur, nulle part ailleurs.</p>
+    <form id="loginForm" class="a-form" autocomplete="off">
+      <label class="field">
+        <span class="f-label">Code secret de la base</span>
+        <input id="key" type="password" autocomplete="current-password" spellcheck="false" placeholder="Colle le code ici">
+      </label>
+      <details class="a-help">
+        <summary>Où trouver ce code&#8239;?</summary>
+        <ol>
+          <li>Ouvre <b>console.firebase.google.com</b> et le projet <b>ifmkgames</b>.</li>
+          <li>Roue dentée en haut à gauche, à côté de «&#8239;Vue d’ensemble du projet&#8239;» › <b>Paramètres du projet</b>.</li>
+          <li>Onglet <b>Comptes de service</b> › <b>Codes secrets de la base de données</b> › <b>Afficher</b>, puis copie le code.</li>
+        </ol>
+        <p>C’est le même code que pour la page des statistiques des joueurs.</p>
+      </details>
+      <p class="f-err" id="loginErr"></p>
+      <button class="btn btn-green btn-lg" type="submit"><svg><use href="#i-lock"/></svg><span>Entrer</span></button>
+    </form>
+  </section>
+
+  <!-- tableau de bord -->
+  <section id="dash" hidden>
+    <div id="alerts"></div>
+    <div class="a-kpis" id="kpis"></div>
+
+    <div class="a-grid">
+      <article class="a-card a-chart">
+        <header><h2>Notes sur 10</h2><p class="a-sub" id="chartSub"></p></header>
+        <div class="a-plot" id="chart"></div>
+        <details class="a-table"><summary>Voir en tableau</summary><table id="chartTable"></table></details>
+      </article>
+      <article class="a-card a-chart">
+        <header><h2>As-tu joué au jeu&#8239;?</h2><p class="a-sub" id="playedSub"></p></header>
+        <div class="a-hbars" id="played"></div>
+        <header class="a-gap"><h2>Signés ou anonymes</h2></header>
+        <div class="a-hbars" id="anons"></div>
+      </article>
+    </div>
+
+    <div class="a-tabs" role="tablist" aria-label="Réponses">
+      <button type="button" role="tab" id="tab-fb" aria-controls="pane-fb" aria-selected="true">Avis <b id="nFb">0</b></button>
+      <button type="button" role="tab" id="tab-tr" aria-controls="pane-tr" aria-selected="false">Trombinoscope <b id="nTr">0</b></button>
+      <button type="button" role="tab" id="tab-ret" aria-controls="pane-ret" aria-selected="false">Demandes <b id="nRet">0</b></button>
+    </div>
+
+    <section id="pane-fb" role="tabpanel" aria-labelledby="tab-fb">
+      <div class="a-tools">
+        <div class="a-filters" id="fbFilters" role="group" aria-label="Filtrer les avis">
+          <button type="button" data-f="all" aria-pressed="true">Tous</button>
+          <button type="button" data-f="new" aria-pressed="false">Non lus</button>
+          <button type="button" data-f="bugs" aria-pressed="false">Avec bugs</button>
+          <button type="button" data-f="idees" aria-pressed="false">Avec idées</button>
+          <button type="button" data-f="named" aria-pressed="false">Signés</button>
+          <button type="button" data-f="anon" aria-pressed="false">Anonymes</button>
+        </div>
+        <label class="a-search"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="Rechercher un mot, un nom…" aria-label="Rechercher dans les avis"></label>
+      </div>
+      <div id="listFb" class="a-list"></div>
+    </section>
+
+    <section id="pane-tr" role="tabpanel" aria-labelledby="tab-tr" hidden>
+      <div class="a-tools">
+        <div class="a-filters" id="trFilters" role="group" aria-label="Filtrer le trombinoscope">
+          <button type="button" data-f="all" aria-pressed="true">Toutes les fiches</button>
+          <button type="button" data-f="new" aria-pressed="false">Non lues</button>
+        </div>
+        <button type="button" class="btn btn-yellow btn-sm" data-exp="zip"><svg><use href="#i-download"/></svg><span>Toutes les photos (ZIP)</span></button>
+      </div>
+      <div id="listTr" class="a-trombi"></div>
+    </section>
+
+    <section id="pane-ret" role="tabpanel" aria-labelledby="tab-ret" hidden>
+      <p class="a-note">Ici arrivent les demandes envoyées depuis le formulaire («&#8239;Tes données et tes droits&#8239;»)&#8239;: retirer un personnage, effacer des réponses signées, ou une autre question. La loi demande une réponse au plus tard sous un mois. Un avis anonyme ne peut pas être retrouvé.</p>
+      <div id="listRet" class="a-list"></div>
+    </section>
+  </section>
+</main>
+
+<!-- photos en grand -->
+<div id="box" class="overlay a-box" role="dialog" aria-modal="true" aria-label="Photos" hidden>
+  <div class="a-box-card">
+    <button type="button" class="a-box-x round-btn" id="boxClose" aria-label="Fermer"><svg><use href="#i-x"/></svg></button>
+    <div class="a-box-img"><img id="boxImg" alt=""><i class="a-spin" id="boxSpin"></i></div>
+    <div class="a-box-bar">
+      <button type="button" class="round-btn" id="boxPrev" aria-label="Photo précédente"><svg><use href="#i-left"/></svg></button>
+      <div class="a-box-cap"><b id="boxName"></b><span id="boxCount"></span></div>
+      <button type="button" class="round-btn" id="boxNext" aria-label="Photo suivante"><svg><use href="#i-right"/></svg></button>
+    </div>
+    <button type="button" class="btn btn-green btn-sm" id="boxDl"><svg><use href="#i-download"/></svg><span>Télécharger cette photo</span></button>
+  </div>
+</div>
+
+<!-- confirmation -->
+<div id="ask" class="overlay" role="alertdialog" aria-modal="true" aria-labelledby="askTitle" hidden>
+  <div class="send-card a-ask">
+    <h2 id="askTitle"></h2>
+    <p id="askTxt" class="send-txt"></p>
+    <div class="send-btns">
+      <button type="button" class="btn btn-red" id="askYes"><svg><use href="#i-trash"/></svg><span>Supprimer</span></button>
+      <button type="button" class="btn btn-gray btn-sm" id="askNo">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- export en cours -->
+<div id="busy" class="overlay" role="dialog" aria-modal="true" aria-labelledby="busyTitle" hidden>
+  <div class="send-card a-ask">
+    <h2 id="busyTitle">Préparation du ZIP…</h2>
+    <p id="busyTxt" class="send-txt"></p>
+    <div class="send-bar"><i id="busyFill"></i></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1226">
+<meta name="robots" content="noindex">
+<title>Formulaire Clash of Cab's</title>
+<meta name="description" content="Donne ton avis sur Clash of Cab's, propose tes idées, signale les bugs et deviens un personnage du jeu.">
+<meta property="og:title" content="Formulaire Clash of Cab's">
+<meta property="og:description" content="3 minutes pour faire grandir le jeu de la promo… et devenir un personnage !">
+<meta property="og:image" content="img/merci.webp">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/lilita-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/logo_clean.webp" as="image">
+<link rel="stylesheet" href="../styles/fonts.css">
+<link rel="stylesheet" href="form.css">
+<link rel="modulepreload" href="config.js">
+</head>
+<body>
+<!-- Formulaire Clash of Cab's (décembre 2026) : une page à part, sans le code du jeu, avec ses images, ses polices et ses sons.
+     Les étapes sont toutes ici ; form.js les montre une par une, garde un brouillon et envoie les réponses à la base. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H6M11.5 5.5 5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5 10 18 19.5 6.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4.5 19.5l1-4.5L15.8 4.7a2 2 0 0 1 2.8 0l.7.7a2 2 0 0 1 0 2.8L9 18.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M13.5 7l3.5 3.5" stroke="currentColor" stroke-width="2.4"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.6-2.2h5.4L16.3 7h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="12" cy="12.8" r="3.4" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+    <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6.5 3.5h11M6.5 20.5h11M8 3.5c0 4.5 4 5.5 4 8.5s-4 4-4 8.5M16 3.5c0 4.5-4 5.5-4 8.5s4 4 4 8.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M9.5 19.5c.6-2 2.5-3 2.5-3s1.9 1 2.5 3z" fill="currentColor"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+    <symbol id="i-device" viewBox="0 0 24 24"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10.5 18h3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M19.5 4.5v4.6h-4.6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" fill="currentColor"/></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M7.5 10.3v4.4M5.3 12.5h4.4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="15.6" cy="11.2" r="1.4" fill="currentColor"/><circle cx="18.1" cy="13.8" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7.2V12l3.2 2.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7.5h6.2a5 5 0 0 1 0 10H8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M10 3.5 6 7.5l4 4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.8 5.8v5.6c0 4.6 3.1 8 7.2 9.6 4.1-1.6 7.2-5 7.2-9.6V5.8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8.6 12.2 11 14.6l4.6-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div id="bg" aria-hidden="true">
+  <div class="bg-img"></div>
+  <div class="bg-shade"></div>
+  <div class="motes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+<header id="top" class="top" hidden>
+  <img class="top-logo" src="../assets/logo.webp" alt="Clash of Cab's" width="606" height="312">
+  <div class="xp" role="progressbar" aria-label="Avancement du formulaire" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="xp-star"><img src="../assets/kxxp.webp" alt=""><b id="xpNum">1</b></div>
+    <div class="xp-bar"><i id="xpFill"></i><span id="xpLabel">Étape 1 sur 7</span></div>
+  </div>
+  <button id="sndBtn" class="round-btn" type="button" aria-pressed="true" aria-label="Couper le son"><svg><use href="#i-sound"/></svg></button>
+</header>
+
+<main id="app">
+  <!-- ============ Écran d'accueil ============ -->
+  <section id="splash" class="screen" aria-labelledby="splashTitle">
+    <div class="rays" aria-hidden="true"></div>
+    <img class="hero-logo" src="../assets/logo_clean.webp" alt="Clash of Cab's" width="1100" height="577">
+    <h1 id="splashTitle" class="ribbon"><span>Le formulaire</span></h1>
+    <p class="tagline">Ton avis fait grandir le jeu de la promo.</p>
+    <ul class="perks">
+      <li><b>3</b><span>minutes</span></li>
+      <li><svg><use href="#i-lock"/></svg><span>anonyme si tu veux</span></li>
+      <li><img src="../assets/btn_kinedex.webp" alt=""><span>deviens un personnage</span></li>
+    </ul>
+    <p id="already" class="already" hidden></p>
+    <button id="startBtn" class="btn btn-green btn-xl pulse" type="button"><svg><use href="#i-play"/></svg><span id="startLabel">Commencer</span></button>
+    <button id="restartBtn" class="link-btn" type="button" hidden>Tout recommencer</button>
+    <p class="fine">Tes réponses ne sont lues que par l’équipe du jeu. <a href="#donnees" class="in-link" data-pv="info">Tes données et tes droits</a></p>
+    <div class="cast" aria-hidden="true">
+      <img class="c-l" src="../assets/char_l.webp" alt="">
+      <img class="c-r" src="../assets/char_r.webp" alt="">
+      <img class="c-w" src="../assets/char_w.webp" alt="">
+    </div>
+  </section>
+
+  <!-- ============ Les étapes ============ -->
+  <section id="flow" class="screen" hidden>
+    <div id="guide" class="guide">
+      <div class="pascale-box"><img id="pascale" class="pascale" src="../assets/m/mentor_happy.webp" alt="" width="408" height="543"></div>
+      <div id="bubble" class="bubble" role="button" tabindex="0" aria-label="Pascale Matué parle (toucher pour tout afficher)">
+        <span class="nameplate">Pascale Matué</span>
+        <p id="say" class="say" aria-hidden="true"><span class="typed"></span><span class="rest"></span></p>
+        <p id="sayLive" class="sr-only" aria-live="polite"></p>
+        <i class="next" aria-hidden="true"></i>
+      </div>
+    </div>
+
+    <form id="form" class="steps" novalidate autocomplete="off">
+      <!-- 1. Qui es-tu ? -->
+      <article class="step" data-step="who" aria-labelledby="t-who" hidden>
+        <div class="banner"><img src="img/etape-toi.webp" alt="" width="960" height="360"><div class="b-title"><small>Étape <b class="n"></b></small><h2 id="t-who">Qui es-tu&#8239;?</h2></div></div>
+        <div class="body">
+          <div class="opts two" role="radiogroup" aria-label="Signer ou rester anonyme">
+            <button type="button" class="opt" data-field="anon" data-value="no" role="radio" aria-checked="false">
+              <span class="o-art duo"><img src="../assets/av_player.webp" alt=""><img src="../assets/av_playerf.webp" alt=""></span>
+              <span class="o-txt"><b>Je donne mon nom</b><small>L’équipe saura qui tu es.</small></span>
+              <span class="o-check"><svg><use href="#i-check"/></svg></span>
+            </button>
+            <button type="button" class="opt" data-field="anon" data-value="yes" role="radio" aria-checked="false">
+              <span class="o-art mystery"><img src="../assets/av_player.webp" alt=""><em>?</em></span>
+              <span class="o-txt"><b>Je reste anonyme</b><small>Personne ne saura que c’est toi.</small></span>
+              <span class="o-check"><svg><use href="#i-check"/></svg></span>
+            </button>
+          </div>
+          <div class="reveal" data-show="anon=no">
+            <label class="field">
+              <span class="f-label">Ton prénom et ton nom</span>
+              <input id="name" name="name" type="text" maxlength="80" autocomplete="name" autocapitalize="words" spellcheck="false" placeholder="Ex.&#8239;: Camille Martin" enterkeyhint="next">
+              <span class="f-err" data-err="name"></span>
+            </label>
+          </div>
+          <p class="f-err center" data-err="anon"></p>
+        </div>
+      </article>
+
+      <!-- 2. As-tu joué ? -->
+      <article class="step" data-step="played" aria-labelledby="t-played" hidden>
+        <div class="banner"><img src="img/etape-jeu.webp" alt="" width="960" height="360"><div class="b-title"><small>Étape <b class="n"></b></small><h2 id="t-played">As-tu joué au jeu&#8239;?</h2></div></div>
+        <div class="body">
+          <div class="opts" role="radiogroup" aria-label="As-tu joué à Clash of Cab's ?">
+            <button type="button" class="opt" data-field="played" data-value="oui" role="radio" aria-checked="false">
+              <span class="o-art"><img src="../icons/icon-192.png" alt=""></span>
+              <span class="o-txt"><b>Oui, j’ai joué&#8239;!</b><small>Même un peu, ça compte.</small></span>
+              <span class="o-check"><svg><use href="#i-check"/></svg></span>
+            </button>
+            <button type="button" class="opt" data-field="played" data-value="essaye" role="radio" aria-checked="false">
+              <span class="o-art"><img src="../assets/av_goblin.webp" alt=""></span>
+              <span class="o-txt"><b>J’ai essayé, mais ça n’a pas marché</b><small>Plantage, écran noir, chargement sans fin…</small></span>
+              <span class="o-check"><svg><use href="#i-check"/></svg></span>
+            </button>
+            <button type="button" class="opt" data-field="played" data-value="non" role="radio" aria-checked="false">
+              <span class="o-art icon blue"><svg><use href="#i-hourglass"/></svg></span>
+              <span class="o-txt"><b>Pas encore</b><small>Ton avis compte quand même.</small></span>
+              <span class="o-check"><svg><use href="#i-check"/></svg></span>
+            </button>
+          </div>
+          <div class="reveal" data-show="played=oui">
+            <div class="rate" id="rate">
+              <span class="f-label">Ta note sur 10</span>
+              <div class="rate-head"><b id="noteNum" class="rate-num">?</b><span class="rate-of">/10</span></div>
+              <p id="noteWord" class="rate-word">Fais glisser l’étoile</p>
+              <input id="note" type="range" min="0" max="10" step="1" value="5" aria-label="Ta note sur 10" aria-valuetext="pas encore notée">
+              <div class="ticks" aria-hidden="true"></div>
+              <span class="f-err center" data-err="note"></span>
+            </div>
+          </div>
+          <p class="f-err center" data-err="played"></p>
+        </div>
+      </article>
+
+      <!-- 3. Ton avis -->
+      <article class="step" data-step="avis" aria-labelledby="t-avis" hidden>
+        <div class="banner"><img src="img/etape-avis.webp" alt="" width="960" height="360" loading="lazy"><div class="b-title"><small>Étape <b class="n"></b></small><h2 id="t-avis">Ton avis sur le jeu</h2></div></div>
+        <div class="body">
+          <label class="field">
+            <span class="f-label" id="avisLabel">Qu’as-tu pensé du jeu&#8239;?</span>
+            <textarea id="avis" name="avis" rows="6" maxlength="4000" placeholder="Ce que tu as aimé, ce qui t’a gêné, ce que tu as appris…"></textarea>
+            <span class="f-foot"><span class="f-hint">Facultatif</span><span class="count" data-count="avis"></span></span>
+          </label>
+          <div class="chips" data-for="avis" aria-label="Idées pour commencer">
+            <button type="button" class="chip">J’ai adoré…</button>
+            <button type="button" class="chip">J’ai moins aimé…</button>
+            <button type="button" class="chip">Ça m’a aidé à réviser…</button>
+            <button type="button" class="chip">Le plus drôle…</button>
+            <button type="button" class="chip">C’était trop dur quand…</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Tes idées -->
+      <article class="step" data-step="idees" aria-labelledby="t-idees" hidden>
+        <div class="banner"><img src="img/etape-idees.webp" alt="" width="960" height="360" loading="lazy"><div class="b-title"><small>Étape <b class="n"></b></small><h2 id="t-idees">Tes idées pour le jeu</h2></div></div>
+        <div class="body">
+          <label class="field">
+            <span class="f-label">Que faudrait-il changer ou ajouter&#8239;?</span>
+            <textarea id="idees" name="idees" rows="6" maxlength="4000" placeholder="Un personnage, un mini-jeu, un cours à réviser, une récompense…"></textarea>
+            <span class="f-foot"><span class="f-hint">Facultatif</span><span class="count" data-count="idees"></span></span>
+          </label>
+          <div class="chips" data-for="idees" aria-label="Idées pour commencer">
+            <button type="button" class="chip">Un nouveau personnage…</button>
+            <button type="button" class="chip">Un mini-jeu…</button>
+            <button type="button" class="chip">Un cours à ajouter…</button>
+            <button type="button" class="chip">Jouer avec mes amis…</button>
+            <button type="button" class="chip">Une récompense…</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Bugs -->
+      <article class="step" data-step="bugs" aria-labelledby="t-bugs" hidden>
+        <div class="banner"><img src="img/etape-bugs.webp" alt="" width="960" height="360" loading="lazy"><div class="b-title"><small>Étape <b class="n"></b></small><h2 id="t-bugs">Les bugs au cachot&#8239;!</h2></div></div>
+        <div class="body">
+          <label class="field">
+            <span class="f-label">Quels bugs as-tu vus&#8239;?</span>
+            <textarea id="bugs" name="bugs" rows="6" maxlength="4000" placeholder="Ce que tu faisais, ce qui s’est passé, ce que tu attendais…"></textarea>
+            <span class="f-foot"><span class="f-hint">Facultatif</span><span class="count" data-count="bugs"></span></span>
+          </label>
+          <div class="chips" data-for="bugs" aria-label="Débuts de phrases">
+            <button type="button" class="chip">Le jeu a planté quand…</button>
+            <button type="button" class="chip">Écran noir ou figé…</button>
+            <button type="button" class="chip">Pas de son…</button>
+            <button type="button" class="chip">Un bouton ne répond pas…</button>
+            <button type="button" class="chip">C’est lent quand…</button>
+            <button type="button" class="chip">Un texte est coupé…</button>
+          </div>
+          <label class="tick">
+            <input id="devOk" type="checkbox" checked>
+            <span class="t-box"><svg><use href="#i-check"/></svg></span>
+            <span class="t-txt"><svg class="t-ico"><use href="#i-device"/></svg>Joindre le type de mon appareil&#8239;: <b id="devName">—</b></span>
+          </label>
+        </div>
+      </article>
+
+      <!-- 6. Trombinoscope -->
+      <article class="step trombi" data-step="trombi" aria-labelledby="t-trombi" hidden>
+        <div class="banner"><img src="img/etape-trombi.webp" alt="" width="960" height="360" loading="lazy"><div class="b-title purple"><small>Étape <b class="n"></b> · Trombinoscope</small><h2 id="t-trombi">Deviens un personnage&#8239;!</h2></div></div>
+        <div class="body">
+          <div class="opts two" role="radiogroup" aria-label="Apparaître dans le jeu ?">
+            <button type="button" class="opt" data-field="trombi" data-value="oui" role="radio" aria-checked="false">
+              <span class="o-art"><img src="../assets/btn_kinedex.webp" alt=""></span>
+              <span class="o-txt"><b>Oui, je veux être dans le jeu&#8239;!</b><small>Jusqu’à 3 photos de toi.</small></span>
+              <span class="o-check"><svg><use href="#i-check"/></svg></span>
+            </button>
+            <button type="button" class="opt" data-field="trombi" data-value="non" role="radio" aria-checked="false">
+              <span class="o-art icon gray"><svg><use href="#i-x"/></svg></span>
+              <span class="o-txt"><b>Non merci</b><small>Je garde mon visage pour moi.</small></span>
+              <span class="o-check"><svg><use href="#i-check"/></svg></span>
+            </button>
+          </div>
+          <p class="f-err center" data-err="trombi"></p>
+
+          <div class="reveal" data-show="trombi=oui">
+            <p class="note-anon" id="anonNote" hidden><svg><use href="#i-lock"/></svg><span>Tes avis restent anonymes&#8239;: cette fiche part à part, sans aucun lien avec eux.</span></p>
+            <label class="field">
+              <span class="f-label">Ton prénom et ton nom</span>
+              <input id="tname" name="tname" type="text" maxlength="80" autocomplete="name" autocapitalize="words" spellcheck="false" placeholder="Pour qu’on sache qui tu es" enterkeyhint="next">
+              <span class="f-err" data-err="tname"></span>
+            </label>
+
+            <div class="field">
+              <span class="f-label">Tes photos <small>(jusqu’à 3)</small></span>
+              <div class="slots" id="slots">
+                <button type="button" class="slot" data-i="0"><span class="s-empty"><svg><use href="#i-camera"/></svg><b>Photo 1</b></span></button>
+                <button type="button" class="slot" data-i="1"><span class="s-empty"><svg><use href="#i-plus"/></svg><b>Photo 2</b></span></button>
+                <button type="button" class="slot" data-i="2"><span class="s-empty"><svg><use href="#i-plus"/></svg><b>Photo 3</b></span></button>
+              </div>
+              <input id="file" type="file" accept="image/*" multiple hidden>
+              <ul class="tips" aria-label="Conseils pour les photos">
+                <li>De face</li><li>Bonne lumière</li><li>Le haut du corps</li><li>Un grand sourire</li>
+              </ul>
+              <span class="f-err" data-err="photos"></span>
+            </div>
+
+            <label class="field">
+              <span class="f-label">Un jeu de mots avec ton nom&#8239;? <small>(facultatif)</small></span>
+              <input id="pun" name="pun" type="text" maxlength="60" spellcheck="false" placeholder="Ex.&#8239;: Anne Thalgie, Lucie Atique…" enterkeyhint="next">
+              <span class="f-hint">Comme Sébastien Saccharose, Doc Échografikos ou Yan Ducachot dans le jeu.</span>
+            </label>
+
+            <div class="preview" aria-label="Aperçu de ta carte du Kinédex">
+              <span class="f-label center">Aperçu de ta carte</span>
+              <div class="kx-card" id="kxPreview"><span class="kx-tag">Kinédex</span><div class="kx-photo"><img alt=""></div><img class="kx-frame" src="img/cadre-kinedex.webp" alt="" width="584" height="694"><span class="kx-name"><b>Ton nom ici</b></span></div>
+            </div>
+
+            <label class="field">
+              <span class="f-label">Des demandes pour ton personnage&#8239;? <small>(facultatif)</small></span>
+              <textarea id="req" name="req" rows="4" maxlength="2000" placeholder="Son rôle dans le jeu, sa personnalité, sa tenue, sa réplique culte…"></textarea>
+              <span class="f-foot"><span></span><span class="count" data-count="req"></span></span>
+            </label>
+            <div class="chips" data-for="req" aria-label="Idées de demandes">
+              <button type="button" class="chip">Rôle&#8239;: </button>
+              <button type="button" class="chip">Personnalité&#8239;: </button>
+              <button type="button" class="chip">Tenue&#8239;: </button>
+              <button type="button" class="chip">Réplique culte&#8239;: « </button>
+              <button type="button" class="chip">Je veux être un patient</button>
+              <button type="button" class="chip">Je veux être le méchant</button>
+            </div>
+
+            <section class="legal" id="legal" data-version="2026-12-15" aria-labelledby="legalTitle">
+              <header class="lg-head">
+                <img class="lg-seal" src="../assets/card_ordre.webp" alt="" width="394" height="400">
+                <div><h3 id="legalTitle">Tes autorisations</h3><p>Obligatoires pour devenir un personnage. Lis-les, puis coche les 4&#8239;cases.</p></div>
+              </header>
+              <ul class="lg-terms" aria-label="Ce que tu autorises">
+                <li><svg><use href="#i-pen"/></svg><span><b>Quoi&#8239;?</b> Un personnage dessiné d’après tes photos, dans le style du jeu, avec ton nom ou ton jeu de mots.</span></li>
+                <li><svg><use href="#i-game"/></svg><span><b>Où&#8239;?</b> Dans Clash of Cab’s (le site et l’appli, gratuits) et dans ce qui présente le jeu&#8239;: captures d’écran, bande-annonce.</span></li>
+                <li><svg><use href="#i-clock"/></svg><span><b>Combien de temps&#8239;?</b> Tant que le jeu existe, partout où il est diffusé.</span></li>
+                <li><svg><use href="#i-heart"/></svg><span><b>Combien&#8239;?</b> C’est gratuit&#8239;: personne ne paie personne.</span></li>
+                <li><svg><use href="#i-lock"/></svg><span><b>Tes photos&#8239;?</b> Vues seulement par l’équipe du jeu, jamais publiées, effacées une fois ton personnage dessiné.</span></li>
+                <li><svg><use href="#i-undo"/></svg><span><b>Changer d’avis&#8239;?</b> Quand tu veux, sans te justifier&#8239;: ton personnage quitte le jeu à la mise à jour suivante. <a href="#donnees" class="in-link" data-pv="info" data-at="pvRights">Comment&#8239;?</a></span></li>
+              </ul>
+              <p class="lg-promise"><svg><use href="#i-shield"/></svg><span>L’équipe s’engage à ne jamais utiliser ton personnage d’une façon qui porte atteinte à ta dignité ou à ta réputation.</span></p>
+              <div class="lg-ticks" id="consent" role="group" aria-label="Les 4 autorisations">
+                <label class="tick lg-tick">
+                  <input type="checkbox" data-ok="okImg">
+                  <span class="t-box"><svg><use href="#i-check"/></svg></span>
+                  <span class="t-txt"><b>J’autorise</b> l’équipe de Clash of Cab’s à utiliser mon image et mon nom pour créer mon personnage, comme décrit ci-dessus.</span>
+                </label>
+                <label class="tick lg-tick">
+                  <input type="checkbox" data-ok="okOwn">
+                  <span class="t-box"><svg><use href="#i-check"/></svg></span>
+                  <span class="t-txt"><b>C’est bien moi</b> sur ces photos, on n’y voit personne d’autre, et j’ai le droit de les partager (je les ai prises moi-même, ou la personne qui les a prises est d’accord).</span>
+                </label>
+                <label class="tick lg-tick">
+                  <input type="checkbox" data-ok="okAge">
+                  <span class="t-box"><svg><use href="#i-check"/></svg></span>
+                  <span class="t-txt"><b>J’ai 18&#8239;ans ou plus.</b> Sinon, un de mes parents a lu ces autorisations et les donne avec moi.</span>
+                </label>
+                <label class="tick lg-tick">
+                  <input type="checkbox" data-ok="okData">
+                  <span class="t-box"><svg><use href="#i-check"/></svg></span>
+                  <span class="t-txt"><b>J’ai lu</b> <a href="#donnees" class="in-link" data-pv="info">comment mes données sont utilisées et protégées</a>, et j’accepte qu’elles servent à créer mon personnage.</span>
+                </label>
+              </div>
+              <div class="lg-stamp" id="lgStamp" aria-hidden="true"><span>En règle</span></div>
+              <p class="f-err" data-err="consent"></p>
+            </section>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. Récapitulatif -->
+      <article class="step" data-step="recap" aria-labelledby="t-recap" hidden>
+        <div class="banner"><img src="img/etape-recap.webp" alt="" width="960" height="360" loading="lazy"><div class="b-title gold"><small>Dernière étape</small><h2 id="t-recap">Tout est en ordre&#8239;?</h2></div></div>
+        <div class="body">
+          <div id="recap" class="recap"></div>
+          <div class="stamp" id="stamp" aria-hidden="true"><span>Validé</span><small>Ordre des MK</small></div>
+        </div>
+      </article>
+
+      <nav class="nav" id="nav">
+        <button id="backBtn" type="button" class="btn btn-gray btn-sm" aria-label="Étape précédente"><svg><use href="#i-left"/></svg></button>
+        <button id="nextBtn" type="submit" class="btn btn-green btn-lg"><span id="nextLabel">Continuer</span><svg><use href="#i-right"/></svg></button>
+      </nav>
+    </form>
+  </section>
+
+  <!-- ============ Merci ! ============ -->
+  <section id="done" class="screen" aria-labelledby="doneTitle" hidden>
+    <div class="rays big" aria-hidden="true"></div>
+    <div class="done-card">
+      <h2 id="doneTitle" class="ribbon green"><span>Merci&#8239;!</span></h2>
+      <img class="done-art" src="img/merci.webp" alt="" width="960" height="360">
+      <p class="done-txt" id="doneTxt">Ton dossier est bien arrivé à l’Ordre. Tu fais grandir le jeu de la promo&#8239;!</p>
+      <div class="done-kx" id="doneKx" hidden>
+        <div class="kx-card big" id="kxDone"><span class="kx-tag">Kinédex</span><div class="kx-photo"><img alt=""></div><img class="kx-frame" src="img/cadre-kinedex.webp" alt="" width="584" height="694"><span class="kx-name"><b></b></span></div>
+        <p class="kx-caption">Ta future carte est entre de bonnes mains.</p>
+        <p class="kx-legal">Tu peux changer d’avis quand tu veux&#8239;: <a href="#donnees" class="in-link" data-pv="ask" data-what="perso">retirer mon personnage</a></p>
+      </div>
+      <div class="xp-gain"><img src="../assets/kxxp.webp" alt=""><b>Membre du conseil du jeu</b></div>
+      <div class="done-btns">
+        <button id="shareBtn" type="button" class="btn btn-yellow"><svg><use href="#i-share"/></svg><span>Partager à la promo</span></button>
+        <a class="btn btn-blue" href="../"><svg><use href="#i-play"/></svg><span>Jouer à Clash of Cab’s</span></a>
+      </div>
+      <button type="button" class="link-btn dark" data-pv="info">Tes données et tes droits</button>
+    </div>
+  </section>
+</main>
+
+<!-- envoi -->
+<!-- ============ Tes données et tes droits (+ demande de retrait) ============ -->
+<div id="pv" class="overlay pv" role="dialog" aria-modal="true" aria-labelledby="pvTitle" hidden>
+  <div class="pv-card" tabindex="-1">
+    <button type="button" class="pv-x round-btn" data-pv-close aria-label="Fermer"><svg><use href="#i-x"/></svg></button>
+
+    <div class="pv-panel" data-panel="info">
+      <header class="pv-head"><svg><use href="#i-shield"/></svg><h2 id="pvTitle">Tes données et tes droits</h2></header>
+      <p class="pv-lead">Ce formulaire est fait par l’équipe de Clash of Cab’s, des étudiants en kinésithérapie de la promo. Le jeu est gratuit, sans publicité et sans but commercial.</p>
+      <h3>Ce qu’on recueille</h3>
+      <p>Tes réponses (note, avis, idées, bugs), ton nom si tu signes, et le modèle de ton appareil si tu l’acceptes pour un bug. Pour le trombinoscope&#8239;: ton nom, tes photos (3 au plus), ton jeu de mots et tes demandes.</p>
+      <h3>Pourquoi</h3>
+      <p>Pour améliorer le jeu, et pour créer ton personnage si tu le demandes. C’est tout&#8239;: pas de publicité, rien n’est vendu ni donné à qui que ce soit. Tu nous donnes ton accord en envoyant le formulaire, et pour le trombinoscope en cochant les autorisations.</p>
+      <h3>Si tu restes anonyme</h3>
+      <p>Ton avis ne contient ni ton nom ni l’heure d’envoi (seulement le jour), et il n’a aucun lien avec une fiche du trombinoscope.</p>
+      <h3>Qui les voit, et où sont-elles</h3>
+      <p>Seule l’équipe du jeu, avec un accès protégé. Elles sont hébergées par Google (Firebase), sur des serveurs en Belgique, dans l’Union européenne. Tes photos ne sont jamais publiées&#8239;: seul ton personnage dessiné apparaît dans le jeu.</p>
+      <h3>Combien de temps</h3>
+      <p>Tes photos&#8239;: le temps de dessiner ton personnage, puis elles sont effacées. Ta fiche (nom, jeu de mots, demandes, autorisations)&#8239;: tant que ton personnage est dans le jeu. Tes avis&#8239;: le temps de développer le jeu.</p>
+      <h3 id="pvRights">Tes droits</h3>
+      <p>Tu peux voir, corriger ou effacer tes données, et retirer ton accord à tout moment, sans te justifier&#8239;: ton personnage quitte alors le jeu à la mise à jour suivante. L’équipe te répond au plus tard sous un mois. Un avis anonyme ne peut pas être retrouvé, donc pas effacé non plus&#8239;: c’est le prix de l’anonymat. Tu peux aussi t’adresser à la CNIL (cnil.fr).</p>
+      <h3>Si tu as moins de 18&#8239;ans</h3>
+      <p>Pour le trombinoscope, un de tes parents doit lire et donner les autorisations avec toi.</p>
+      <div class="pv-btns">
+        <button type="button" class="btn btn-red btn-sm" data-pv="ask"><svg><use href="#i-undo"/></svg><span>Retirer mon personnage ou mes données</span></button>
+        <button type="button" class="btn btn-green btn-sm" data-pv-close><svg><use href="#i-check"/></svg><span>J’ai compris</span></button>
+      </div>
+      <p class="pv-ver">Version du 15&#8239;décembre 2026</p>
+    </div>
+
+    <form class="pv-panel" data-panel="ask" id="askForm" novalidate autocomplete="off" hidden>
+      <header class="pv-head"><svg><use href="#i-undo"/></svg><h2>Ta demande</h2></header>
+      <p class="pv-lead">L’équipe du jeu la reçoit tout de suite et te répond au plus tard sous un mois.</p>
+      <label class="field">
+        <span class="f-label">Ton prénom et ton nom</span>
+        <input id="askName" type="text" maxlength="80" autocomplete="name" autocapitalize="words" spellcheck="false" placeholder="Comme sur ta fiche">
+        <span class="f-err" data-err="askName"></span>
+      </label>
+      <div class="field">
+        <span class="f-label">Ce que tu veux</span>
+        <div class="pv-whats" id="askWhat" role="radiogroup" aria-label="Ce que tu veux">
+          <button type="button" class="pv-what" role="radio" aria-checked="false" data-what="perso"><b>Retirer mon personnage</b><small>Ta fiche et tes photos sont effacées, ton personnage quitte le jeu.</small></button>
+          <button type="button" class="pv-what" role="radio" aria-checked="false" data-what="avis"><b>Effacer mes réponses signées</b><small>Les avis donnés avec ton nom sont effacés.</small></button>
+          <button type="button" class="pv-what" role="radio" aria-checked="false" data-what="autre"><b>Autre demande</b><small>Voir ou corriger tes données, poser une question…</small></button>
+        </div>
+        <span class="f-err" data-err="askWhat"></span>
+      </div>
+      <label class="field">
+        <span class="f-label">Ton message <small id="askMsgOpt">(facultatif)</small></span>
+        <textarea id="askMsg" rows="3" maxlength="1000" placeholder="Ce que tu veux nous dire"></textarea>
+        <span class="f-err" data-err="askMsg"></span>
+      </label>
+      <label class="field">
+        <span class="f-label">Comment te répondre&#8239;? <small>(facultatif)</small></span>
+        <input id="askContact" type="text" maxlength="120" spellcheck="false" placeholder="Ton Insta, ton mail… ou «&#8239;en cours&#8239;»">
+      </label>
+      <p class="pv-mine" id="askMine" hidden><svg><use href="#i-device"/></svg><span>Cet appareil a déjà envoyé un formulaire&#8239;: sa référence part avec ta demande, pour retrouver ta fiche plus vite.</span></p>
+      <p class="f-err" id="askErr"></p>
+      <div class="pv-btns">
+        <button type="submit" class="btn btn-red btn-sm" id="askSend"><svg><use href="#i-right"/></svg><span>Envoyer ma demande</span></button>
+        <button type="button" class="btn btn-gray btn-sm" data-pv="info"><svg><use href="#i-left"/></svg><span>Retour</span></button>
+      </div>
+    </form>
+
+    <div class="pv-panel pv-sent" data-panel="sent" hidden>
+      <img class="pv-pascale" src="../assets/m/mentor_happy.webp" alt="" width="408" height="543">
+      <h2>Demande envoyée&#8239;!</h2>
+      <p class="pv-lead">L’équipe du jeu s’en occupe. Tu n’as rien d’autre à faire.</p>
+      <div class="pv-btns"><button type="button" class="btn btn-green btn-sm" data-pv-close><svg><use href="#i-check"/></svg><span>Fermer</span></button></div>
+    </div>
+  </div>
+</div>
+
+<div id="sending" class="overlay" role="dialog" aria-modal="true" aria-labelledby="sendTitle" hidden>
+  <div class="send-card">
+    <img class="send-pascale" id="sendPascale" src="../assets/mentor_think.webp" alt="">
+    <h2 id="sendTitle">Envoi de ton dossier…</h2>
+    <p id="sendTxt" class="send-txt">Je transmets tout au conseil de l’Ordre.</p>
+    <div class="send-bar"><i id="sendFill"></i></div>
+    <p id="sendPct" class="send-pct">0&#8239;%</p>
+    <div id="sendErr" class="send-err" hidden>
+      <p id="sendErrTxt"></p>
+      <div class="send-btns">
+        <button id="retryBtn" type="button" class="btn btn-green"><svg><use href="#i-redo"/></svg><span>Réessayer</span></button>
+        <button id="cancelSend" type="button" class="btn btn-gray btn-sm">Plus tard</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script type="module" src="form.js"></script>
+</body>
+</html>

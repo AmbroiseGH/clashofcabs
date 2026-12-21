@@ -140,6 +140,7 @@
 <link rel="modulepreload" href="src/data/sprites.js">
 <link rel="modulepreload" href="src/ui/cabmenu.js">
 <link rel="modulepreload" href="src/data/incidents.js">
+<link rel="modulepreload" href="src/game/gift.js">
 <link rel="modulepreload" href="src/audio/sfx.js">
 <link rel="modulepreload" href="src/ui/chest.js">
 <link rel="modulepreload" href="src/ui/kxdrag.js">
@@ -518,7 +519,7 @@
             <div class="srow"><span>Effets sonores</span><button class="tog" id="sfxToggle" type="button" aria-pressed="true">Oui</button></div>
             <div class="srow"><span>Voix</span><button class="tog" id="voiceToggle" type="button" aria-pressed="true">Oui</button></div>
             <div class="srow"><span>Mode démo (3× plus rapide)</span><button class="tog" id="fastToggle" type="button" aria-pressed="false">Non</button></div>
-            <button class="btn btn-fraude" id="setFraude" type="button">♪ Mini-jeu Fraude ♪</button>
+            <div class="set-pair"><button class="btn btn-fraude" id="setFraude" type="button">♪ Mini-jeu Fraude ♪</button><button class="btn btn-green" id="setGift" type="button">🎁 Code cadeau</button></div>
             <button class="btn btn-red" id="restartBtn" type="button">Recommencer la partie</button>
             <button class="btn btn-yellow" id="toTitle" type="button">Retour à l'écran titre</button>
             <button class="btn btn-blue" id="setInstall" type="button" hidden>Installer le jeu</button>
@@ -526,6 +527,19 @@
             <p class="snote">Clash of Cab's · version 6.4 · projet pédagogique K5 · UE14 Gestion de cabinet</p>
           </div>
         </div>
+      </div>
+
+      <div id="gift" class="modal" hidden>
+        <div class="dim" data-close="gift"></div>
+        <form class="panel" id="giftForm" role="dialog" aria-modal="true" aria-labelledby="giftTitle" autocomplete="off">
+          <div class="phead blue"><h2 id="giftTitle">Code cadeau</h2><button class="xbtn" type="button" data-close="gift" aria-label="Fermer">✕</button></div>
+          <div class="sbody">
+            <p class="gift-intro">Tape le code que l'équipe t'a envoyé. Chaque code ne sert qu'une fois.</p>
+            <input class="finput" id="giftInput" name="code" maxlength="20" spellcheck="false" autocapitalize="characters" autocomplete="off" placeholder="100K-ABCD-EFGH">
+            <div class="ferr" id="giftErr" role="alert"></div>
+            <button class="btn btn-green" id="giftGo" type="submit">Valider</button>
+          </div>
+        </form>
       </div>
 
       <div id="install" class="modal" hidden>

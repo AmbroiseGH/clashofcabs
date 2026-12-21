@@ -1,11 +1,14 @@
 import { AudioSys } from '../audio/audio.js';
 import { prefs, savePrefs } from '../core/prefs.js';
-import { state } from '../core/save.js';
-import { $ } from '../core/utils.js';
+import { G, persist, state } from '../core/save.js';
+import { $, eur } from '../core/utils.js';
 import { Clouds } from '../fx/transitions.js';
+import { Gift } from '../game/gift.js';
 import { restartGame } from '../main.js';
 import { showTitle } from '../scenes/scenes.js';
 import { toast } from './helpers.js';
+import { HUD } from './hud.js';
+import { closeModal, openModal } from './modals.js';
 import { Shop } from './shop.js';
 
 /* ================= Settings ================= */
@@ -34,4 +37,23 @@ $('toTitle').addEventListener('click', async () => {
   $('settings').hidden = true; Shop.close(true); state.busy = true; AudioSys.tap();
   await Clouds.transition(async () => { showTitle(); });
   state.busy = false;
+});
+
+/* ================= Code cadeau (game/gift.js) ================= */
+$('setGift').addEventListener('click', () => {
+  if (state.busy) return;
+  $('settings').hidden = true; $('giftInput').value = ''; $('giftErr').textContent = ''; $('giftGo').disabled = false;
+  openModal('gift'); setTimeout(() => $('giftInput').focus(), 60);
+});
+$('giftForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if ($('giftGo').disabled) return;
+  if (!G.introDone || ['loading', 'title', 'intro'].includes(state.screen)) { $('giftErr').textContent = 'Lance d’abord ta partie, puis reviens ici depuis les réglages.'; AudioSys.wrong(); return; }
+  AudioSys.tap(); $('giftErr').textContent = ''; $('giftGo').disabled = true; $('giftGo').textContent = 'Vérification…';
+  const r = await Gift.redeem($('giftInput').value);
+  $('giftGo').disabled = false; $('giftGo').textContent = 'Valider';
+  if (!r.ok) { $('giftErr').textContent = r.why; AudioSys.wrong(); return; }
+  G.money += r.euros; persist();
+  closeModal('gift'); AudioSys.success(); HUD.tweenMoney(); HUD.render();
+  toast(`🎁 Cadeau de l'équipe : <b>+${eur(r.euros)}</b> sur ton compte !`, 4200);
 });

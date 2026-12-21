@@ -24,6 +24,7 @@ import { Kdx } from '../game/kinedex.js';
 import { KxUI } from './kinedex.js';
 import { Guests } from '../game/guests.js';
 import { Donjon } from '../scenes/donjon.js';
+import { Gift } from '../game/gift.js';
 
 /* ================= Admin mode: jump anywhere in the game without replaying everything =================
    Secret: touch the Clash of Cab's logo (top left) 5 times, then the settings gear 3 times,
@@ -130,6 +131,8 @@ export const Admin = {
     const groups = {};
     for (const [k, [g, label]] of Object.entries(ACTIONS)) (groups[g] = groups[g] || []).push(`<button type="button" class="btn sm btn-blue" data-adm="${k}">${esc(frSpace(label))}</button>`);
     $('admBody').innerHTML = `<p class="adm-help">${frSpace('Outils pour tester le jeu sans tout refaire. Les sauts de phase rechargent le jeu directement en ville. Pense à « Recommencer la partie » pour revenir à une vraie partie.')}</p>` +
+      `<div class="adm-g"><h3>Codes cadeaux</h3><div class="adm-gift"><input id="admGiftAmt" type="number" inputmode="numeric" min="1000" max="1000000" step="1000" value="100000" aria-label="Montant en euros"><button type="button" class="btn sm btn-green" id="admGiftMake">Créer un code</button><input id="admGiftOut" readonly placeholder="le code apparaît ici" aria-label="Code créé"></div>` +
+      `<p class="adm-help">${frSpace('Envoie le code au joueur : il le tape dans Réglages › Code cadeau. Chaque code ne sert qu’une fois.')}</p></div>` +
       Object.entries(groups).map(([g, btns]) => `<div class="adm-g"><h3>${esc(g)}</h3><div class="adm-btns">${btns.join('')}</div></div>`).join('');
     openModal('admin');
   },
@@ -146,7 +149,16 @@ export const Admin = {
   /* after a phase jump: skip the loader and the title screen */
   autoplay() { try { if (sessionStorage.getItem(AUTO)) { sessionStorage.removeItem(AUTO); return true; } } catch (e) {} return false; }
 };
-$('admin').addEventListener('click', (e) => { const b = e.target.closest('[data-adm]'); if (b) Admin.run(b.dataset.adm); });
+$('admin').addEventListener('click', (e) => {
+  if (e.target.closest('#admGiftMake')) {
+    const code = Gift.make(+$('admGiftAmt').value || 0);
+    if (!code) { toast('Montant entre <b>1 000 €</b> et <b>1 000 000 €</b>.', 2400); AudioSys.wrong(); return; }
+    const out = $('admGiftOut'); out.value = code; out.select(); AudioSys.success();
+    try { navigator.clipboard.writeText(code).then(() => toast(`Code <b>${esc(code)}</b> copié.`, 2400), () => {}); } catch (err) { /* pas de presse-papiers */ }
+    return;
+  }
+  const b = e.target.closest('[data-adm]'); if (b) Admin.run(b.dataset.adm);
+});
 $('adminBtn').addEventListener('click', () => { $('settings').hidden = true; Admin.open(); });
 if (/[?&]admin\b/.test(location.search) && !prefs.admin) { prefs.admin = true; savePrefs(); }
 $('adminBtn').hidden = !prefs.admin;
